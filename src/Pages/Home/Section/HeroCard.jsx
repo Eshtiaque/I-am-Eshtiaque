@@ -13,22 +13,38 @@ const HeroCard = ({ delay, className }) => {
       <div className="absolute bottom-0 left-0 w-[250px] h-[250px] bg-orange-600/5 blur-[1px] rounded-full pointer-events-none" />
 
       <nav className="relative z-10 flex justify-between  items-center w-full mb-12">
-        <div className="text-white font-bold text-lg tracking-tighter">
-          EA<span className="text-white"> |</span>
-        </div>
+        <div className="flex items-center gap-1">
+  <span 
+    style={{ fontFamily: "'Dancing Script', cursive" }} 
+    className="text-white text-2xl md:text-3xl font-bold tracking-normal italic drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]"
+  >
+    Eshtiaque
+  </span>
+  <span className="text-gray-500 font-light text-xl ml-1">|</span>
+</div>
 
-        <div className="flex items-center gap-6 lg:gap-10">
-          <ul className="hidden sm:flex items-center gap-6">
-            <li><a href="/" className="text-[12px] text-white/90 hover:text-purple-400 font-medium transition-colors">Home</a></li>
-            <li><a href="/about" className="text-[12px] text-white/50 hover:text-white transition-colors">About</a></li>
-          </ul>
-          <a
-            href="mailto:est.ahmed111@gmail.com"
-            className="px-5 py-2 bg-white text-black hover:bg-purple-500 hover:text-white transition-all rounded-full text-[11px] font-bold shadow-lg shadow-white/5"
-          >
-            Hire Me
-          </a>
-        </div>
+        <div className="flex items-center gap-3 md:gap-6 lg:gap-10">
+  <ul className="flex items-center gap-4 md:gap-6">
+    <li className="hidden md:block">
+      <a href="/" className="text-[12px] text-white/90 hover:text-purple-400 font-medium transition-colors">
+        Home
+      </a>
+    </li>
+    
+    <li>
+      <a href="/about" className="text-[11px] md:text-[12px] text-white/50 hover:text-white transition-colors">
+        About
+      </a>
+    </li>
+  </ul>
+
+  <a
+    href="mailto:est.ahmed111@gmail.com"
+    className="px-4 py-1.5 md:px-5 md:py-2 bg-white text-black hover:bg-purple-500 hover:text-white transition-all rounded-full text-[10px] md:text-[11px] font-bold shadow-lg shadow-white/5 whitespace-nowrap"
+  >
+    Hire Me
+  </a>
+</div>
       </nav>
 
       <div className="relative z-10 flex-1 flex flex-col justify-center">

@@ -36,9 +36,9 @@ const XCard = ({ delay, className }) => {
 
       {/* --- Middle: The Powerful Quote --- */}
       <div className="relative z-10 my-2">
-        <p className="text-[13px] font-medium text-white leading-snug tracking-tight">
-          Face the Failure, until the Failure fails to face you
-        </p>
+        <p className="font-serif italic text-[18px] md:text-[11px] text-indigo-100/90 leading-relaxed tracking-wide">
+    "Face the <span className="text-white font-bold not-italic">Failure</span>, until the <span className="text-white font-bold not-italic">Failure</span> fails to face you"
+  </p>
       </div>
 
       {/* --- Bottom: Unified Action Button --- */}
