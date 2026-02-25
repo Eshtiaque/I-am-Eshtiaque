@@ -24,10 +24,10 @@ const AchievementCard = ({ delay, className }) => {
   return (
     <BentoCard
       delay={delay}
-      className={`md:col-span-1 md:row-span-2 relative overflow-hidden bg-[#050505] border-none !p-0 flex flex-col group ${className}`}
+      className={`md:col-span-1 md:row-span-2 relative overflow-hidden  border-none !p-0 flex flex-col group ${className}`}
     >
       <div className="flex-1 w-full h-full">
-        <div className="grid grid-cols-3 gap-[5px] w-full h-full bg-[#0d0c14]">
+        <div className="grid grid-cols-3 gap-[5px] w-full h-full ">
           {certificates.map((cert) => (
             <motion.div
               key={cert.id}
@@ -41,43 +41,36 @@ const AchievementCard = ({ delay, className }) => {
               className={`${cert.colSpan} ${cert.rowSpan} relative overflow-hidden group/item`}
             >
               {cert.type === 'title' ? (
-                <div className="w-full h-full bg-[#080808] flex flex-col justify-end pb-6 ps-2 relative overflow-hidden">
+  <div className="w-full h-full  flex flex-col justify-center items-center pb-2 md:pb-6 ps-4 mt-2 md:ps-2 relative overflow-hidden">
 
-                  <div className="absolute inset-0 opacity-10 pointer-events-none"
-                    style={{ backgroundImage: 'radial-gradient(#4f46e5 0.5px, transparent 0.5px)', backgroundSize: '10px 10px' }} />
+    <div className="absolute inset-0 opacity-10 pointer-events-none"
+      style={{ backgroundImage: 'radial-gradient(#4f46e5 0.5px, transparent 0.5px)', backgroundSize: '10px 10px' }} />
 
-                  <div className="relative z-10">
-                    {/* <div className="flex items-center gap-2 mb-2">
-                      <div className="p-1 rounded bg-indigo-500/20 border border-indigo-500/30">
-                        <FaAward className="text-indigo-400 text-[12px]" />
-                      </div>
-                      <span className="text-[8px] text-gray-500 font-black uppercase tracking-[0.4em]">
-                        {cert.subtitle}
-                      </span>
-                    </div> */}
+    <div className="relative z-10">
+      {/* Verified টেক্সট - মোবাইলে ১১ পিক্সেল, ল্যাপটপে ১০ পিক্সেল */}
+      <h3 className="text-[22px] sm:text-[24px] md:text-[20px] font-black uppercase tracking-tighter leading-[0.9] flex flex-col">
+        <span className="text-gray-400 text-[16px] md:text-[10px] tracking-[0.3em] mb-2 md:mb-1">
+          Verified
+        </span>
 
-                    <h3 className="text-[14px] md:text-[20px] font-black uppercase tracking-tighter leading-[0.85] flex flex-col">
-                      <span className="text-gray-400 text-[10px] md:text-[10px] tracking-[0.3em] mb-1">
-                        Verified
-                      </span>
+        {/* Certificates টেক্সট - মোবাইলে ২২ পিক্সেল, ল্যাপটপে ২০ পিক্সেল */}
+        <span className="bg-clip-text text-transparent bg-gradient-to-r from-orange-600 via-orange-500 to-yellow-400 drop-shadow-[0_0_15px_rgba(249,115,22,0.8)]">
+          Certificates
+        </span>
 
-                      <span className="bg-clip-text text-transparent bg-gradient-to-r from-orange-600 via-orange-500 to-yellow-400 drop-shadow-[0_0_15px_rgba(249,115,22,0.8)]">
-                        Certificates
-                      </span>
+        <span className="text-gray-400 opacity-80 mt-1">
+          & Accolades
+        </span>
+      </h3>
 
-                      <span className="text-gray-400 opacity-80  mt-1">
-                        & Accolades
-                      </span>
-                    </h3>
+      {/* Glowing Accent Line - মোবাইলে চওড়া (w-24), ল্যাপটপে আগের মতো (md:w-16) */}
+      <div className="mt-5 md:mt-4 w-24 md:w-16 h-[3px] bg-gradient-to-r from-orange-600 to-transparent rounded-full shadow-[0_0_15px_rgba(249,115,22,0.6)]" />
+    </div>
 
-                    {/* Glowing Accent Line */}
-                    <div className="mt-4 w-16 h-[3px] bg-gradient-to-r from-orange-600 to-transparent rounded-full shadow-[0_0_15px_rgba(79,70,229,0.6)]" />
-                  </div>
-
-                  {/* Corner Gradient Glow */}
-                  <div className="absolute top-0 right-0 w-24 h-24 bg-indigo-600/10 blur-[40px] rounded-full" />
-                </div>
-              ) : (
+    {/* Corner Gradient Glow */}
+    <div className="absolute top-0 right-0 w-24 h-24 bg-indigo-600/10 blur-[40px] rounded-full" />
+  </div>
+) : (
                 <div className="w-full h-full relative">
                   <img
                     src={cert.src}

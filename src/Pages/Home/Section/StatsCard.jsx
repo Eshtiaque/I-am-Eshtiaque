@@ -20,15 +20,15 @@ const StatsCard = ({ delay, className }) => {
             <span className="text-[12px] font-black text-cyan-500 uppercase tracking-widest mb-0.5 mt-3">Completed</span>
             <p className="text-[10px] font-bold text-gray-400 uppercase leading-none">Projects</p>
           </div>
-          <h4 className="text-4xl lg:text-7xl font-black text-white tracking-tighter leading-none group-hover:text-cyan-400 transition-colors duration-500">
+          <h4 className="text-7xl lg:text-7xl font-black text-white tracking-tighter leading-none group-hover:text-cyan-400 transition-colors duration-500">
             25<span className="text-cyan-500/50 text-2xl">+</span>
           </h4>
         </div>
 
         {/* Row 2: Experience (Number Left, Text Right - For Balance) */}
         <div className="flex items-end justify-between ">
-          <h4 className="text-4xl lg:text-7xl font-black text-white tracking-tighter leading-none group-hover:text-emerald-400 transition-colors duration-500">
-            2 <span className="text-emerald-500/50 text-2xl">+</span>
+          <h4 className="text-7xl lg:text-7xl font-black text-white tracking-tighter leading-none group-hover:text-emerald-400 transition-colors duration-500">
+            02<span className="text-emerald-500/50 text-2xl">+</span>
           </h4>
           <div className="flex flex-col text-right mb-2">
             <span className="text-[12px] font-black text-emerald-500 uppercase tracking-widest mb-0.5 ">Professional</span>

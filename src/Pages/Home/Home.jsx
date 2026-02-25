@@ -41,10 +41,10 @@ const Home = () => {
         <TwitterCard delay={0.6} className="min-h-[150px] md:min-h-[200px] lg:min-h-0 lg:h-full"/>
 
         {/* ৭. এডুকেশন - ২x১ (Row 3) */}
-        <EducationCard delay={0.7} />
+        <EducationCard delay={0.7} className="md:col-span-2 md:row-span-1 min-h-[200px] md:min-h-[200px] lg:min-h-0 lg:h-full"/>
 
         {/* ৮. সফট স্কিলস কার্ড - ২x১ (Row 3) */}
-        <SoftSkillsCard delay={0.8} />
+        <SoftSkillsCard delay={0.8} className=" min-h-[170px] md:min-h-[200px] lg:min-h-0 lg:h-full"/>
 
         {/* ৯. Volunteer & Research - */}
         <div className="md:col-span-1 md:row-span-2 grid grid-rows-[3fr_1fr] gap-3 md:gap-4">
@@ -65,7 +65,7 @@ const Home = () => {
         <ConnectCard delay={1.3} />
 
         {/* ১৪. Contact Button - ১x১ (Row 4) */}
-        <ContactCard delay={1.4} />
+        <ContactCard delay={1.4} className="min-h-[250px] md:min-h-[200px] lg:min-h-0 lg:h-full" />
 
       </div>
     </div>
