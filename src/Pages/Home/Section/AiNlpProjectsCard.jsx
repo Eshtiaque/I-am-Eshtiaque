@@ -77,12 +77,13 @@ const AiNlpProjectsCard = ({ delay, className }) => {
             </span>
           </div>
 
-          <motion.div 
-            whileHover={{ scale: 1.1, rotate: 10 }}
-            className="w-9 h-9 rounded-full bg-pink-950/100 backdrop-blur-md border border-white/10 flex items-center justify-center text-white group-hover:bg-pink-500 transition-all shadow-lg"
-          >
-            <FiArrowUpRight size={16} />
-          </motion.div>
+          {/* Glassmorphism Arrow Button */}
+                    <motion.div 
+                      whileHover={{ scale: 1.1, rotate: 10 }}
+                      className="w-10 h-10 md:w-11 md:h-11 rounded-full bg-pink-950/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg group-hover:bg-pink-700  transition-colors duration-300 mb-1"
+                    >
+                      <FiArrowUpRight className="text-white w-5 h-5 md:w-6 md:h-6" />
+                    </motion.div>
         </div>
 
         {/* Title & Description */}

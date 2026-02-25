@@ -1,6 +1,7 @@
 import React from 'react';
 import { FiArrowUpRight } from 'react-icons/fi';
 import BentoCard from '../../../components/ui/BentoCard';
+import { motion } from 'framer-motion';
 
 const SoftSkillsCard = ({ delay, className }) => {
   const skills = [
@@ -38,9 +39,12 @@ const SoftSkillsCard = ({ delay, className }) => {
              <div className="h-10 w-10 rounded-xl bg-purple-600/10 border border-purple-500/20 flex items-center justify-center shadow-[0_0_15px_rgba(147,51,234,0.1)]">
                <span className="text-xl">🎯</span>
              </div>
-             <div className="h-10 w-10 rounded-full bg-white/5 flex items-center justify-center text-purple-300 group-hover:bg-purple-600 group-hover:text-white transition-all">
-               <FiArrowUpRight size={18} />
-             </div>
+              <motion.div 
+                      whileHover={{ scale: 1.1, rotate: 10 }}
+                      className="w-10 h-10 md:w-11 md:h-11 rounded-full bg-purple-950/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg group-hover:bg-purple-700  transition-colors duration-300 mb-1"
+                    >
+                      <FiArrowUpRight className="text-white w-5 h-5 md:w-6 md:h-6" />
+                    </motion.div>
           </div>
         </div>
 

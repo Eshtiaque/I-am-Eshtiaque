@@ -12,8 +12,7 @@ const ResearchAwardCard = ({ delay, className }) => {
     >
       
       {/* ========================================================
-          DESKTOP / LAPTOP VIEW (আপনার দেওয়া অরিজিনাল কোড)
-          এটি md স্ক্রিনের নিচে (মোবাইলে) hidden থাকবে।
+          DESKTOP / LAPTOP VIEW (OVERLAY SPLIT DESIGN)
       ======================================================== */}
       <div className="hidden md:block w-full h-full">
         {/* --- Partition 1: Top-Left (Indigo Research Part) --- */}
@@ -97,8 +96,6 @@ const ResearchAwardCard = ({ delay, className }) => {
 
       {/* ========================================================
           MOBILE VIEW
-          এটি ল্যাপটপে hidden থাকবে, শুধু মোবাইলে দেখাবে।
-          মোবাইলের জন্য হাইট ফিক্সড করা হয়েছে (h-[300px]) এবং কন্টেন্টগুলো সুন্দরভাবে সাজানো হয়েছে।
       ======================================================== */}
       {/* --- Bottom Award Part for Mobile (ULTRA STYLISH UI) --- */}
 {/* ========================================================

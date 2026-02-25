@@ -1,6 +1,7 @@
 import React from 'react';
 import { FiArrowUpRight } from 'react-icons/fi';
 import BentoCard from '../../../components/ui/BentoCard';
+import { motion } from 'framer-motion';
 //public/pexels-adi-k-182036-3222255.jpg
 
 const EducationCard = ({ delay, className }) => {
@@ -42,9 +43,13 @@ const EducationCard = ({ delay, className }) => {
           </div>
 
           {/* Premium Blue Arrow Button */}
-          <div className="h-9 w-9 rounded-xl bg-blue-600 border border-blue-500 flex items-center justify-center shadow-[0_0_15px_rgba(37,99,235,0.2)] group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all duration-300">
-            <FiArrowUpRight className="text-white text-lg" />
-          </div>
+           {/* Glassmorphism Arrow Button */}
+                    <motion.div 
+                                         whileHover={{ scale: 1.1, rotate: 10 }}
+                                         className="w-10 h-10 md:w-11 md:h-11 rounded-full bg-blue-950/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg group-hover:bg-blue-700  transition-colors duration-300 mb-1"
+                                       >
+                                         <FiArrowUpRight className="text-white w-5 h-5 md:w-6 md:h-6" />
+                                       </motion.div>
         </div>
 
         {/* Bottom Section: Details & Metadata */}

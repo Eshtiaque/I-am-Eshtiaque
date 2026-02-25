@@ -17,10 +17,9 @@ import AiNlpProjectsCard from './Section/AiNlpProjectsCard';
 
 const Home = () => {
   return (
-    // ল্যাপটপে (md) একদম ফিক্সড h-screen এবং overflow-hidden থাকবে
     <div className="w-full  min-h-screen md:h-screen bg-[#060606] text-white p-2 md:p-4 flex items-center justify-center overflow-y-auto md:overflow-hidden font-sans">
       
-      {/* ল্যাপটপের গ্রিড লজিক একদম আগের মতো (6 col, 4 row) */}
+      {/*  (6 col, 4 row) */}
       <div className="w-full h-full max-w-[1450px] grid grid-cols-1 md:grid-cols-6 md:grid-rows-4 gap-3 md:gap-4">
         
         {/* ১. হিরো সেকশন - ২x২ (Row 1-2) */}
@@ -47,7 +46,7 @@ const Home = () => {
         {/* ৮. সফট স্কিলস কার্ড - ২x১ (Row 3) */}
         <SoftSkillsCard delay={0.8} />
 
-        {/* ৯. Volunteer & Research - এই একটি জায়গায় গ্রিড ব্যবহার করা হয়েছে ল্যাপটপ ভিউ ঠিক রাখতে */}
+        {/* ৯. Volunteer & Research - */}
         <div className="md:col-span-1 md:row-span-2 grid grid-rows-[3fr_1fr] gap-3 md:gap-4">
           <ResearchCard delay={0.9} />
           <ClubCard delay={0.95} className="min-h-[100px] md:min-h-[150px] lg:min-h-0 lg:h-full"/>

@@ -1,5 +1,6 @@
 import React from 'react';
 import Marquee from "react-fast-marquee";
+import { motion } from 'framer-motion';
 
 import { FaPython, FaReact, FaNodeJs } from "react-icons/fa";
 import { FiArrowUpRight } from 'react-icons/fi';
@@ -56,9 +57,13 @@ const Skill = ({ delay, className }) => {
           <h3 className="text-sm lg:text-lg font-bold text-gray-100">My Tech Stack</h3>
           <p className="text-[9px] lg:text-[10px] text-gray-400 mt-0.5">Specialized in ML/AI & Web 🚀</p>
         </div>
-       <div className="h-9 w-9 rounded-xl bg-slate-600 border border-slate-500 flex items-center justify-center shadow-[0_0_15px_rgba(37,99,235,0.2)] group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all duration-300">
-                   <FiArrowUpRight className="text-white text-lg" />
-                 </div>
+        {/* Glassmorphism Arrow Button */}
+                    <motion.div 
+                      whileHover={{ scale: 1.1, rotate: 10 }}
+                      className="w-10 h-10 md:w-11 md:h-11 rounded-full bg-gray-950/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg group-hover:bg-gray-700  transition-colors duration-300 mb-1"
+                    >
+                      <FiArrowUpRight className="text-white w-5 h-5 md:w-6 md:h-6" />
+                    </motion.div>
       </div>
 
       {/* Inner Container - Edge to Edge Design */}
