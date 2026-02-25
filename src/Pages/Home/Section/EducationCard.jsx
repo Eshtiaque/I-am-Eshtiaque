@@ -14,7 +14,7 @@ const EducationCard = ({ delay, className }) => {
       <div
         className="absolute inset-0 z-0 opacity-30  brightness-150 pointer-events-none group-hover:scale-105 transition-transform duration-700"
         style={{
-          backgroundImage: `url('/public/istockphoto-1161035028-612x612.jpg')`,
+          backgroundImage: `url('/istockphoto-1161035028-612x612.jpg')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}

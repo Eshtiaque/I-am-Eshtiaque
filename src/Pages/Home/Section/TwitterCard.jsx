@@ -21,7 +21,7 @@ const XCard = ({ delay, className }) => {
         <div className="flex items-center gap-2">
           <div className="h-10 w-10 rounded-full border border-white/10 overflow-hidden bg-[#121212] shadow-inner">
             <img
-              src="/public/WhatsApp Image 2026-01-01 at 12.08.27 AM.jpeg"
+              src="/WhatsApp Image 2026-01-01 at 12.08.27 AM.jpeg"
               alt="Eshtiaque Ahmed"
               className="w-full h-full object-cover"
             />

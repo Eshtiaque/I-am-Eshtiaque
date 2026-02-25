@@ -17,7 +17,7 @@ const WebProjectsCard = ({ delay, className }) => {
         transition={{ duration: 0.7, ease: "easeOut" }}
       >
         <img
-          src="public/Screenshot 2026-02-25 190314.png"
+          src="/Screenshot 2026-02-25 190314.png"
           alt="Web Ecosystems"
           className="w-full h-full object-cover object-left-top transition-opacity duration-500"
         />
