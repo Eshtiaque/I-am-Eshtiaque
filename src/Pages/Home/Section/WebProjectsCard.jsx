@@ -34,12 +34,12 @@ const WebProjectsCard = ({ delay, className }) => {
           
           {/* --- Refined Typography --- */}
           <div className="flex items-end drop-shadow-2xl">
-            <span className="text-[5.5rem] md:text-[6.5rem] font-black text-white leading-[0.75] tracking-tighter">
+            <span className="text-[5.5rem] md:text-[6.5rem] font-black text-white leading-[0.85] tracking-tighter">
               M
             </span>
             
-            <div className="flex flex-col pb-1 ml-1">
-              <span className="text-2xl uppercase md:text-3xl font-bold text-white leading-none tracking-tight mb-1">
+            <div className="flex flex-col  ml-1 ">
+              <span className="text-2xl uppercase md:text-3xl font-bold text-white leading-none tracking-tight">
                 ern
               </span>
               <span className="text-[10px] md:text-xs font-black text-emerald-400 uppercase tracking-[0.3em] leading-none">

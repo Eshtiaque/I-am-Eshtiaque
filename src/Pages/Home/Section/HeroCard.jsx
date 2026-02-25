@@ -6,7 +6,7 @@ const HeroCard = ({ delay, className }) => {
   return (
     <BentoCard 
       delay={delay} 
-      className={`md:col-span-2 hover:border-b-orange-400 md:row-span-2 relative overflow-hidden bg-[#030303] border border-white/[0.05] p-6 lg:p-8 flex flex-col justify-between ${className}`}
+      className={`md:col-span-2 hover:border-orange-400  md:row-span-2 relative overflow-hidden bg-[#030303] border border-white/[0.05] p-6 lg:p-8 flex flex-col justify-between ${className}`}
     >
       {/* Premium Radial Gradient -  */}
       <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-orange-600/40 blur-[40px] rounded-full pointer-events-none" />

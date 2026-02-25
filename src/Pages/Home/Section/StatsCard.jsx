@@ -12,26 +12,26 @@ const StatsCard = ({ delay, className }) => {
       <div className="absolute bottom-0 left-0 w-24 h-24 bg-emerald-500/10 blur-[45px] rounded-full pointer-events-none group-hover:bg-emerald-500/20 transition-all duration-700" />
 
       {/* --- Main Content Grid --- */}
-      <div className="relative z-10 space-y-5">
+      <div className="relative z-10 mb-1">
         
         {/* Row 1: Projects (Text Left, Number Right) */}
-        <div className="flex items-center justify-between gap-2 border-b border-white/[0.03] pb-4">
+        <div className="flex justify-between gap-2 border-b border-white/[0.03] ">
           <div className="flex flex-col">
-            <span className="text-[7px] font-black text-cyan-500 uppercase tracking-widest mb-0.5">Completed</span>
+            <span className="text-[12px] font-black text-cyan-500 uppercase tracking-widest mb-0.5 mt-3">Completed</span>
             <p className="text-[10px] font-bold text-gray-400 uppercase leading-none">Projects</p>
           </div>
-          <h4 className="text-4xl lg:text-5xl font-black text-white tracking-tighter leading-none group-hover:text-cyan-400 transition-colors duration-500">
+          <h4 className="text-4xl lg:text-7xl font-black text-white tracking-tighter leading-none group-hover:text-cyan-400 transition-colors duration-500">
             25<span className="text-cyan-500/50 text-2xl">+</span>
           </h4>
         </div>
 
         {/* Row 2: Experience (Number Left, Text Right - For Balance) */}
-        <div className="flex items-center justify-between gap-2">
-          <h4 className="text-4xl lg:text-5xl font-black text-white tracking-tighter leading-none group-hover:text-emerald-400 transition-colors duration-500">
-            2<span className="text-emerald-500/50 text-2xl">+</span>
+        <div className="flex items-end justify-between ">
+          <h4 className="text-4xl lg:text-7xl font-black text-white tracking-tighter leading-none group-hover:text-emerald-400 transition-colors duration-500">
+            2 <span className="text-emerald-500/50 text-2xl">+</span>
           </h4>
-          <div className="flex flex-col text-right">
-            <span className="text-[7px] font-black text-emerald-500 uppercase tracking-widest mb-0.5">Professional</span>
+          <div className="flex flex-col text-right mb-2">
+            <span className="text-[12px] font-black text-emerald-500 uppercase tracking-widest mb-0.5 ">Professional</span>
             <p className="text-[10px] font-bold text-gray-400 uppercase leading-none">Years Exp.</p>
           </div>
         </div>

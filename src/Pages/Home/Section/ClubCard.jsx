@@ -12,11 +12,11 @@ const ClubCard = ({ delay, className }) => {
       
       {/* --- Top Right Arrow --- */}
       <div className="absolute top-3 right-3 z-20 text-cyan-400 group-hover:text-white transition-all duration-300">
-        <FiArrowUpRight size={30} />
+        <FiArrowUpRight size={24} />
       </div>
 
       {/* --- Top 2 Static Lines --- */}
-      <div className="relative z-10 flex flex-col gap-1.5 mb-6">
+      <div className="relative z-10 flex flex-col gap-1 mb-6">
         {/* Line 1: Role */}
         <h3 className="text-[12px] font-semibold text-white uppercase tracking-tighter leading-tight">
           Backend Coordinator
