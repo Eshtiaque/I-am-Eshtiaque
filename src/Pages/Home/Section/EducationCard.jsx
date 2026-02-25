@@ -1,7 +1,7 @@
 import React from 'react';
 import { FiArrowUpRight } from 'react-icons/fi';
-import BentoCard from '../../../components/ui/BentoCard';
 import { motion } from 'framer-motion';
+import BentoCard from '../../../components/ui/BentoCard';
 //public/pexels-adi-k-182036-3222255.jpg
 
 const EducationCard = ({ delay, className }) => {
