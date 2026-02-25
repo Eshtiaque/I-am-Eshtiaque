@@ -1,10 +1,10 @@
 import React from 'react';
-import { 
-  SiGit, SiFirebase, SiVercel, 
-  SiFigma, SiPostman, SiDocker, SiStreamlit 
+import {
+  SiGit, SiFirebase, SiVercel,
+  SiFigma, SiPostman, SiDocker, SiStreamlit
 } from "react-icons/si";
 import { FiArrowUpRight } from 'react-icons/fi';
-import BentoCard from '../../../components/ui/BentoCard';
+import BentoCard from '../../../Components/ui/BentoCard';
 
 const ICON_SIZE = 24;
 
@@ -13,7 +13,7 @@ const tools = [
   { name: 'Docker', icon: <SiDocker size={ICON_SIZE} color="#2496ED" />, link: 'https://www.docker.com/' },
   { name: 'Firebase', icon: <SiFirebase size={ICON_SIZE} color="#FFCA28" />, link: 'https://firebase.google.com/' },
   { name: 'Figma', icon: <SiFigma size={ICON_SIZE} color="#F24E1E" />, link: 'https://www.figma.com/' },
-  { name: 'Streamlit', icon: <SiStreamlit size={ICON_SIZE} color="#FF4B4B" />, link: 'https://streamlit.io/' },  
+  { name: 'Streamlit', icon: <SiStreamlit size={ICON_SIZE} color="#FF4B4B" />, link: 'https://streamlit.io/' },
   { name: 'Vercel', icon: <SiVercel size={ICON_SIZE} color="#ffffff" />, link: 'https://vercel.com/' },
   { name: 'Postman', icon: <SiPostman size={ICON_SIZE} color="#FF6C37" />, link: 'https://www.postman.com/' },
 ];
@@ -21,10 +21,10 @@ const tools = [
 const ToolsCard = ({ delay, className }) => {
   return (
     <BentoCard
-      delay={delay} 
+      delay={delay}
       className={`md:col-span-1 md:row-span-1 relative overflow-hidden bg-[#050505] border-none p-4 flex flex-col justify-between group ${className}`}
     >
-      
+
       {/* --- Animated Background Shimmer --- */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <div className="absolute inset-0 w-[200%] h-full bg-gradient-to-r from-transparent via-blue-500/5 to-transparent -translate-x-full animate-shimmer-fast" />
@@ -44,7 +44,7 @@ const ToolsCard = ({ delay, className }) => {
       {/* --- Grid of Icons with Floating Animation --- */}
       <div className="relative z-10 grid grid-cols-4 gap-3 flex-1 items-center py-2">
         {tools.map((tool, index) => (
-          <a 
+          <a
             key={index}
             href={tool.link}
             target="_blank"
@@ -52,8 +52,8 @@ const ToolsCard = ({ delay, className }) => {
             title={tool.name}
             className="flex items-center justify-center aspect-square rounded-lg bg-white/[0.03] border border-white/[0.05] hover:bg-white/[0.08] hover:border-blue-500/40 transition-all duration-300 group/icon shadow-lg overflow-hidden"
             style={{
-                animation: `float 3s ease-in-out infinite`,
-                animationDelay: `${index * 0.2}s`
+              animation: `float 3s ease-in-out infinite`,
+              animationDelay: `${index * 0.2}s`
             }}
           >
             <div className="group-hover/icon:scale-110 group-hover/icon:rotate-6 transition-all duration-300">
@@ -69,7 +69,8 @@ const ToolsCard = ({ delay, className }) => {
       </div>
 
       {/* Custom Styles */}
-      <style dangerouslySetInnerHTML={{ __html: `
+      <style dangerouslySetInnerHTML={{
+        __html: `
         @keyframes shimmer-fast {
           0% { transform: translateX(-100%); }
           100% { transform: translateX(100%); }

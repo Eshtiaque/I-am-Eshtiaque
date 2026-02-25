@@ -5,15 +5,15 @@ import { motion } from 'framer-motion';
 import { FaPython, FaReact, FaNodeJs } from "react-icons/fa";
 import { FiArrowUpRight } from 'react-icons/fi';
 
-import { 
-  SiTensorflow, SiPytorch, SiMongodb, SiExpress, 
+import {
+  SiTensorflow, SiPytorch, SiMongodb, SiExpress,
   SiTailwindcss, SiJavascript, SiScikitlearn, SiPandas, SiNumpy,
-  SiHtml5, SiCss3, SiFirebase, SiGit, SiGithub, 
+  SiHtml5, SiCss3, SiFirebase, SiGit, SiGithub,
   SiFigma, SiPostman, SiVercel, SiStreamlit
 } from "react-icons/si";
-import BentoCard from '../../../components/ui/BentoCard';
+import BentoCard from '../../../Components/ui/BentoCard';
 
-const ICON_SIZE = 36; 
+const ICON_SIZE = 36;
 
 const allSkills = [
   // Programming & ML
@@ -46,11 +46,11 @@ const allSkills = [
 
 const Skill = ({ delay, className }) => {
   return (
-    <BentoCard 
-      delay={delay} 
+    <BentoCard
+      delay={delay}
       className={`bg-gradient-to-br from-[#161622] via-[#111111] to-[#0a0a0a] p-3 lg:p-4 flex flex-col justify-between border border-gray-800/60 shadow-xl group overflow-hidden ${className}`}
     >
-      
+
       {/* Header */}
       <div className="flex justify-between items-start mb-3">
         <div>
@@ -58,21 +58,21 @@ const Skill = ({ delay, className }) => {
           <p className="text-[9px] lg:text-[10px] text-gray-400 mt-0.5">Specialized in ML/AI & Web 🚀</p>
         </div>
         {/* Glassmorphism Arrow Button */}
-                    <motion.div 
-                      whileHover={{ scale: 1.1, rotate: 10 }}
-                      className="w-10 h-10 md:w-11 md:h-11 rounded-full bg-gray-950/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg group-hover:bg-gray-700  transition-colors duration-300 mb-1"
-                    >
-                      <FiArrowUpRight className="text-white w-5 h-5 md:w-6 md:h-6" />
-                    </motion.div>
+        <motion.div
+          whileHover={{ scale: 1.1, rotate: 10 }}
+          className="w-10 h-10 md:w-11 md:h-11 rounded-full bg-gray-950/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg group-hover:bg-gray-700  transition-colors duration-300 mb-1"
+        >
+          <FiArrowUpRight className="text-white w-5 h-5 md:w-6 md:h-6" />
+        </motion.div>
       </div>
 
       {/* Inner Container - Edge to Edge Design */}
-<div className="bg-gradient-to-r from-[#050505] via-[#151515] to-[#050505] border border-l-0 border-white/5 rounded-l-2xl rounded-r-none py-3 flex items-center overflow-hidden shadow-[inset_0_0_20px_rgba(255,255,255,0.02)] flex-1 relative min-h-[40px] -mr-3 lg:-mr-4">        
-        <Marquee 
-          speed={40} 
-          direction="left" 
-          gradient={true} 
-          gradientColor="#050505" 
+      <div className="bg-gradient-to-r from-[#050505] via-[#151515] to-[#050505] border border-l-0 border-white/5 rounded-l-2xl rounded-r-none py-3 flex items-center overflow-hidden shadow-[inset_0_0_20px_rgba(255,255,255,0.02)] flex-1 relative min-h-[40px] -mr-3 lg:-mr-4">
+        <Marquee
+          speed={40}
+          direction="left"
+          gradient={true}
+          gradientColor="#050505"
           gradientWidth={40}
           pauseOnHover={true}
           className="overflow-y-visible"
@@ -87,7 +87,7 @@ const Skill = ({ delay, className }) => {
         </Marquee>
 
       </div>
-      
+
     </BentoCard>
   );
 };

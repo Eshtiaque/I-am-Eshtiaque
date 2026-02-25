@@ -1,29 +1,29 @@
 import React from 'react';
 import { FiArrowUpRight } from 'react-icons/fi';
-import BentoCard from '../../../components/ui/BentoCard';
+import BentoCard from '../../../Components/ui/BentoCard';
 import { motion } from 'framer-motion';
 
 const SoftSkillsCard = ({ delay, className }) => {
   const skills = [
-    "Team Lead", "Agile", "Problem Solving", "Analytical", 
-    "Strategic Planning", "Adaptability", "Critical Thinking", 
+    "Team Lead", "Agile", "Problem Solving", "Analytical",
+    "Strategic Planning", "Adaptability", "Critical Thinking",
     "Collaboration", "Time Management", "Communication"
   ];
 
   const doubleSkills = [...skills, ...skills];
 
   return (
-    <BentoCard 
-      delay={delay} 
+    <BentoCard
+      delay={delay}
       className={`md:col-span-2 md:row-span-1 relative overflow-hidden bg-[#050008] border border-purple-500/20 p-5 group cursor-pointer transition-all duration-500 hover:border-purple-400 ${className}`}
     >
-      
+
       {/* --- Glossy Background Effects --- */}
       <div className="absolute top-[-20%] right-[-10%] w-[300px] h-[300px] bg-purple-600/10 blur-[80px] rounded-full pointer-events-none" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(147,51,234,0.1),transparent)] pointer-events-none" />
 
       <div className="relative z-10 flex flex-col h-full justify-between">
-        
+
         {/* Top Section: Title & Icon */}
         <div className="flex justify-between items-start">
           <div className="space-y-1">
@@ -34,17 +34,17 @@ const SoftSkillsCard = ({ delay, className }) => {
               Core competencies developed through leadership and AI research.
             </p>
           </div>
-          
+
           <div className="flex items-center gap-3">
-             <div className="h-10 w-10 rounded-xl bg-purple-600/10 border border-purple-500/20 flex items-center justify-center shadow-[0_0_15px_rgba(147,51,234,0.1)]">
-               <span className="text-xl">🎯</span>
-             </div>
-              <motion.div 
-                      whileHover={{ scale: 1.1, rotate: 10 }}
-                      className="w-10 h-10 md:w-11 md:h-11 rounded-full bg-purple-950/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg group-hover:bg-purple-700  transition-colors duration-300 mb-1"
-                    >
-                      <FiArrowUpRight className="text-white w-5 h-5 md:w-6 md:h-6" />
-                    </motion.div>
+            <div className="h-10 w-10 rounded-xl bg-purple-600/10 border border-purple-500/20 flex items-center justify-center shadow-[0_0_15px_rgba(147,51,234,0.1)]">
+              <span className="text-xl">🎯</span>
+            </div>
+            <motion.div
+              whileHover={{ scale: 1.1, rotate: 10 }}
+              className="w-10 h-10 md:w-11 md:h-11 rounded-full bg-purple-950/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg group-hover:bg-purple-700  transition-colors duration-300 mb-1"
+            >
+              <FiArrowUpRight className="text-white w-5 h-5 md:w-6 md:h-6" />
+            </motion.div>
           </div>
         </div>
 
@@ -69,7 +69,8 @@ const SoftSkillsCard = ({ delay, className }) => {
       </div>
 
       {/* --- Updated CSS for Left to Right --- */}
-      <style dangerouslySetInnerHTML={{ __html: `
+      <style dangerouslySetInnerHTML={{
+        __html: `
         @keyframes marquee-ltr {
           0% { transform: translateX(-50%); }
           100% { transform: translateX(0); }

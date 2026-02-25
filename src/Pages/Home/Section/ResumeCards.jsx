@@ -1,21 +1,21 @@
 import React from 'react';
 import { FiDownload } from 'react-icons/fi';
-import BentoCard from '../../../components/ui/BentoCard';
+import BentoCard from '../../../Components/ui/BentoCard';
 
 const ResumeCards = ({ delay, className }) => {
   return (
     <div className={`md:col-span-1 md:row-span-1 grid grid-rows-2 gap-3 md:gap-4 ${className}`}>
-      
+
       {/* ১. Web Resume Button */}
       <BentoCard
-        delay={delay} 
+        delay={delay}
         className="relative overflow-hidden group bg-white/[0.03] backdrop-blur-md border border-white/[0.08] p-4 flex items-center justify-between hover:bg-white/[0.06] transition-all duration-300 cursor-pointer"
       >
         <div className="flex flex-col">
           <span className="text-[8px] font-black text-blue-500 uppercase tracking-widest mb-1">Portfolio</span>
           <h3 className="text-[11px] lg:text-xs font-semibold text-white tracking-tight">MERN Resume</h3>
         </div>
-        
+
         {/* Download Icon Box */}
         <div className="h-8 w-8 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center group-hover:bg-blue-500 group-hover:text-white transition-all duration-500">
           <FiDownload className="text-sm" />
@@ -26,15 +26,15 @@ const ResumeCards = ({ delay, className }) => {
       </BentoCard>
 
       {/* ২. AI & ML Resume Button */}
-      <BentoCard 
-        delay={delay + 0.05} 
+      <BentoCard
+        delay={delay + 0.05}
         className="relative overflow-hidden group bg-white/[0.03] backdrop-blur-md border border-white/[0.08] p-4 flex items-center justify-between hover:bg-white/[0.06] transition-all duration-300 cursor-pointer"
       >
         <div className="flex flex-col">
           <span className="text-[8px] font-black text-purple-500 uppercase tracking-widest mb-1">Specialized</span>
           <h3 className="text-[11px] lg:text-xs font-semibold text-white tracking-tight">AI & ML Resume</h3>
         </div>
-        
+
         {/* Download Icon Box */}
         <div className="h-8 w-8 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center group-hover:bg-purple-500 group-hover:text-white transition-all duration-500">
           <FiDownload className="text-sm" />

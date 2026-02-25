@@ -1,17 +1,17 @@
 import React from 'react';
 import { FiArrowUpRight } from 'react-icons/fi';
 import { motion } from 'framer-motion';
-import BentoCard from '../../../components/ui/BentoCard';
+import BentoCard from '../../../Components/ui/BentoCard';
 //public/pexels-adi-k-182036-3222255.jpg
 
 const EducationCard = ({ delay, className }) => {
   return (
     <BentoCard
-      delay={delay} 
+      delay={delay}
       className={`md:col-span-2 md:row-span-1 hover:border-blue-400 relative overflow-hidden group border border-white/5 bg-[#080808] transition-all duration-500 hover:border-blue-500/30 ${className}`}
     >
       {/* Background: Blueprint with Gradient Overlay */}
-      <div 
+      <div
         className="absolute inset-0 z-0 opacity-30  brightness-150 pointer-events-none group-hover:scale-105 transition-transform duration-700"
         style={{
           backgroundImage: `url('/public/istockphoto-1161035028-612x612.jpg')`,
@@ -23,7 +23,7 @@ const EducationCard = ({ delay, className }) => {
 
       {/* Main Content Container */}
       <div className="relative z-10 h-full w-full  flex flex-col justify-between">
-        
+
         {/* Top Section: Header & Action */}
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-4">
@@ -43,13 +43,13 @@ const EducationCard = ({ delay, className }) => {
           </div>
 
           {/* Premium Blue Arrow Button */}
-           {/* Glassmorphism Arrow Button */}
-                    <motion.div 
-                                         whileHover={{ scale: 1.1, rotate: 10 }}
-                                         className="w-10 h-10 md:w-11 md:h-11 rounded-full bg-blue-950/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg group-hover:bg-blue-700  transition-colors duration-300 mb-1"
-                                       >
-                                         <FiArrowUpRight className="text-white w-5 h-5 md:w-6 md:h-6" />
-                                       </motion.div>
+          {/* Glassmorphism Arrow Button */}
+          <motion.div
+            whileHover={{ scale: 1.1, rotate: 10 }}
+            className="w-10 h-10 md:w-11 md:h-11 rounded-full bg-blue-950/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg group-hover:bg-blue-700  transition-colors duration-300 mb-1"
+          >
+            <FiArrowUpRight className="text-white w-5 h-5 md:w-6 md:h-6" />
+          </motion.div>
         </div>
 
         {/* Bottom Section: Details & Metadata */}
@@ -67,7 +67,7 @@ const EducationCard = ({ delay, className }) => {
             </div>
           </div>
 
-          
+
         </div>
 
       </div>

@@ -1,5 +1,5 @@
 import React from 'react';
-import BentoCard from '../../../components/ui/BentoCard';
+import BentoCard from '../../../Components/ui/BentoCard';
 
 const StatsCard = ({ delay, className }) => {
   return (
@@ -13,7 +13,7 @@ const StatsCard = ({ delay, className }) => {
 
       {/* --- Main Content Grid --- */}
       <div className="relative z-10 mb-1">
-        
+
         {/* Row 1: Projects (Text Left, Number Right) */}
         <div className="flex justify-between gap-2 border-b border-white/[0.03] ">
           <div className="flex flex-col">

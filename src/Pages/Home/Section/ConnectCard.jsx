@@ -1,45 +1,45 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { FaGithub, FaKaggle, FaMediumM, FaTwitter } from 'react-icons/fa';
-import BentoCard from '../../../components/ui/BentoCard';
+import BentoCard from '../../../Components/ui/BentoCard';
 
 const ConnectCard = ({ delay, className }) => {
   const socials = [
-    { 
+    {
       type: 'image',
       src: '/linkedin.png', // আপনার public ফোল্ডারে এই নামে ফাইলটি রাখুন
-      link: "#", 
+      link: "#",
       label: "LinkedIn"
     },
-    { 
+    {
       type: 'icon',
-      icon: <FaGithub />, 
-      link: "https://github.com/", 
-      color: "text-white" 
+      icon: <FaGithub />,
+      link: "https://github.com/",
+      color: "text-white"
     },
-    { 
+    {
       type: 'icon',
-      icon: <FaKaggle />, 
-      link: "#", 
-      color: "text-[#20BEFF]" 
+      icon: <FaKaggle />,
+      link: "#",
+      color: "text-[#20BEFF]"
     },
-    { 
+    {
       type: 'image',
-      src: '/gmail.png', 
-      link: "mailto:your@email.com", 
+      src: '/gmail.png',
+      link: "mailto:your@email.com",
       label: "Gmail"
     },
-    { 
+    {
       type: 'icon',
-      icon: <FaTwitter />, 
-      link: "#", 
-      color: "text-[#1DA1F2]" 
+      icon: <FaTwitter />,
+      link: "#",
+      color: "text-[#1DA1F2]"
     },
-    { 
+    {
       type: 'icon',
-      icon: <FaMediumM />, 
-      link: "#", 
-      color: "text-white" 
+      icon: <FaMediumM />,
+      link: "#",
+      color: "text-white"
     },
   ];
 
@@ -76,9 +76,9 @@ const ConnectCard = ({ delay, className }) => {
           >
             {social.type === 'image' ? (
               <div className="h-9 w-9 rounded-lg p-1.5 flex items-center justify-center shadow-lg transition-transform">
-                <img 
-                  src={social.src} 
-                  alt={social.label} 
+                <img
+                  src={social.src}
+                  alt={social.label}
                   className="w-full h-full object-contain"
                 />
               </div>

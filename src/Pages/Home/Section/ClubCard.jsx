@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { FiArrowUpRight } from 'react-icons/fi';
-import BentoCard from '../../../components/ui/BentoCard';
+import BentoCard from '../../../Components/ui/BentoCard';
 
 const ClubCard = ({ delay, className }) => {
   return (
@@ -9,7 +9,7 @@ const ClubCard = ({ delay, className }) => {
       delay={delay}
       className={`relative overflow-hidden bg-gradient-to-br pt-8 from-[#083344] via-[#050505] to-black border-none p-4 flex flex-col justify-center group cursor-pointer ${className}`}
     >
-      
+
       {/* --- Top Right Arrow --- */}
       <div className="absolute top-3 right-3 z-20 text-cyan-400 group-hover:text-white transition-all duration-300">
         <FiArrowUpRight size={24} />
@@ -28,19 +28,19 @@ const ClubCard = ({ delay, className }) => {
         </p>
       </div>
 
-    
+
       <div className="absolute bottom-1 left-0 w-full overflow-hidden whitespace-nowrap z-10 py-1">
         <motion.div
-          animate={{ x: [0, -800] }} 
-          transition={{ 
-            duration: 15, 
-            repeat: Infinity, 
-            ease: "linear" 
+          animate={{ x: [0, -800] }}
+          transition={{
+            duration: 15,
+            repeat: Infinity,
+            ease: "linear"
           }}
           className="inline-block"
         >
           <p className="text-[12px] font-medium text-gray-400/80 uppercase tracking-tight leading-snug">
-            IEEE Computer Society Bangladesh Chapter &nbsp;&nbsp;—&nbsp;&nbsp; 
+            IEEE Computer Society Bangladesh Chapter &nbsp;&nbsp;—&nbsp;&nbsp;
             IEEE Computer Society Bangladesh Chapter &nbsp;&nbsp;—&nbsp;&nbsp;
             IEEE Computer Society Bangladesh Chapter &nbsp;&nbsp;—&nbsp;&nbsp;
             IEEE Computer Society Bangladesh Chapter &nbsp;&nbsp;—&nbsp;&nbsp;
