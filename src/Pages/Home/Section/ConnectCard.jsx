@@ -91,14 +91,6 @@ const ConnectCard = ({ delay, className }) => {
         ))}
       </div>
 
-      {/* Footer Branding */}
-      <div className="relative z-10 mt-2">
-        <div className="h-[1px] w-8 bg-gradient-to-r from-cyan-500 to-transparent mb-1.5" />
-        <p className="text-[10px] font-bold text-gray-500 group-hover:text-gray-300 transition-colors">
-          Digital Presence
-        </p>
-      </div>
-
       {/* Hover Shine Effect */}
       <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.01] to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 pointer-events-none" />
     </BentoCard>

@@ -6,7 +6,7 @@ const ContactCard = ({ delay, className }) => {
   return (
     <BentoCard
       delay={delay}
-      className={`md:col-span-1 md:row-span-1 relative overflow-hidden bg-black border-none p-0 flex items-center justify-center group cursor-pointer ${className}`}
+      className={`md:col-span-1 md:row-span-1 min-h-[200px] md:min-h-[200px] lg:min-h-0 lg:h-full relative overflow-hidden bg-black border-none p-0 flex items-center justify-center group cursor-pointer ${className}`}
     >
       
       {/* --- Background Image from Public Folder --- */}
