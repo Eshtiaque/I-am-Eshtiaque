@@ -2,6 +2,7 @@ import React from 'react';
 import { FiArrowUpRight } from 'react-icons/fi';
 import { motion } from 'framer-motion';
 import BentoCard from '../../../Components/ui/BentoCard';
+import { Link } from 'react-router-dom';
 //public/pexels-adi-k-182036-3222255.jpg
 
 const EducationCard = ({ delay, className }) => {
@@ -48,7 +49,9 @@ const EducationCard = ({ delay, className }) => {
             whileHover={{ scale: 1.1, rotate: 10 }}
             className="w-10 h-10 md:w-11 md:h-11 rounded-full bg-blue-950/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg group-hover:bg-blue-700  transition-colors duration-300 mb-1"
           >
-            <FiArrowUpRight className="text-white w-5 h-5 md:w-6 md:h-6" />
+            <Link to="/education" className="text-white w-5 h-5 md:w-6 md:h-6">
+              <FiArrowUpRight className="text-white w-5 h-5 md:w-6 md:h-6" />
+            </Link>
           </motion.div>
         </div>
 
