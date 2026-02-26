@@ -8,7 +8,7 @@ const XCard = ({ delay, className }) => {
   return (
     <BentoCard
       delay={delay}
-      className={`md:col-span-1 hover:border-t-white  md:row-span-1 relative overflow-hidden bg-[#050505]  p-3.5 flex flex-col justify-between group cursor-pointer ${className}`}
+      className={`md:col-span-1 hover:border-t-blue-500  md:row-span-1 relative overflow-hidden bg-[#050505]  px-3.5 pb-3.5 pt-3.5 flex flex-col justify-between group cursor-pointer ${className}`}
     >
 
       {/* --- Background: Subtle Tech Map & Aura --- */}
@@ -17,7 +17,7 @@ const XCard = ({ delay, className }) => {
       </div>
 
       {/* --- Top: Profile & Branding --- */}
-      <div className="relative z-10 flex justify-between items-start">
+      <div className="relative z-10 flex justify-between items-start mb-1">
         <div className="flex items-center gap-2">
           <div className="h-10 w-10 rounded-full border border-white/10 overflow-hidden bg-[#121212] shadow-inner">
             <img
@@ -35,7 +35,7 @@ const XCard = ({ delay, className }) => {
       </div>
 
       {/* --- Middle: The Powerful Quote --- */}
-      <div className="relative z-10 my-2">
+      <div className="relative z-10 my-1">
         <p className="font-serif italic text-[18px] md:text-[11px] text-indigo-100/90 leading-relaxed tracking-wide">
     "Face the <span className="text-white font-bold not-italic">Failure</span>, until the <span className="text-white font-bold not-italic">Failure</span> fails to face you"
   </p>
