@@ -6,11 +6,9 @@ import {
   SiTensorflow, SiPytorch, SiMongodb, SiExpress,
   SiTailwindcss, SiJavascript, SiScikitlearn, SiPandas, SiNumpy,
   SiFirebase, SiGit, SiGithub, SiFigma, SiPostman, SiVercel, SiStreamlit, SiDocker,
-  SiHtml5, SiCss3,SiOverleaf 
+  SiHtml5, SiCss3, SiOverleaf 
 } from "react-icons/si";
 import Navbar from '../../Components/shared/Navbar'; 
-
-
 
 const SkillsPage = () => {
 
@@ -55,7 +53,6 @@ const SkillsPage = () => {
   ];
 
   // ── 4. Soft Skills ──
-
   const softSkills = [
     { label: 'Team Lead',         color: '#a78bfa' },
     { label: 'Agile',             color: '#818cf8' },
@@ -73,7 +70,7 @@ const SkillsPage = () => {
     { label: '...',           color: '#a78bfa' },
   ];
 
-  // ── Floating Text Items for Marquee (Replaced Images) ──
+  // ── Floating Text Items for Marquee ──
   const floatingItems = [
     { text: "Machine Learning", icon: "🧠" },
     { text: "Deep Learning",    icon: "⚡" },
@@ -125,8 +122,8 @@ const SkillsPage = () => {
   );
 
   return (
-    // No Scroll Container
-    <div className="h-screen w-full overflow-hidden text-white relative flex flex-col bg-[#050014] font-sans">
+    // মোবাইলে স্ক্রল হবে (overflow-y-auto), ল্যাপটপে স্ক্রল বন্ধ (md:overflow-hidden)
+    <div className="min-h-screen md:h-screen w-full overflow-x-hidden overflow-y-auto md:overflow-hidden text-white relative flex flex-col bg-[#050014] font-sans">
 
       {/* ── Custom Styles for Scrolling Marquee ── */}
       <style dangerouslySetInnerHTML={{__html: `
@@ -151,13 +148,13 @@ const SkillsPage = () => {
         <Navbar theme="purple" />
       </div>
 
-      {/* ── 3 COLUMN MAIN LAYOUT ── */}
-      <div className="relative z-10 w-full max-w-[1600px] mx-auto flex-1 min-h-0 grid grid-cols-1 md:grid-cols-12 gap-8 px-6 lg:px-12 pt-6 pb-8">
+      {/* ── MAIN LAYOUT (Mobile: Stacked, Desktop: 3 Columns) ── */}
+      <div className="relative z-10 w-full max-w-[1600px] mx-auto flex-1 min-h-0 flex flex-col md:grid md:grid-cols-12 gap-10 md:gap-8 px-6 lg:px-12 pt-6 pb-12 md:pb-8">
         
         {/* ========================================================
             COLUMN 1: Back Button & Text Marquee (Col-span 3)
         ======================================================== */}
-        <div className="flex flex-col h-full md:col-span-3">
+        <div className="flex flex-col h-[300px] md:h-full md:col-span-3 order-3 md:order-1 mt-8 md:mt-0">
           
           <motion.a href="/" 
             initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}
@@ -168,10 +165,10 @@ const SkillsPage = () => {
             <span className="tracking-[0.2em] uppercase text-[10px] font-bold text-gray-400 group-hover:text-white transition-colors">Back</span>
           </motion.a>
 
-          {/* New Floating Text Marquee */}
+          {/* Floating Text Marquee */}
           <div className="flex-1 min-h-0 relative overflow-hidden" 
-               style={{ maskImage: 'linear-gradient(to bottom, transparent, black 10%, black 90%, transparent)' }}>
-            
+               style={{ maskImage: 'linear-gradient(to bottom, transparent, black 10%, black 90%, transparent)' }}
+               >
             <div className="absolute top-0 left-0 w-full animate-scroll-down flex flex-col">
               {[...Array(2)].map((_, loopIndex) => (
                 <div key={loopIndex} className="flex flex-col gap-6 pb-6">
@@ -182,9 +179,9 @@ const SkillsPage = () => {
 
                     return (
                       <div key={idx} 
-                        className={`flex items-center gap-3 px-4 py-0.5 rounded-full   w-fit  ${alignClass}`}
+                        className={`flex items-center gap-3 px-4 py-0.5 rounded-full w-fit ${alignClass}`}
+                        // style={{ background: 'rgba(255,255,255,0.02)', borderColor: borderColor, boxShadow: `0 0 15px ${glowColor}` }}
                       >
-                        {/* <span className="text-lg drop-shadow-md">{item.icon}</span> */}
                         <span className="text-[10px] lg:text-[11px] font-bold tracking-[0.2em] text-gray-300 uppercase">{item.text}</span>
                       </div>
                     )
@@ -199,8 +196,9 @@ const SkillsPage = () => {
         {/* ========================================================
             COLUMN 2: The Two Timelines (Col-span 5)
         ======================================================== */}
-        <div className="flex flex-col h-full md:col-span-5 justify-end pb-4 px-2 lg:px-6">
-          <div className="grid grid-cols-2 gap-6 w-full h-full pt-4">
+        <div className="flex flex-col h-full md:col-span-5 md:justify-end pb-4 px-0 md:px-2 lg:px-6 order-4 md:order-2">
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 md:gap-6 w-full h-full pt-4">
             
             {/* Web Stack */}
             <div className="flex flex-col h-full justify-center">
@@ -218,7 +216,7 @@ const SkillsPage = () => {
         {/* ========================================================
             COLUMN 3: Arsenal Text + Tools + Soft Skills (Col-span 4)
         ======================================================== */}
-        <div className="flex flex-col h-full md:col-span-4 justify-between pb-4">
+        <div className="flex flex-col h-full md:col-span-4 justify-between pb-4 order-1 md:order-3 gap-12 md:gap-0">
           
           {/* 1. Stylish Title (Top Right) */}
           <motion.div 
@@ -249,7 +247,7 @@ const SkillsPage = () => {
             <p className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 mb-4 pr-1">
               Favorite Tools
             </p>
-            <div className="flex flex-row flex-nowrap justify-end gap-4 w-full">
+            <div className="flex flex-row flex-wrap md:flex-nowrap justify-end gap-4 w-full">
               {tools.map((t, i) => (
                 <div key={i} title={t.name}
                   className="transition-transform duration-300 hover:scale-125 hover:-translate-y-1 cursor-pointer shrink-0"
@@ -268,18 +266,20 @@ const SkillsPage = () => {
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 }}
             className="shrink-0"
           >
-            <div className="] backdrop-blur-xl border-none border-white/[0.08]  rounded-[2rem] shadow-xl group hover:border-fuchsia-500/30 transition-colors duration-500">
-              <div className="flex items-center gap-3 mb-4">
-                {/* <div className="w-7 h-7 rounded-full bg-fuchsia-500/10 border border-fuchsia-500/20 flex items-center justify-center text-xs">🎯</div> */}
+            <div className="backdrop-blur-xl border-none border-white/[0.08] rounded-[2rem] shadow-xl group hover:border-fuchsia-500/30 transition-colors duration-500 p-4 md:p-0">
+              <div className="flex items-center gap-3 mb-4 justify-end md:justify-start">
                 <p className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-300">Soft Skills</p>
               </div>
-              <div className="flex flex-wrap gap-2.5">
+              <div className="flex flex-wrap justify-end md:justify-start gap-2.5">
                 {softSkills.map((s, i) => (
-                  <div key={i}
+                  <motion.div key={i}
+                    
+                    animate={{ y: [0, -8, 0] }}
+                    transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut", delay: i * 0.2 }}
                     className="px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all duration-300 hover:scale-105 cursor-default"
                     style={{ background: `rgba(255,255,255,0.03)`, border: `1px solid ${s.color}40`, color: s.color }}>
                     {s.label}
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </div>

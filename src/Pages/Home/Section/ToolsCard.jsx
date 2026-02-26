@@ -5,6 +5,7 @@ import {
 } from "react-icons/si";
 import { FiArrowUpRight } from 'react-icons/fi';
 import BentoCard from '../../../Components/ui/BentoCard';
+import { Link } from 'react-router-dom';
 
 const ICON_SIZE = 24;
 
@@ -63,9 +64,12 @@ const ToolsCard = ({ delay, className }) => {
         ))}
 
         {/* Action Button */}
+        <Link to="/skills">
         <div className="flex items-center justify-center aspect-square rounded-lg bg-blue-600/10 border border-blue-500/20 group-hover:bg-blue-600 group-hover:text-white transition-all duration-500 cursor-pointer animate-pulse-slow">
           <FiArrowUpRight className="text-blue-400 group-hover:text-white text-base" />
         </div>
+        </Link>
+        
       </div>
 
       {/* Custom Styles */}
