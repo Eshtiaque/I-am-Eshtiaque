@@ -24,7 +24,7 @@ const AboutPage = () => {
       {/* FIXED RIGHT SIDEBAR */}
       <div className="hidden lg:flex flex-col gap-4 fixed top-8 right-8 xl:right-16 w-[28%] xl:w-[23%] z-30">
         <StatsCard delay={1.2} className="lg:h-48  shadow-2xl border-white/[0.05] bg-white/[0.02] backdrop-blur-sm" />
-        <ResumeCards delay={1.0} className="lg:h-32 shadow-2xl border-white/[0.05] bg-white/[0.02] backdrop-blur-sm" />
+        <ResumeCards delay={1.0} className="lg:h-32 shadow-2xl backdrop-blur-sm" />
         <ConnectCard delay={1.3} className="shadow-2xl border-white/[0.05] bg-white/[0.02] backdrop-blur-sm" />
         <ContactCard delay={1.4} className="shadow-2xl border-white/[0.05] bg-white/[0.02] backdrop-blur-sm" />
       </div>
