@@ -1,5 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { motion, useAnimationFrame } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import emailjs from '@emailjs/browser';
 import {
   FaArrowLeft, FaEnvelope, FaPaperPlane, FaGithub, FaLinkedin,
   FaTwitter, FaFacebook, FaInstagram, FaCheckCircle, FaBriefcase,
@@ -8,8 +9,15 @@ import {
 import { SiLeetcode } from 'react-icons/si';
 import Navbar from '../../Components/shared/Navbar';
 
+// ─────────────────────────────────────────
+// EMAILJS CONFIG — 
+// ─────────────────────────────────────────
+const EMAILJS_SERVICE_ID  = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+const EMAILJS_PUBLIC_KEY  = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
 /* ─────────────────────────────────────────
-   Floating Social Icon (orbiting / floating)
+   Floating Social Icon
 ───────────────────────────────────────── */
 const FloatIcon = ({ icon, color, style, delay = 0, amplitude = 18, duration = 3 }) => {
   return (
@@ -37,15 +45,40 @@ const HireMePage = () => {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const handleChange = e => setForm(p => ({ ...p, [e.target.name]: e.target.value }));
 
+  // ✅ EmailJS send — goes to est.ahmed111@gmail.com
   const handleSubmit = async () => {
-    if (!form.name || !form.email || !form.message) return;
+    if (!form.name || !form.email || !form.message) {
+      setError('Please fill in Name, Email and Message.');
+      return;
+    }
+    setError('');
     setLoading(true);
-    await new Promise(r => setTimeout(r, 1600));
-    setLoading(false);
-    setSent(true);
+
+    try {
+      await emailjs.send(
+  EMAILJS_SERVICE_ID,
+  EMAILJS_TEMPLATE_ID,
+  {
+    user_name:  form.name,      
+    from_name:  form.name,      
+    from_email: form.email,     
+    subject:    form.subject || 'New message from portfolio',
+    message:    form.message,
+    reply_to:   form.email,    
+  },
+  EMAILJS_PUBLIC_KEY
+);
+      setSent(true);
+    } catch (err) {
+      console.error('EmailJS error:', err);
+      setError('Something went wrong. Please try again or email directly.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const leftSocials = [
@@ -77,7 +110,6 @@ const HireMePage = () => {
           <FloatIcon key={i} icon={s.icon} color={s.color} delay={s.delay}
             style={{ top: s.top, left: s.left }} amplitude={14 + i * 3} duration={2.8 + i * 0.4} />
         ))}
-        {/* vertical line */}
         <div className="absolute left-[52px] top-[5%] bottom-[5%] w-px bg-gradient-to-b from-transparent via-white/10 to-transparent" />
       </div>
 
@@ -94,21 +126,6 @@ const HireMePage = () => {
       <div className="relative z-10 min-h-screen flex flex-col px-4 lg:px-36 pt-12">
         <Navbar theme="orange"/>
 
-        {/* Back Button */}
-        {/* <motion.div
-          initial={{ opacity: 0, y: -16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="w-full mb-10"
-        >
-          <a href="/" className="inline-flex items-center gap-3 text-sm font-medium text-gray-400 hover:text-white transition-colors group w-fit">
-            <div className="p-2.5 rounded-full bg-white/5 border border-white/5 group-hover:bg-white/10 group-hover:border-orange-500/30 transition-all duration-300">
-              <FaArrowLeft className="text-xs group-hover:-translate-x-1 transition-transform duration-300 text-orange-400" />
-            </div>
-            <span className="tracking-widest uppercase text-[10px] font-bold text-gray-300 group-hover:text-white">Back to Home</span>
-          </a>
-        </motion.div> */}
-
         {/* ── 2 COLUMN GRID ── */}
         <div className="grid grid-cols-1 lg:mt-20 lg:grid-cols-2 gap-10 lg:gap-16 items-start w-full">
 
@@ -122,7 +139,7 @@ const HireMePage = () => {
             {/* Header */}
             <div>
               <p className="text-orange-400 tracking-[0.3em] uppercase text-xs font-bold mb-4 lg:mt-0 md:mt-0 mt-16">Available for Work</p>
-              <h1 className="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-none  drop-shadow-2xl">
+              <h1 className="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-none drop-shadow-2xl">
                 Hire{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-white to-orange-500">
                   Me.
@@ -191,8 +208,7 @@ const HireMePage = () => {
           >
           {!sent ? (
             <div className="bg-white/[0.02] border border-white/[0.06] rounded-[2rem] p-2 md:p-8 backdrop-blur-md shadow-2xl relative overflow-hidden group hover:border-orange-500/20 transition-colors duration-500">
-              
-              {/* glow inside card */}
+
               <div className="absolute inset-0 bg-gradient-to-br from-orange-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
               <div className="absolute -top-10 -right-10 w-48 h-48 bg-orange-500/10 blur-[80px] rounded-full pointer-events-none" />
 
@@ -254,6 +270,11 @@ const HireMePage = () => {
                   />
                 </div>
 
+                {/* ✅ Error message */}
+                {error && (
+                  <p className="text-red-400 text-xs mb-3 px-1">{error}</p>
+                )}
+
                 {/* Submit */}
                 <motion.button
                   onClick={handleSubmit}
@@ -280,7 +301,7 @@ const HireMePage = () => {
 
                 <p className="text-center text-gray-600 text-xs mt-2">
                   Or reach me directly at{' '}
-                  <a href="mailto:eshtiaque111@email.com" className="text-orange-400 hover:underline">eshtiaque111@email.com</a>
+                  <a href="mailto:est.ahmed111@gmail.com" className="text-orange-400 hover:underline">est.ahmed111@gmail.com</a>
                 </p>
               </div>
             </div>
@@ -306,7 +327,7 @@ const HireMePage = () => {
                 I'll get back to you at <span className="text-orange-400">{form.email}</span> within 24 hours.
               </p>
               <motion.button
-                onClick={() => { setSent(false); setForm({ name: '', email: '', subject: '', message: '' }); }}
+                onClick={() => { setSent(false); setForm({ name: '', email: '', subject: '', message: '' }); setError(''); }}
                 whileHover={{ scale: 1.03 }}
                 className="px-8 py-3 rounded-2xl bg-white/[0.05] border border-white/[0.1] text-white text-sm font-medium hover:border-orange-500/30 transition-all duration-300"
               >

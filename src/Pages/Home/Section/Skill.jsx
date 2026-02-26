@@ -12,6 +12,7 @@ import {
   SiFigma, SiPostman, SiVercel, SiStreamlit
 } from "react-icons/si";
 import BentoCard from '../../../Components/ui/BentoCard';
+import { Link } from 'react-router-dom';
 
 const ICON_SIZE = 36;
 
@@ -58,12 +59,11 @@ const Skill = ({ delay, className }) => {
           <p className="text-[9px] lg:text-[10px] text-gray-400 mt-0.5">Specialized in ML/AI & Web 🚀</p>
         </div>
         {/* Glassmorphism Arrow Button */}
-        <motion.div
-          whileHover={{ scale: 1.1, rotate: 10 }}
-          className="w-10 h-10 md:w-11 md:h-11 rounded-full bg-gray-950/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg group-hover:bg-gray-700  transition-colors duration-300 mb-1"
-        >
-          <FiArrowUpRight className="text-white w-5 h-5 md:w-6 md:h-6" />
-        </motion.div>
+        <Link to="/skills" className="group">
+          <div className="w-10 h-10 md:w-11 md:h-11 rounded-full bg-gray-950/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg group-hover:bg-gray-700  transition-colors duration-300 mb-1">
+            <FiArrowUpRight className="text-white w-5 h-5 md:w-6 md:h-6" />
+          </div>
+        </Link>
       </div>
 
       {/* Inner Container - Edge to Edge Design */}
