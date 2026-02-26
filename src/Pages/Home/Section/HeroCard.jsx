@@ -39,8 +39,8 @@ const HeroCard = ({ delay, className }) => {
   </ul>
 
   <a
-    href="mailto:est.ahmed111@gmail.com"
-    className="px-4 py-1.5 md:px-5 md:py-2 bg-white text-black hover:bg-purple-500 hover:text-white transition-all rounded-full text-[10px] md:text-[11px] font-bold shadow-lg shadow-white/5 whitespace-nowrap"
+    href="/Hire"
+    className="px-4 py-1.5 md:px-5 md:py-2 bg-white text-black hover:bg-orange-500 hover:text-white transition-all rounded-full text-[10px] md:text-[11px] font-bold shadow-lg shadow-white/5 whitespace-nowrap"
   >
     Hire Me
   </a>

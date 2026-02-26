@@ -2,32 +2,70 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { NavLink } from 'react-router-dom';
 
-const Navbar = () => {
+const Navbar = ({ theme = 'purple' }) => {
   const navLinks = [
     { name: 'Home', path: '/' },
-    { name: 'Projects', path: '/projects' },
     { name: 'About', path: '/about' },
   ];
+
+  const themeStyles = {
+    purple: {
+      dot: 'text-purple-500',
+      activeText: 'text-purple-400',
+      btnBg: 'bg-purple-600/20',
+      btnText: 'text-purple-400',
+      btnHoverBg: 'hover:bg-purple-600',
+    },
+    orange: {
+      dot: 'text-orange-500',
+      activeText: 'text-orange-400',
+      btnBg: 'bg-orange-600/20',
+      btnText: 'text-orange-400',
+      btnHoverBg: 'hover:bg-orange-600',
+    },
+    indigo: {
+      dot: 'text-indigo-500',
+      activeText: 'text-indigo-400',
+      btnBg: 'bg-indigo-600/20',
+      btnText: 'text-indigo-400',
+      btnHoverBg: 'hover:bg-indigo-600',
+    }
+  };
+
+  const current = themeStyles[theme] || themeStyles.purple;
 
   return (
     <motion.nav 
       initial={{ y: -50, opacity: 0, x: "-50%" }}
       animate={{ y: 0, opacity: 1, x: "-50%" }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className="fixed top-6 left-1/2 z-50 flex items-center px-6 py-3 rounded-full bg-white/5 backdrop-blur-md border border-white/10 shadow-lg"
+      className="fixed top-4 left-1/2 z-50 flex items-center px-3 py-1 rounded-full bg-white/5 backdrop-blur-md border border-white/10 shadow-lg"
     >
-      <div className="text-white font-bold text-lg tracking-wider mr-6 border-r border-white/20 pr-6">
-        EA<span className="text-purple-500">.</span>
+      {/* ========================================================
+          Signature Logo Section
+      ======================================================== */}
+      <div className="flex items-baseline mr-6 border-r border-white/20 pr-6">
+        <span 
+          style={{ fontFamily: "'Dancing Script', cursive" }} 
+          className="text-white text-2xl md:text-3xl font-bold tracking-wider"
+        >
+          Eshtiaque
+        </span>
+        <span className={`${current.dot} font-black text-3xl leading-none`}>.</span>
       </div>
 
+      {/* Navigation Links */}
       <ul className="flex items-center gap-6">
         {navLinks.map((link, index) => (
-          <li key={index}>
+          <li 
+            key={index} 
+            className={link.name === 'Home' ? 'hidden md:block' : ''}
+          >
             <NavLink 
               to={link.path}
               className={({ isActive }) => 
                 `text-sm font-medium transition-colors ${
-                  isActive ? 'text-purple-400' : 'text-gray-400 hover:text-white'
+                  isActive ? current.activeText : 'text-gray-400 hover:text-white'
                 }`
               }
             >
@@ -37,11 +75,12 @@ const Navbar = () => {
         ))}
       </ul>
 
+      {/* Dynamic Hire Me Button */}
       <a 
-        href="mailto:est.ahmed111@gmail.com" 
-        className="ml-6 px-4 py-1.5 bg-purple-600/20 text-purple-400 hover:bg-purple-600 hover:text-white transition-colors rounded-full text-xs font-bold"
+        href="/Hire" 
+        className={`ml-6 px-8  py-1.5 ${current.btnBg} ${current.btnText} ${current.btnHoverBg} hover:text-white transition-colors rounded-full text-xs font-bold`}
       >
-        Hire Me
+        HireMe
       </a>
     </motion.nav>
   );
