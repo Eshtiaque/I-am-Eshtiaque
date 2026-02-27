@@ -13,6 +13,7 @@ const ResumeCards = ({ delay, className }) => {
     setMounted(true);
   }, []);
 
+  const isLocal = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
   // ── Resume Data Configuration (Exact File Names) ──
   const resumes = {
     mern: {
@@ -134,7 +135,7 @@ const ResumeCards = ({ delay, className }) => {
                 </div>
 
                 {/* ── PDF Preview Area ── */}
-                <div className="flex-1 w-full bg-[#030008] relative overflow-hidden ">
+                {/* <div className="flex-1 w-full bg-[#030008] relative overflow-hidden ">
                   <div className="absolute inset-0 flex items-center justify-center text-gray-600 text-xs font-medium tracking-widest uppercase pb-10">
                     <span className="animate-pulse">Loading Document...</span>
                   </div>
@@ -144,7 +145,25 @@ const ResumeCards = ({ delay, className }) => {
                     className="absolute inset-0 w-full h-full z-10 px-1"
                     style={{ border: 'none' }}
                   />
-                </div>
+                </div> */}
+                {/* ── PDF Preview Area (Smart Detection for Local & Live) ── */}
+<div className="flex-1 w-full bg-[#030008] relative overflow-hidden mt-2">
+  <div className="absolute inset-0 flex items-center justify-center text-gray-600 text-xs font-medium tracking-widest uppercase pb-10">
+    <span className="animate-pulse">Loading Document...</span>
+  </div>
+  
+  <iframe 
+    // 🔥 ম্যাজিক: লোকালহোস্টে নরমাল ভিউ, আর লাইভ সাইটে গুগল ডক্স ভিউয়ার 🔥
+    src={
+      isLocal 
+        ? `${resumes[selectedResume].file}#view=Fit&scrollbar=0&toolbar=0&navpanes=0` 
+        : `https://docs.google.com/gview?url=${window.location.origin}${resumes[selectedResume].file}&embedded=true`
+    } 
+    title="Resume Preview"
+    className="absolute inset-0 w-full h-full z-10 px-1"
+    style={{ border: 'none' }}
+  />
+</div>
 
                 {/* ── Footer / Premium 3D Glass Download Button ── */}
 <div className="p-4 md:p-5 bg-white/[0.01] flex justify-center shrink-0">
