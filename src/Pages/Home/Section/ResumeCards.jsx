@@ -153,7 +153,6 @@ const ResumeCards = ({ delay, className }) => {
   </div>
   
   <iframe 
-    // 🔥 ম্যাজিক: লোকালহোস্টে নরমাল ভিউ, আর লাইভ সাইটে গুগল ডক্স ভিউয়ার 🔥
     src={
       isLocal 
         ? `${resumes[selectedResume].file}#view=Fit&scrollbar=0&toolbar=0&navpanes=0` 
