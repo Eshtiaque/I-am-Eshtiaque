@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { FiCpu, FiArrowUpRight } from 'react-icons/fi';
 import BentoCard from '../../../Components/ui/BentoCard';
+import { Link } from 'react-router-dom';
 
 const AiNlpProjectsCard = ({ delay, className }) => {
   const bgImages = [
@@ -82,7 +83,9 @@ const AiNlpProjectsCard = ({ delay, className }) => {
             whileHover={{ scale: 1.1, rotate: 10 }}
             className="w-10 h-10 md:w-11 md:h-11 rounded-full bg-pink-950/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg group-hover:bg-pink-700  transition-colors duration-300 mb-1"
           >
+            <Link to="/aiProjects">
             <FiArrowUpRight className="text-white w-5 h-5 md:w-6 md:h-6" />
+            </Link>
           </motion.div>
         </div>
 

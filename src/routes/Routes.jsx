@@ -8,6 +8,8 @@ import EducationPage from '../Pages/EducationPage/EducationPage'
 import ConnectPageBig from '../Pages/CreativeConnect/CreativeConnect'
 import AchievementsPage from '../Pages/Achievements/Achievements'
 import ResearchPage from '../Pages/Research/Research'
+import AIProjectsPage from '../Pages/AIProjects/AIProjects'
+import WebProjectsPage from '../Pages/WebProjects/WebProjects'
 
 
 export const router = createBrowserRouter([
@@ -23,6 +25,8 @@ export const router = createBrowserRouter([
       {path:'/connect', element: <ConnectPageBig />},
       {path:'/achievements', element: <AchievementsPage />},
       {path:'/research', element: <ResearchPage />},
+      {path:'/aiProjects', element: <AIProjectsPage />},
+      {path:'/webProjects', element: <WebProjectsPage />},
 
     ]
   },

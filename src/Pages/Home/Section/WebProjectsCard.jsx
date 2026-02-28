@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { FiArrowUpRight } from 'react-icons/fi';
 import BentoCard from '../../../Components/ui/BentoCard';
+import { Link } from 'react-router-dom';
 
 const WebProjectsCard = ({ delay, className }) => {
   return (
@@ -53,7 +54,9 @@ const WebProjectsCard = ({ delay, className }) => {
             whileHover={{ scale: 1.1, rotate: 10 }}
             className="w-10 h-10 md:w-11 md:h-11 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg group-hover:bg-emerald-500 group-hover:border-emerald-400 transition-colors duration-300 mb-1"
           >
+            <Link to="/webProjects">
             <FiArrowUpRight className="text-white w-5 h-5 md:w-6 md:h-6" />
+            </Link>
           </motion.div>
 
         </div>
