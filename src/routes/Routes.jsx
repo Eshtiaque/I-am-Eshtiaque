@@ -5,6 +5,9 @@ import About from '../Pages/About/About'
 import HireMePage from '../Pages/HireMePage/HireMePage'
 import SkillPage from '../Pages/SkillPage/SkillPage'
 import EducationPage from '../Pages/EducationPage/EducationPage'
+import ConnectPageBig from '../Pages/CreativeConnect/CreativeConnect'
+import AchievementsPage from '../Pages/Achievements/Achievements'
+import ResearchPage from '../Pages/Research/Research'
 
 
 export const router = createBrowserRouter([
@@ -16,7 +19,10 @@ export const router = createBrowserRouter([
       { path: '/about', element: <About /> },
       {path:'/Hire', element: <HireMePage />},
       {path:'/skills', element: <SkillPage />},
-      {path:'/education', element: <EducationPage />}
+      {path:'/education', element: <EducationPage />},
+      {path:'/connect', element: <ConnectPageBig />},
+      {path:'/achievements', element: <AchievementsPage />},
+      {path:'/research', element: <ResearchPage />},
 
     ]
   },

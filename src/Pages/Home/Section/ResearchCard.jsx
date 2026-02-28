@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { FaAward } from 'react-icons/fa';
 import { GiPapers } from 'react-icons/gi';
 import BentoCard from '../../../Components/ui/BentoCard';
+import { Link } from 'react-router-dom';
 
 const ResearchAwardCard = ({ delay, className }) => {
   return (
@@ -14,6 +15,7 @@ const ResearchAwardCard = ({ delay, className }) => {
       {/* ========================================================
           DESKTOP / LAPTOP VIEW (OVERLAY SPLIT DESIGN)
       ======================================================== */}
+      <Link to="/research">
       <div className="hidden md:block w-full h-full">
         {/* --- Partition 1: Top-Left (Indigo Research Part) --- */}
         <div
@@ -53,6 +55,7 @@ const ResearchAwardCard = ({ delay, className }) => {
         </div>
 
         {/* --- Partition 2: Bottom-Right (Matte Black with Yellow Text) --- */}
+        <Link to="/achievements">
         <div
           className="absolute inset-0 z-10 bg-gradient-to-tl from-[#0a0a0a] via-[#121212] to-black p-5 flex flex-col justify-end items-end"
           style={{
@@ -90,7 +93,9 @@ const ResearchAwardCard = ({ delay, className }) => {
           </div>
           <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-yellow-600/5 blur-[80px] rounded-full pointer-events-none transition-all duration-1000 group-hover:bg-yellow-600/10" />
         </div>
+        </Link>
       </div>
+      </Link>
 
 
 

@@ -2,6 +2,9 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { FaAward } from 'react-icons/fa';
 import BentoCard from '../../../Components/ui/BentoCard';
+import { Link } from 'react-router-dom';
+import { FiArrowUpRight } from 'react-icons/fi';
+
 
 const AchievementCard = ({ delay, className }) => {
   const certificates = [
@@ -47,13 +50,11 @@ const AchievementCard = ({ delay, className }) => {
       style={{ backgroundImage: 'radial-gradient(#4f46e5 0.5px, transparent 0.5px)', backgroundSize: '10px 10px' }} />
 
     <div className="relative z-10">
-      {/* Verified টেক্সট - মোবাইলে ১১ পিক্সেল, ল্যাপটপে ১০ পিক্সেল */}
       <h3 className="text-[22px] sm:text-[24px] md:text-[20px] font-black uppercase tracking-tighter leading-[0.9] flex flex-col">
         <span className="text-gray-400 text-[16px] md:text-[10px] tracking-[0.3em] mb-2 md:mb-1">
           Verified
         </span>
 
-        {/* Certificates টেক্সট - মোবাইলে ২২ পিক্সেল, ল্যাপটপে ২০ পিক্সেল */}
         <span className="bg-clip-text text-transparent bg-gradient-to-r from-orange-600 via-orange-500 to-yellow-400 drop-shadow-[0_0_15px_rgba(249,115,22,0.8)]">
           Certificates
         </span>
@@ -63,8 +64,13 @@ const AchievementCard = ({ delay, className }) => {
         </span>
       </h3>
 
-      {/* Glowing Accent Line - মোবাইলে চওড়া (w-24), ল্যাপটপে আগের মতো (md:w-16) */}
       <div className="mt-5 md:mt-4 w-24 md:w-16 h-[3px] bg-gradient-to-r from-orange-600 to-transparent rounded-full shadow-[0_0_15px_rgba(249,115,22,0.6)]" />
+      
+      <Link to={"/achievements"}>
+            <div className="absolute lg:top-14 md:top-14 top-[76px] right-3 z-20 text-gray-400 group-hover:text-white transition-all duration-300">
+              <FiArrowUpRight size={24} />
+            </div>
+            </Link>
     </div>
 
     {/* Corner Gradient Glow */}

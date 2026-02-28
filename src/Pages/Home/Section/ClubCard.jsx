@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { FiArrowUpRight } from 'react-icons/fi';
 import BentoCard from '../../../Components/ui/BentoCard';
+import { Link } from 'react-router-dom';
 
 const ClubCard = ({ delay, className }) => {
   return (
@@ -11,9 +12,12 @@ const ClubCard = ({ delay, className }) => {
     >
 
       {/* --- Top Right Arrow --- */}
+      <Link to={"/achievements"}>
       <div className="absolute top-3 right-3 z-20 text-cyan-400 group-hover:text-white transition-all duration-300">
         <FiArrowUpRight size={24} />
       </div>
+      </Link>
+      
 
       {/* --- Top 2 Static Lines --- */}
       <div className="relative z-10 flex flex-col gap-1 mb-6">
