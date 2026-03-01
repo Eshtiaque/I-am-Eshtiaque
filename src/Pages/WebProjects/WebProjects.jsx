@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { FiArrowLeft, FiGithub, FiExternalLink, FiArrowRight, FiInfo } from 'react-icons/fi';
 import { FaReact, FaNodeJs, FaLeaf, FaDatabase } from 'react-icons/fa';
 import Navbar from '../../Components/shared/Navbar';
@@ -19,8 +19,7 @@ export default function WebProjectsPage() {
   const row3 = [...featuredProjects, ...featuredProjects, ...featuredProjects]; 
   const row4 = [...[...featuredProjects].reverse(), ...[...featuredProjects].reverse(), ...[...featuredProjects].reverse()]; 
 
-  // ── 2. Project Data for the Checkerboard 27-Grid System ──
-  // 1 থেকে 27 এর মধ্যে বিজোড় ঘরগুলো (1,3,5...27) মোট 14 টি। তাই 14টি প্রজেক্ট ডাটা লাগবে।
+  // ── 2. Project Data for the 16-Grid System (4x4 Matrix) ──
   const nanoProjects = [
     { id: 1, title: "AI Chatbot UI", category: "Artificial Intelligence", tags: ["Python", "OpenAI"], img: "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=800" },
     { id: 2, title: "Weather App", category: "Web Application", tags: ["React", "API"], img: "https://images.unsplash.com/photo-1561484930-998b6a7b22e8?q=80&w=800" },
@@ -29,25 +28,18 @@ export default function WebProjectsPage() {
     { id: 5, title: "E-Learning", category: "Education", tags: ["MERN", "AWS"], img: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?q=80&w=800" },
     { id: 6, title: "Blog Platform", category: "Content", tags: ["Markdown", "Next.js"], img: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=800" },
     { id: 7, title: "Social Connect", category: "Social Media", tags: ["Node.js", "Socket"], img: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=800" },
-    { id: 8, title: "Recipe Finder", category: "Lifestyle", tags: ["React", "Tailwind"], img: "https://images.unsplash.com/photo-1466637574441-749b8f19452f?q=80&w=800" },
-    { id: 9, title: "Admin Core Pro", category: "Dashboard", tags: ["Vue.js", "Firebase"], img: "https://images.unsplash.com/photo-1555099962-4199c345e5dd?q=80&w=800" },
-    { id: 10, title: "Health-ease", category: "Healthcare", tags: ["MongoDB", "Express"], img: "/pexels-ian-panelo-3571551.jpg" },
-    { id: 11, title: "Nature-Nest", category: "E-Commerce", tags: ["Next.js", "Stripe"], img: "https://images.unsplash.com/photo-1472141521881-95d0e87e2e39?q=80&w=800" },
-    { id: 12, title: "Saas Analytics", category: "Dashboard", tags: ["TypeScript", "Recharts"], img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800" },
-    { id: 13, title: "Finance App", category: "Finance", tags: ["React Native"], img: "https://images.unsplash.com/photo-1616077168079-7e09a6a715f0?q=80&w=800" },
-    { id: 14, title: "Web Engine", category: "Backend", tags: ["Go", "PostgreSQL"], img: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800" }
+    { id: 8, title: "Recipe Finder", category: "Lifestyle", tags: ["React", "Tailwind"], img: "https://images.unsplash.com/photo-1466637574441-749b8f19452f?q=80&w=800" }
   ];
 
-  // 🔥 27-Grid Logic (Checkerboard Pattern) 🔥
-  // 1, 3, 5... (Odd) = Project | 2, 4, 6... (Even) = Leaf Image
-  const gridCells = Array.from({ length: 27 }, (_, index) => {
-    const position = index + 1; 
-    if (position % 2 !== 0) {
-      // বিজোড় ঘর (প্রজেক্ট বসবে)
-      const projectIndex = Math.floor(index / 2);
+  // 🔥 Perfect 16-Grid Logic (4 Columns) 🔥
+  // 16টি ঘরের মধ্যে 8টিতে প্রজেক্ট বসবে, বাকি 8টিতে থ্রি-ডি পাতা বসবে।
+  const projectPositions = [0, 2, 5, 7, 8, 10, 13, 15]; 
+  
+  const gridCells = Array.from({ length: 16 }, (_, index) => {
+    if (projectPositions.includes(index)) {
+      const projectIndex = projectPositions.indexOf(index);
       return { type: 'project', data: nanoProjects[projectIndex] };
     } else {
-      // জোড় ঘর (পাতার ছবি বসবে)
       return { type: 'leaf' };
     }
   });
@@ -62,7 +54,7 @@ export default function WebProjectsPage() {
          </div>
       </div>
 
-      {/* 🔥 Square-Grid Line Background 🔥 */}
+      {/* 🔥 Grid Background 🔥 */}
       <div className="fixed inset-0 pointer-events-none z-0">
          <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-[#00ff88]/15 blur-[180px] rounded-full" />
          <div className="absolute bottom-[-10%] right-[-10%] w-[40vw] h-[40vw] bg-[#00ff88]/10 blur-[150px] rounded-full" />
@@ -73,11 +65,10 @@ export default function WebProjectsPage() {
       </div>
 
       {/* =========================================
-          SECTION 1: CASCADING 4-ROW HERO
+          SECTION 1: HERO CAROUSELS
           ========================================= */}
       <div className="relative w-full min-h-[100vh] flex flex-col justify-end z-10 pt-32 pb-10 max-w-[1600px] mx-auto overflow-hidden">
         
-        {/* ── Left Side: Text Content ── */}
         <div className="absolute top-[20%] md:top-[10%] left-6 md:left-12 lg:left-16 w-[90%] md:w-[60%] lg:w-[45%] z-20 pointer-events-auto">
             <motion.a 
               href="#"
@@ -101,7 +92,6 @@ export default function WebProjectsPage() {
             </div>
         </div>
 
-        {/* ── Right Side: 4 CASCADING CAROUSELS ── */}
         <div className="w-full flex flex-col gap-3 relative z-10">
             <div 
               className="w-[80%] md:w-[35%] ml-auto overflow-hidden group relative"
@@ -142,52 +132,31 @@ export default function WebProjectsPage() {
       </div>
 
       {/* =========================================
-          SECTION 2: 27-GRID SYSTEM (Projects & Leaves)
+          SECTION 2: 16-GRID 4x4 MATRIX (Projects & 3D Leaves)
           ========================================= */}
-      <div className="relative z-10 w-full bg-[#020202]/90 backdrop-blur-3xl border-t border-[#00ff88]/10 pt-20 pb-24">
+      <div className="relative z-10 w-full bg-[#020202]/90 backdrop-blur-3xl border-t border-[#00ff88]/10 pt-20 pb-32">
         <div className="max-w-[1400px] mx-auto px-4 md:px-10 lg:px-16">
           
           <div className="mb-14 text-center md:text-left">
              <h2 className="text-3xl md:text-5xl font-black text-white mb-2">
                Eco <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ff88] to-[#a3e635]">Matrix.</span>
              </h2>
-             <p className="text-gray-400 font-light text-[11px] md:text-sm">A balanced grid blending technology with nature's architecture.</p>
+             <p className="text-gray-400 font-light text-[11px] md:text-sm">A perfect 4-column balanced grid blending technology with nature.</p>
           </div>
 
-          {/* 🔥 27 Cell Checkerboard Grid (3 columns on PC) 🔥 */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 auto-rows-[90px] md:auto-rows-[100px]">
+          {/* 🔥 4 Column Grid (lg:grid-cols-4) 🔥 */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 md:gap-6 auto-rows-[110px] md:auto-rows-[130px] pt-8">
              {gridCells.map((item, index) => {
                
-               // যদি বিজোড় ঘর হয়, তবে প্রজেক্ট (NanoGlassRow) দেখাব
                if (item.type === 'project') {
                  return (
                    <NanoGlassRow key={`project-${index}`} item={item.data} index={index + 1} />
                  );
                } 
                
-               // আর যদি জোড় ঘর হয়, তবে সুন্দর সবুজ পাতার ছবি দেখাব
+               // 🔥 3D POP-OUT LEAF CARD 🔥
                return (
-                 <motion.div 
-                   key={`leaf-${index}`} 
-                   initial={{ opacity: 0, scale: 0.95 }}
-                   whileInView={{ opacity: 1, scale: 1 }}
-                   viewport={{ once: true }}
-                   className="group w-full h-full rounded-lg overflow-hidden relative cursor-crosshair shadow-lg"
-                 >
-                   {/* Beautiful Dark Green Leaf Image */}
-                   <img 
-                     src="/public/pro/pexels-pixabay-158780.jpg" 
-                     alt="Green Leaf" 
-                     className="absolute inset-0 w-full h-full object-cover opacity-80  group-hover:grayscale-0 group-hover:opacity-90 group-hover:scale-110 transition-all duration-700" 
-                   />
-                   {/* Dark overlay to match the theme */}
-                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80 group-hover:opacity-30 transition-opacity duration-500" />
-                   
-                   {/* Subtle hover icon */}
-                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                     <FaLeaf className="text-[#00ff88] text-2xl drop-shadow-[0_0_15px_rgba(0,255,136,1)]" />
-                   </div>
-                 </motion.div>
+                 <PopOutLeafCard key={`leaf-${index}`} index={index} />
                );
              })}
           </div>
@@ -224,16 +193,9 @@ export default function WebProjectsPage() {
          </motion.div>
       </div>
 
-      {/* 🔥 Custom Keyframes 🔥 */}
       <style dangerouslySetInnerHTML={{__html: `
-        @keyframes scroll-left {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-33.33%); }
-        }
-        @keyframes scroll-right {
-          0% { transform: translateX(-33.33%); }
-          100% { transform: translateX(0); }
-        }
+        @keyframes scroll-left { 0% { transform: translateX(0); } 100% { transform: translateX(-33.33%); } }
+        @keyframes scroll-right { 0% { transform: translateX(-33.33%); } 100% { transform: translateX(0); } }
         .animate-scroll-left { animation: scroll-left 30s linear infinite; }
         .animate-scroll-left-slow { animation: scroll-left 40s linear infinite; }
         .animate-scroll-right { animation: scroll-right 35s linear infinite; }
@@ -243,6 +205,47 @@ export default function WebProjectsPage() {
       `}} />
 
     </div>
+  );
+}
+
+// ── 3D POP-OUT LEAF COMPONENT (The Magic Card) ──
+function PopOutLeafCard({ index }) {
+  // জোড়-বিজোড় অনুযায়ী পাতা ডানে বা বামে বাঁকা থাকবে যাতে দেখতে ন্যাচারাল লাগে
+  const isAlt = index % 2 === 0;
+
+  return (
+    <motion.div 
+      initial={{ opacity: 0, scale: 0.9 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
+      // 🔥 overflow-visible is key here to let the leaf pop out of the box 🔥
+      className="relative w-full h-full group z-0 hover:z-20 cursor-crosshair overflow-visible"
+    >
+       {/* ── Glass Base Box ── */}
+       <div className="absolute inset-0 rounded-2xl bg-white/[0.015] backdrop-blur-2xl border border-white/[0.05] border-t-white/[0.12] shadow-[0_4px_30px_rgba(0,0,0,0.2)] group-hover:bg-[#00ff88]/[0.05] group-hover:border-[#00ff88]/30 transition-all duration-500 overflow-hidden">
+          {/* Subtle inside glow on hover */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-[#00ff88]/20 blur-2xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+       </div>
+       
+       {/* ── Center subtle icon ── */}
+       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+         <FaLeaf className="text-white/10 text-xl group-hover:text-transparent transition-colors duration-300" />
+       </div>
+
+       {/* ── 3D Popping Out Leaf (Transparent PNG) ── */}
+       {/* পাতাটি বক্সের সীমানা ভেঙে বাইরে বেরিয়ে আসবে */}
+       <motion.img 
+         animate={{ 
+           y: [0, isAlt ? -8 : 8, 0], 
+           rotate: [0, isAlt ? 3 : -3, 0] 
+         }}
+         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: index * 0.2 }}
+         // A reliable high-quality transparent leaf PNG
+         src="/public/pro/cc.png" 
+         alt="3D Floating Leaf" 
+         className={`absolute ${isAlt ? '-top-8 -right-6' : '-bottom-6 -left-6 rotate-180'} w-28 h-28 md:w-36 md:h-36 object-contain drop-shadow-[0_15px_20px_rgba(0,255,136,0.3)] group-hover:scale-110 group-hover:-translate-y-4 group-hover:drop-shadow-[0_20px_30px_rgba(0,255,136,0.6)] transition-all duration-500 pointer-events-none`}
+       />
+    </motion.div>
   );
 }
 
@@ -281,13 +284,12 @@ function NanoGlassRow({ item, index }) {
       initial={{ opacity: 0, scale: 0.95 }}
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true }}
-      className="w-full h-full group flex flex-row items-center justify-between p-3 md:p-4 rounded-2xl bg-white/[0.015] backdrop-blur-2xl border border-white/[0.05] border-t-white/[0.12] shadow-[0_4px_30px_rgba(0,0,0,0.2)] hover:border-[#a3e635]/90 hover:bg-white/[0.04] hover:shadow-[0_0_30px_rgba(0,255,136,0.1)] transition-all duration-500 cursor-pointer relative overflow-hidden"
+      className="w-full h-full group flex flex-row items-center justify-between p-3 md:p-4 rounded-2xl bg-white/[0.015] backdrop-blur-2xl border border-white/[0.05] border-t-white/[0.12] shadow-[0_4px_30px_rgba(0,0,0,0.2)] hover:border-[#a3e635]/90 hover:bg-white/[0.04] hover:shadow-[0_0_30px_rgba(0,255,136,0.1)] transition-all duration-500 cursor-pointer relative z-10 hover:z-20 overflow-hidden"
     >
        <div className="absolute inset-0 bg-gradient-to-r from-[#00ff88]/0 via-[#00ff88]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
        <div className="flex items-center gap-3 relative z-10 w-full overflow-hidden">
-          
-          <div className="hidden lg:block w-0 overflow-hidden group-hover:w-16 transition-all duration-500 h-10 rounded-lg bg-black shrink-0 shadow-inner">
+          <div className="hidden lg:block w-0 overflow-hidden group-hover:w-14 transition-all duration-500 h-10 rounded-lg bg-black shrink-0 shadow-inner">
              <img src={item.img} alt="thumb" className="w-full h-full object-cover opacity-80" />
           </div>
 
