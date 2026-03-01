@@ -118,7 +118,7 @@ export default function AchievementsPage() {
   whileHover={{ x: -5 }}
   className="flex items-center gap-2 md:gap-3 px-1 py-2 text-gray-400 hover:text-orange-500 transition-colors group cursor-pointer"
 >
-  <FiArrowLeft className="text-base md:text-xl group-hover:-translate-x-1 transition-transform" />
+  <FiArrowLeft className="text-base md:text-xl group-hover:-translate-x-1 transition-transform lg:block md:block hidden" />
   <span className="text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] lg:block md:block hidden">Back to base</span>
 </motion.a>
           <span className="text-[8px] md:text-[10px] font-bold uppercase tracking-[0.3em] text-gray-600 lg:block md:block hidden">Edition 2026</span>
