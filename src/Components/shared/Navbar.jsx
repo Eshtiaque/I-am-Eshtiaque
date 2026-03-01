@@ -29,7 +29,14 @@ const Navbar = ({ theme = 'purple' }) => {
       btnBg: 'bg-indigo-600/20',
       btnText: 'text-indigo-400',
       btnHoverBg: 'hover:bg-indigo-600',
-    }
+    },
+    yellow: {
+      dot: 'text-yellow-500',
+      activeText: 'text-yellow-400',
+      btnBg: 'bg-yellow-600/20',
+      btnText: 'text-yellow-400',
+      btnHoverBg: 'hover:bg-yellow-600',
+    },
   };
 
   const current = themeStyles[theme] || themeStyles.purple;
