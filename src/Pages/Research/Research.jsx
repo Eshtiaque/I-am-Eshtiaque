@@ -162,9 +162,9 @@ export default function ResearchPage() {
                    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400">
                      <FiUsers />
                    </div>
-                   <span className="text-[9px] md:text-base text-gray-300 font-medium">Total Active Experiments:</span>
+                   <span className="text-sm md:text-base text-gray-300 font-medium">Total Active Experiments:</span>
                 </div>
-                <span className="text-2xl md:text-6xl font-black text-yellow-400">18</span>
+                <span className="text-6xl md:text-6xl font-black text-yellow-400">18</span>
              </motion.div>
           </motion.div>
 
