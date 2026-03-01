@@ -166,8 +166,8 @@ export default function ResearchPage() {
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 }}
             className="col-span-1 lg:col-span-6 flex flex-col justify-center px-4 md:px-10 text-center lg:text-left order-1 lg:order-2"
           >
-            <div className="inline-flex justify-center lg:justify-start items-center gap-2 mb-6">
-               <span className="text-5xl md:text-7xl font-black text-yellow-400" style={{ fontFamily: "'Playfair Display', serif" }}>03</span>
+            <div className="inline-flex justify-end lg:justify-end items-end gap-2 mb-6">
+               <span className="text-5xl md:text-9xl font-black text-yellow-400" style={{ fontFamily: "'Playfair Display', serif" }}>03</span>
                <div className="h-[2px] w-12 bg-yellow-400/50 hidden lg:block" />
             </div>
             
