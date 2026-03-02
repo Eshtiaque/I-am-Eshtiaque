@@ -32,7 +32,6 @@ export default function WebProjectsPage() {
   ];
 
   // 🔥 Perfect 16-Grid Logic (4 Columns) 🔥
-  // 16টি ঘরের মধ্যে 8টিতে প্রজেক্ট বসবে, বাকি 8টিতে থ্রি-ডি পাতা বসবে।
   const projectPositions = [0, 2, 5, 7, 8, 10, 13, 15]; 
   
   const gridCells = Array.from({ length: 16 }, (_, index) => {
@@ -132,9 +131,50 @@ export default function WebProjectsPage() {
       </div>
 
       {/* =========================================
-          SECTION 2: 16-GRID 4x4 MATRIX (Projects & 3D Leaves)
+          SECTION 1.5: FULL WIDTH SKILL TYPOGRAPHY
           ========================================= */}
-      <div className="relative z-10 w-full bg-[#020202]/90 backdrop-blur-3xl border-t border-[#00ff88]/10 pt-20 pb-32">
+      <div className="relative z-10 w-full bg-black/50 backdrop-blur-md py-20 md:py-32 px-6 md:px-16 border-t border-b border-white/[0.05]">
+         <div className="max-w-full mx-auto text-center ">
+            
+            {/* Small top label */}
+            <motion.div 
+               initial={{ opacity: 0, y: 20 }}
+               whileInView={{ opacity: 1, y: 0 }}
+               viewport={{ once: true }}
+               className="flex items-end justify-end md:justify-end gap-2 text-[#00ff88] text-[10px] md:text-xs uppercase tracking-[0.3em] font-bold mb-6"
+            >
+               <span className="w-2 h-2 rounded-full bg-[#00ff88] animate-pulse" /> Core Capabilities
+            </motion.div>
+            
+            {/* The Big Statement */}
+            <motion.h2 
+               initial={{ opacity: 0, y: 20 }}
+               whileInView={{ opacity: 1, y: 0 }}
+               viewport={{ once: true }}
+               transition={{ delay: 0.1 }}
+               className="text-3xl md:text-5xl lg:text-[4rem] font-bold text-white leading-[1.2] md:leading-[1.1] tracking-tight md:text-right"
+            >
+               Bridging the gap between <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ff88] to-emerald-600">complex logic</span> and <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-[#a3e635]">seamless <br /> user experience.</span> 
+            </motion.h2>
+            
+            {/* Subtle sub-text */}
+            <motion.p 
+               initial={{ opacity: 0, y: 20 }}
+               whileInView={{ opacity: 1, y: 0 }}
+               viewport={{ once: true }}
+               transition={{ delay: 0.2 }}
+               className="mt-8 md:text-left text-gray-400 text-sm md:text-lg max-w-9xl font-light leading-relaxed mx-left md:mx-left-0"
+            >
+               My core stack revolves around React, Node.js, Next.js, and MongoDB, allowing me to build robust and scalable full-stack architectures. But my vision goes beyond traditional web development. I have a deep passion for Artificial Intelligence, Machine Learning, and Python-driven solutions. From architecting intelligent RAG-based chatbots and multi-tool AI agents to integrating deep learning models like Vision Transformers (ViT) and BERT, I thrive at the intersection of complex data and sleek design. My ultimate goal is to craft digital experiences where seamless, interactive UI/UX meets advanced algorithmic logic, ensuring every application is secure, blazing fast, and remarkably smart.
+            </motion.p>
+
+         </div>
+      </div>
+
+      {/* =========================================
+          SECTION 2: 16-GRID 4x4 MATRIX (Sequential Fade-In)
+          ========================================= */}
+      <div className="relative z-10 w-full bg-[#020202]/90 backdrop-blur-3xl pt-24 pb-20">
         <div className="max-w-[1400px] mx-auto px-4 md:px-10 lg:px-16">
           
           <div className="mb-14 text-center md:text-left">
@@ -144,19 +184,24 @@ export default function WebProjectsPage() {
              <p className="text-gray-400 font-light text-[11px] md:text-sm">A perfect 4-column balanced grid blending technology with nature.</p>
           </div>
 
-          {/* 🔥 4 Column Grid (lg:grid-cols-4) 🔥 */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 md:gap-6 auto-rows-[110px] md:auto-rows-[130px] pt-8">
              {gridCells.map((item, index) => {
                
                if (item.type === 'project') {
                  return (
-                   <NanoGlassRow key={`project-${index}`} item={item.data} index={index + 1} />
+                   <NanoGlassRow 
+                     key={`project-${index}`} 
+                     item={item.data} 
+                     index={index} 
+                   />
                  );
                } 
                
-               // 🔥 3D POP-OUT LEAF CARD 🔥
                return (
-                 <PopOutLeafCard key={`leaf-${index}`} index={index} />
+                 <PopOutLeafCard 
+                   key={`leaf-${index}`} 
+                   index={index} 
+                 />
                );
              })}
           </div>
@@ -165,20 +210,52 @@ export default function WebProjectsPage() {
       </div>
 
       {/* =========================================
-          SECTION 3: FOOTER (GREEN RADIAL)
+          SECTION 2.5: INFINITE MARQUEE SCROLL (NEW)
           ========================================= */}
-      <div className="relative z-10 w-full py-20 md:py-28 px-6 bg-[radial-gradient(ellipse_at_bottom,_rgba(0,255,136,0.15)_0%,_rgba(0,0,0,1)_70%)] flex flex-col items-center justify-center text-center border-t border-[#00ff88]/10 overflow-hidden">
+      <div className="relative z-10 w-full overflow-hidden py-4 lg:mb-10 mb-0 ">
+         <div className="flex w-max animate-marquee whitespace-nowrap items-center">
+            {/* ── Marquee Text (Repeated for infinite scroll) ── */}
+            {[...Array(6)].map((_, i) => (
+              <span key={i} className="flex items-center">
+                 <span className="text-4xl md:text-3xl font-thin tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-gray-500 to-gray-200 opacity-60 uppercase px-8">
+ I thrive at the intersection of complex data and sleek design. My ultimate goal is to craft digital experiences where seamless, interactive UI/UX meets advanced algorithmic logic, ensuring every application is secure, blazing fast, and remarkably smart.                 </span>
+                 
+              </span>
+            ))}
+         </div>
+      </div>
+
+      {/* =========================================
+          SECTION 3: FOOTER (GREEN RADIAL WITH POTTED PLANT)
+          ========================================= */}
+      <div className="relative z-10 w-full py-20 md:py-28 px-6 bg-[radial-gradient(ellipse_at_bottom,_rgba(163,230,53,0.15)_0%,_rgba(0,0,0,1)_70%)] flex flex-col items-center justify-center text-center overflow-hidden">
          <motion.div 
            initial={{ opacity: 0, y: 30 }}
            whileInView={{ opacity: 1, y: 0 }}
            viewport={{ once: true }}
-           className="max-w-2xl relative z-10"
+           className="max-w-2xl relative z-10 w-full"
          >
-            <div className="w-12 h-12 rounded-full bg-[#00ff88]/10 flex items-center justify-center text-[#00ff88] text-lg mx-auto mb-5 border border-[#00ff88]/30 shadow-[0_0_15px_rgba(0,255,136,0.2)]">
-              <FaLeaf />
-            </div>
+            
+            {/* 🔥 Potted Plant (Tob Gas) Image Section 🔥 */}
+            <motion.div 
+              initial={{ y: 20, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              transition={{ delay: 0.2 }}
+              className="relative w-32 h-32 md:w-40 md:h-40 mx-auto mb-6 cursor-pointer group"
+            >
+               <div className="absolute inset-0  blur-[30px] rounded-full animate-pulse transition-colors duration-500" />
+               
+               <img 
+                 src="/pro/managePhoto.png" 
+                 alt="Potted Plant" 
+                 className="relative z-10 w-full h-full object-contain  group-hover:scale-110 group-hover:-translate-y-2 transition-all duration-500" 
+               />
+            </motion.div>
+            
+            <hr className='w-full border-t border-[#a3e635]/20 mb-10'/>
+
             <h2 className="text-2xl md:text-4xl font-black text-white mb-4">
-              Ready to <br/> <span className="text-[#00ff88]">Innovate?</span>
+              Ready to <br/> <span className="text-[#a3e635]">Innovate?</span>
             </h2>
             <p className="text-gray-400 text-xs md:text-sm font-light leading-relaxed mb-6">
               Whether you need a full-stack application or a robust backend engine, I'm available for freelance work and full-time roles.
@@ -186,7 +263,7 @@ export default function WebProjectsPage() {
             <motion.a 
               href="/hire"
               whileHover={{ x: 5 }}
-              className="inline-flex items-center gap-2 bg-[#00ff88] hover:bg-white text-black font-bold text-[10px] uppercase tracking-[0.2em] rounded-lg px-5 py-3 transition-all shadow-[0_0_15px_rgba(0,255,136,0.3)]"
+              className="inline-flex items-center gap-2 bg-[#a3e635] hover:bg-white text-black font-bold text-[10px] uppercase tracking-[0.2em] rounded-lg px-5 py-3 transition-all shadow-[0_0_15px_rgba(163,230,53,0.3)] hover:shadow-[0_0_25px_rgba(163,230,53,0.6)]"
             >
               <FiExternalLink className="text-[12px]" /> Contact Me
             </motion.a>
@@ -194,12 +271,13 @@ export default function WebProjectsPage() {
       </div>
 
       <style dangerouslySetInnerHTML={{__html: `
-        @keyframes scroll-left { 0% { transform: translateX(0); } 100% { transform: translateX(-33.33%); } }
+        @keyframes scroll-left { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
         @keyframes scroll-right { 0% { transform: translateX(-33.33%); } 100% { transform: translateX(0); } }
         .animate-scroll-left { animation: scroll-left 30s linear infinite; }
         .animate-scroll-left-slow { animation: scroll-left 40s linear infinite; }
         .animate-scroll-right { animation: scroll-right 35s linear infinite; }
         .animate-scroll-right-slow { animation: scroll-right 45s linear infinite; }
+        .animate-marquee { animation: scroll-left 120s linear infinite; }
         .pause-animation { animation-play-state: paused; }
         @import url('https://fonts.googleapis.com/css2?family=Signatura&display=swap');
       `}} />
@@ -208,40 +286,31 @@ export default function WebProjectsPage() {
   );
 }
 
-// ── 3D POP-OUT LEAF COMPONENT (The Magic Card) ──
+// ── 3D POP-OUT LEAF COMPONENT (With Sequential Deep-to-Light Animation) ──
 function PopOutLeafCard({ index }) {
-  // জোড়-বিজোড় অনুযায়ী পাতা ডানে বা বামে বাঁকা থাকবে যাতে দেখতে ন্যাচারাল লাগে
   const isAlt = index % 2 === 0;
 
   return (
     <motion.div 
-      initial={{ opacity: 0, scale: 0.9 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true }}
-      // 🔥 overflow-visible is key here to let the leaf pop out of the box 🔥
+      // 🔥 Sequential Deep-to-Light Animation Magic 🔥
+      initial={{ opacity: 0, filter: 'brightness(0) blur(10px)' }}
+      whileInView={{ opacity: 1, filter: 'brightness(1) blur(0px)' }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.8, ease: "easeOut", delay: index * 0.15 }} // Delay increases per item
+      
       className="relative w-full h-full group z-0 hover:z-20 cursor-crosshair overflow-visible"
     >
-       {/* ── Glass Base Box ── */}
-       <div className="absolute inset-0 rounded-2xl bg-white/[0.015] backdrop-blur-2xl border border-white/[0.05] border-t-white/[0.12] shadow-[0_4px_30px_rgba(0,0,0,0.2)] group-hover:bg-[#00ff88]/[0.05] group-hover:border-[#00ff88]/30 transition-all duration-500 overflow-hidden">
-          {/* Subtle inside glow on hover */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-[#00ff88]/20 blur-2xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+       <div className="absolute inset-0 rounded-2xl  backdrop-blur-2xl border-t-white/[0.12] shadow-[0_4px_30px_rgba(0,0,0,0.2)]  transition-all duration-500 overflow-hidden">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16  blur-2xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
        </div>
        
-       {/* ── Center subtle icon ── */}
-       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-         <FaLeaf className="text-white/10 text-xl group-hover:text-transparent transition-colors duration-300" />
-       </div>
-
-       {/* ── 3D Popping Out Leaf (Transparent PNG) ── */}
-       {/* পাতাটি বক্সের সীমানা ভেঙে বাইরে বেরিয়ে আসবে */}
        <motion.img 
          animate={{ 
            y: [0, isAlt ? -8 : 8, 0], 
            rotate: [0, isAlt ? 3 : -3, 0] 
          }}
          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: index * 0.2 }}
-         // A reliable high-quality transparent leaf PNG
-         src="/public/pro/cc.png" 
+         src="/public/pro/updated3.png" 
          alt="3D Floating Leaf" 
          className={`absolute ${isAlt ? '-top-8 -right-6' : '-bottom-6 -left-6 rotate-180'} w-28 h-28 md:w-36 md:h-36 object-contain drop-shadow-[0_15px_20px_rgba(0,255,136,0.3)] group-hover:scale-110 group-hover:-translate-y-4 group-hover:drop-shadow-[0_20px_30px_rgba(0,255,136,0.6)] transition-all duration-500 pointer-events-none`}
        />
@@ -277,38 +346,54 @@ function CarouselCard({ project }) {
   );
 }
 
-// ── Reusable Component: Nano Glass Row (Projects) ──
+// ── Reusable Component: Nano Glass Row (With Sequential Deep-to-Light Animation) ──
 function NanoGlassRow({ item, index }) {
   return (
     <motion.div 
-      initial={{ opacity: 0, scale: 0.95 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true }}
-      className="w-full h-full group flex flex-row items-center justify-between p-3 md:p-4 rounded-2xl bg-white/[0.015] backdrop-blur-2xl border border-white/[0.05] border-t-white/[0.12] shadow-[0_4px_30px_rgba(0,0,0,0.2)] hover:border-[#a3e635]/90 hover:bg-white/[0.04] hover:shadow-[0_0_30px_rgba(0,255,136,0.1)] transition-all duration-500 cursor-pointer relative z-10 hover:z-20 overflow-hidden"
+      // 🔥 Sequential Deep-to-Light Animation Magic 🔥
+      initial={{ opacity: 0, filter: 'brightness(0) blur(10px)' }}
+      whileInView={{ opacity: 1, filter: 'brightness(1) blur(0px)' }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.8, ease: "easeOut", delay: index * 0.15 }} // Delay increases per item
+
+      className="w-full h-full group flex flex-row items-center justify-between p-3 md:p-4 rounded-2xl bg-black backdrop-blur-2xl border border-white/[0.05] border-t-white/[0.12] shadow-[0_8px_30px_rgba(0,0,0,0.3)] hover:-translate-y-1 hover:border-[#00ff88]/40 hover:shadow-[0_15px_40px_rgba(0,255,136,0.15)] transition-all duration-500 cursor-pointer relative z-10 hover:z-20 overflow-hidden"
     >
-       <div className="absolute inset-0 bg-gradient-to-r from-[#00ff88]/0 via-[#00ff88]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+       <img 
+         src={item.img} 
+         alt={item.title} 
+         className="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-50 group-hover:scale-110 transition-all duration-700" 
+       />
+       
+       <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/30 group-hover:from-black/80 transition-colors duration-500 pointer-events-none" />
 
-       <div className="flex items-center gap-3 relative z-10 w-full overflow-hidden">
-          <div className="hidden lg:block w-0 overflow-hidden group-hover:w-14 transition-all duration-500 h-10 rounded-lg bg-black shrink-0 shadow-inner">
-             <img src={item.img} alt="thumb" className="w-full h-full object-cover opacity-80" />
-          </div>
-
+       <div className="flex items-center gap-3 md:gap-4 relative z-10 w-full overflow-hidden pr-2">
           <div className="flex-1 min-w-0">
-             <h3 className="text-sm md:text-base font-bold text-white/90 group-hover:text-[#00ff88] transition-colors mb-0.5 truncate">{item.title}</h3>
-             <div className="flex flex-wrap items-center gap-1.5">
-               <span className="text-[#00ff88] text-[7px] md:text-[8px] uppercase tracking-widest font-bold">{item.category}</span>
-               <span className="w-0.5 h-0.5 rounded-full bg-white/20 hidden md:block" />
-               <div className="flex flex-wrap gap-1">
-                 {item.tags.map(t => <span key={t} className="text-gray-400/80 text-[7px] md:text-[8px] bg-white/5 border border-white/5 px-1.5 py-0.5 rounded-md">{t}</span>)}
-               </div>
+             <h3 className="text-sm md:text-2xl font-thin text-white/90 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-[#00ff88] group-hover:to-[#a3e635] transition-all duration-300 mb-1 truncate drop-shadow-sm">
+               {item.title}
+             </h3>
+             <div className="flex flex-wrap items-center gap-2">
+               <span className="text-[#00ff88]/80 group-hover:text-[#00ff88] text-[7px] md:text-[8px] uppercase tracking-[0.2em] font-black transition-colors">
+                 {item.category}
+               </span>
              </div>
           </div>
        </div>
        
        <div className="flex items-center relative z-10 justify-end shrink-0 ml-2">
-          <div className="w-6 h-6 md:w-8 md:h-8 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-[#00ff88] group-hover:border-[#00ff88] group-hover:text-black transition-all bg-white/[0.02] backdrop-blur-md">
-             <FiArrowRight className="text-xs md:text-sm -rotate-45 group-hover:rotate-0 transition-transform duration-300" />
+          
+          <div className="flex items-center gap-0 group-hover:gap-1.5 md:group-hover:gap-2 transition-all duration-500 ease-out overflow-hidden w-0 group-hover:w-[65px] md:group-hover:w-[75px] opacity-0 group-hover:opacity-100 mr-0 group-hover:mr-1.5 md:group-hover:mr-2">
+             <a href="#" className="w-7 h-7 md:w-8 md:h-8 shrink-0 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-white/80 hover:bg-white/20 transition-all duration-300 backdrop-blur-md">
+                <FiGithub className="text-[12px] md:text-[14px]" />
+             </a>
+             <a href="#" className="w-7 h-7 md:w-8 md:h-8 shrink-0 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-[#00ff88] hover:border-[#00ff88]/80 hover:bg-[#00ff88]/20 transition-all duration-300 backdrop-blur-md">
+                <FiInfo className="text-[12px] md:text-[14px]" />
+             </a>
           </div>
+
+          <a href="#" className="w-8 h-8 md:w-10 md:h-10 shrink-0 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-[#00ff88] group-hover:border-[#00ff88] group-hover:text-black group-hover:shadow-[0_0_15px_rgba(0,255,136,0.6)] transition-all duration-300 bg-black/60 backdrop-blur-xl">
+             <FiArrowRight className="text-xs md:text-sm -rotate-45 group-hover:rotate-0 transition-transform duration-300" />
+          </a>
+
        </div>
     </motion.div>
   );
