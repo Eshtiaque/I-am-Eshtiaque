@@ -68,27 +68,30 @@ export default function WebProjectsPage() {
           ========================================= */}
       <div className="relative w-full min-h-[100vh] flex flex-col justify-end z-10 pt-32 pb-10 max-w-[1600px] mx-auto overflow-hidden">
         
-        <div className="absolute top-[15%] sm:top-[20%] md:top-[10%] left-4 sm:left-6 md:left-12 lg:left-16 w-[92%] sm:w-[90%] md:w-[60%] lg:w-[45%] z-20 pointer-events-auto">
+        <div className="absolute top-[12%] sm:top-[15%] md:top-[10%] left-0 right-0 mx-auto md:mx-0 md:left-12 lg:left-16 w-full px-6 md:px-0 sm:w-[90%] md:w-[60%] lg:w-[45%] flex flex-col items-center md:items-start text-center md:text-left z-20 pointer-events-auto">
+            
             <motion.a 
               href="#"
               whileHover={{ x: -5 }}
-              className="flex items-center gap-2 text-[#00ff88] hover:text-white transition-colors mb-4 sm:mb-6 md:mb-8 w-fit"
+              className="flex items-center gap-2 text-[#00ff88] hover:text-white transition-colors mb-4 sm:mb-6 md:mb-8 w-fit mx-auto md:mx-0"
             >
-              <FiArrowLeft className="text-base sm:text-lg" /> 
-              <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] mt-0.5">Return</span>
+              <FiArrowLeft className="text-lg md:text-lg" /> 
+              <span className="text-[11px] md:text-[10px] font-black uppercase tracking-[0.2em] mt-0.5">Return</span>
             </motion.a>
 
-            <h1 className="text-[2.8rem] sm:text-5xl md:text-7xl lg:text-[7rem] font-bold tracking-tighter text-white leading-[1.1] md:leading-[1] mb-4 sm:mb-6 drop-shadow-2xl" style={{ fontFamily: '"Signatura", cursive' }}>
-              Web <br/>
+            <h1 className="text-[4rem] sm:text-[4.5rem] md:text-7xl lg:text-[7rem] font-bold tracking-tighter text-white leading-[1.1] md:leading-[1] mb-4 sm:mb-6 drop-shadow-2xl" style={{ fontFamily: '"Signatura", cursive' }}>
+              Web <br className="" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ff88] to-[#a3e635] drop-shadow-[0_0_25px_rgba(0,255,136,0.4)]">Works.</span>
             </h1>
-            <p className="text-gray-400 text-[11px] sm:text-xs md:text-sm font-light leading-relaxed mb-6 sm:mb-8 max-w-[90%] sm:max-w-sm md:max-w-md">
+            
+            <p className="text-gray-400 text-sm md:text-sm font-light leading-relaxed mb-6 sm:mb-8 max-w-[95%] sm:max-w-sm md:max-w-md mx-auto md:mx-0">
               A continuous stream of my latest engineering solutions. Fully responsive, heavily optimized, and built to scale. Watch the data flow.
             </p>
 
-            <div className="flex gap-3 sm:gap-4 text-lg sm:text-xl md:text-2xl text-[#a3e635]/90">
+            <div className="lg:flex  md:flex hidden justify-center md:justify-start gap-4 text-2xl md:text-2xl text-[#a3e635]/90">
               <FaReact /> <FaNodeJs /> <FaLeaf /> <FaDatabase />
             </div>
+            
         </div>
 
         <div className="w-full flex flex-col gap-2 sm:gap-3 relative z-10 mt-[250px] sm:mt-0">
@@ -309,7 +312,7 @@ function PopOutLeafCard({ index }) {
            rotate: [0, isAlt ? 3 : -3, 0] 
          }}
          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: index * 0.2 }}
-         src="/public/pro/updated3.png" 
+         src="/pro/updated3.png" 
          alt="3D Floating Leaf" 
          // Responsive sizes and positioning for mobile
          className={`absolute ${isAlt ? '-top-4 -right-3 md:-top-8 md:-right-6' : '-bottom-4 -left-3 md:-bottom-6 md:-left-6 rotate-180'} w-16 h-16 sm:w-20 sm:h-20 md:w-36 md:h-36 object-contain drop-shadow-[0_10px_15px_rgba(0,255,136,0.3)] group-hover:scale-110 group-hover:-translate-y-2 sm:group-hover:-translate-y-4 group-hover:drop-shadow-[0_20px_30px_rgba(0,255,136,0.6)] transition-all duration-500 pointer-events-none`}
