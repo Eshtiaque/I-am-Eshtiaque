@@ -68,35 +68,35 @@ export default function WebProjectsPage() {
           ========================================= */}
       <div className="relative w-full min-h-[100vh] flex flex-col justify-end z-10 pt-32 pb-10 max-w-[1600px] mx-auto overflow-hidden">
         
-        <div className="absolute top-[20%] md:top-[10%] left-6 md:left-12 lg:left-16 w-[90%] md:w-[60%] lg:w-[45%] z-20 pointer-events-auto">
+        <div className="absolute top-[15%] sm:top-[20%] md:top-[10%] left-4 sm:left-6 md:left-12 lg:left-16 w-[92%] sm:w-[90%] md:w-[60%] lg:w-[45%] z-20 pointer-events-auto">
             <motion.a 
               href="#"
               whileHover={{ x: -5 }}
-              className="flex items-center gap-2 text-[#00ff88] hover:text-white transition-colors mb-6 md:mb-8 w-fit"
+              className="flex items-center gap-2 text-[#00ff88] hover:text-white transition-colors mb-4 sm:mb-6 md:mb-8 w-fit"
             >
-              <FiArrowLeft className="text-lg" /> 
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] mt-0.5">Return</span>
+              <FiArrowLeft className="text-base sm:text-lg" /> 
+              <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] mt-0.5">Return</span>
             </motion.a>
 
-            <h1 className="text-5xl md:text-7xl lg:text-[7rem] font-bold tracking-tighter text-white leading-[1] mb-6 drop-shadow-2xl" style={{ fontFamily: '"Signatura", cursive' }}>
+            <h1 className="text-[2.8rem] sm:text-5xl md:text-7xl lg:text-[7rem] font-bold tracking-tighter text-white leading-[1.1] md:leading-[1] mb-4 sm:mb-6 drop-shadow-2xl" style={{ fontFamily: '"Signatura", cursive' }}>
               Web <br/>
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ff88] to-[#a3e635] drop-shadow-[0_0_25px_rgba(0,255,136,0.4)]">Works.</span>
             </h1>
-            <p className="text-gray-400 text-xs md:text-sm font-light leading-relaxed mb-8 max-w-sm md:max-w-md">
+            <p className="text-gray-400 text-[11px] sm:text-xs md:text-sm font-light leading-relaxed mb-6 sm:mb-8 max-w-[90%] sm:max-w-sm md:max-w-md">
               A continuous stream of my latest engineering solutions. Fully responsive, heavily optimized, and built to scale. Watch the data flow.
             </p>
 
-            <div className="flex gap-4 text-xl md:text-2xl text-[#a3e635]/90">
+            <div className="flex gap-3 sm:gap-4 text-lg sm:text-xl md:text-2xl text-[#a3e635]/90">
               <FaReact /> <FaNodeJs /> <FaLeaf /> <FaDatabase />
             </div>
         </div>
 
-        <div className="w-full flex flex-col gap-3 relative z-10">
+        <div className="w-full flex flex-col gap-2 sm:gap-3 relative z-10 mt-[250px] sm:mt-0">
             <div 
-              className="w-[80%] md:w-[35%] ml-auto overflow-hidden group relative"
+              className="w-[85%] sm:w-[80%] md:w-[35%] ml-auto overflow-hidden group relative"
               style={{ WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 15%, black 90%, transparent 100%)' }}
             >
-               <div className="flex gap-3 md:gap-4 w-max animate-scroll-left group-hover:pause-animation">
+               <div className="flex gap-2 sm:gap-3 md:gap-4 w-max animate-scroll-left group-hover:pause-animation">
                  {row1.map((project, index) => <CarouselCard key={`r1-${index}`} project={project} />)}
                </div>
             </div>
@@ -105,7 +105,7 @@ export default function WebProjectsPage() {
               className="w-[90%] md:w-[55%] ml-auto overflow-hidden group relative"
               style={{ WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)' }}
             >
-               <div className="flex gap-3 md:gap-4 w-max animate-scroll-right group-hover:pause-animation">
+               <div className="flex gap-2 sm:gap-3 md:gap-4 w-max animate-scroll-right group-hover:pause-animation">
                  {row2.map((project, index) => <CarouselCard key={`r2-${index}`} project={project} />)}
                </div>
             </div>
@@ -114,16 +114,16 @@ export default function WebProjectsPage() {
               className="w-[95%] md:w-[65%] ml-auto overflow-hidden group relative"
               style={{ WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 10%, black 95%, transparent 100%)' }}
             >
-               <div className="flex gap-3 md:gap-4 w-max animate-scroll-left-slow group-hover:pause-animation">
+               <div className="flex gap-2 sm:gap-3 md:gap-4 w-max animate-scroll-left-slow group-hover:pause-animation">
                  {row3.map((project, index) => <CarouselCard key={`r3-${index}`} project={project} />)}
                </div>
             </div>
 
             <div 
-              className="w-[95%] md:w-[85%] ml-auto overflow-hidden group relative"
+              className="w-full sm:w-[95%] md:w-[85%] ml-auto overflow-hidden group relative"
               style={{ WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)' }}
             >
-               <div className="flex gap-3 md:gap-4 w-max animate-scroll-right-slow group-hover:pause-animation">
+               <div className="flex gap-2 sm:gap-3 md:gap-4 w-max animate-scroll-right-slow group-hover:pause-animation">
                  {row4.map((project, index) => <CarouselCard key={`r4-${index}`} project={project} />)}
                </div>
             </div>
@@ -133,17 +133,17 @@ export default function WebProjectsPage() {
       {/* =========================================
           SECTION 1.5: FULL WIDTH SKILL TYPOGRAPHY
           ========================================= */}
-      <div className="relative z-10 w-full bg-black/50 backdrop-blur-md py-20 md:py-32 px-6 md:px-16 border-t border-b border-white/[0.05]">
-         <div className="max-w-full mx-auto text-center ">
+      <div className="relative z-10 w-full bg-black/50 backdrop-blur-md py-16 sm:py-20 md:py-32 px-4 sm:px-6 md:px-16 border-t border-b border-white/[0.05]">
+         <div className="max-w-full mx-auto text-center md:text-right">
             
             {/* Small top label */}
             <motion.div 
                initial={{ opacity: 0, y: 20 }}
                whileInView={{ opacity: 1, y: 0 }}
                viewport={{ once: true }}
-               className="flex items-end justify-end md:justify-end gap-2 text-[#00ff88] text-[10px] md:text-xs uppercase tracking-[0.3em] font-bold mb-6"
+               className="flex items-center sm:items-end justify-center md:justify-end gap-2 text-[#00ff88] text-[9px] sm:text-[10px] md:text-xs uppercase tracking-[0.3em] font-bold mb-4 sm:mb-6"
             >
-               <span className="w-2 h-2 rounded-full bg-[#00ff88] animate-pulse" /> Core Capabilities
+               <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#00ff88] animate-pulse" /> Core Capabilities
             </motion.div>
             
             {/* The Big Statement */}
@@ -152,9 +152,9 @@ export default function WebProjectsPage() {
                whileInView={{ opacity: 1, y: 0 }}
                viewport={{ once: true }}
                transition={{ delay: 0.1 }}
-               className="text-3xl md:text-5xl lg:text-[4rem] font-bold text-white leading-[1.2] md:leading-[1.1] tracking-tight md:text-right"
+               className="text-2xl sm:text-3xl md:text-5xl lg:text-[4rem] font-bold text-white leading-[1.3] md:leading-[1.2] tracking-tight"
             >
-               Bridging the gap between <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ff88] to-emerald-600">complex logic</span> and <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-[#a3e635]">seamless <br /> user experience.</span> 
+               Bridging the gap between <br className="hidden sm:block" /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ff88] to-emerald-600">complex logic</span> and <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-[#a3e635]">seamless <br className="hidden sm:block" /> user experience.</span> 
             </motion.h2>
             
             {/* Subtle sub-text */}
@@ -163,7 +163,7 @@ export default function WebProjectsPage() {
                whileInView={{ opacity: 1, y: 0 }}
                viewport={{ once: true }}
                transition={{ delay: 0.2 }}
-               className="mt-8 md:text-left text-gray-400 text-sm md:text-lg max-w-9xl font-light leading-relaxed mx-left md:mx-left-0"
+               className="mt-6 sm:mt-8 md:text-left text-gray-400 text-xs sm:text-sm md:text-lg max-w-7xl font-light leading-relaxed mx-auto text-justify md:mx-0"
             >
                My core stack revolves around React, Node.js, Next.js, and MongoDB, allowing me to build robust and scalable full-stack architectures. But my vision goes beyond traditional web development. I have a deep passion for Artificial Intelligence, Machine Learning, and Python-driven solutions. From architecting intelligent RAG-based chatbots and multi-tool AI agents to integrating deep learning models like Vision Transformers (ViT) and BERT, I thrive at the intersection of complex data and sleek design. My ultimate goal is to craft digital experiences where seamless, interactive UI/UX meets advanced algorithmic logic, ensuring every application is secure, blazing fast, and remarkably smart.
             </motion.p>
@@ -174,17 +174,18 @@ export default function WebProjectsPage() {
       {/* =========================================
           SECTION 2: 16-GRID 4x4 MATRIX (Sequential Fade-In)
           ========================================= */}
-      <div className="relative z-10 w-full bg-[#020202]/90 backdrop-blur-3xl pt-24 pb-20">
-        <div className="max-w-[1400px] mx-auto px-4 md:px-10 lg:px-16">
+      <div className="relative z-10 w-full bg-[#020202]/90 backdrop-blur-3xl pt-16 sm:pt-24 pb-16 sm:pb-20">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16">
           
-          <div className="mb-14 text-center md:text-left">
-             <h2 className="text-3xl md:text-5xl font-black text-white mb-2">
+          <div className="mb-10 sm:mb-14 text-center md:text-left">
+             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-2">
                Eco <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ff88] to-[#a3e635]">Matrix.</span>
              </h2>
-             <p className="text-gray-400 font-light text-[11px] md:text-sm">A perfect 4-column balanced grid blending technology with nature.</p>
+             <p className="text-gray-400 font-light text-[10px] sm:text-[11px] md:text-sm">A perfect 4-column balanced grid blending technology with nature.</p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 md:gap-6 auto-rows-[110px] md:auto-rows-[130px] pt-8">
+          {/* 🔥 Modified Grid for Mobile: 2 columns on mobile, 3 on md, 4 on lg 🔥 */}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 md:gap-6 auto-rows-[90px] sm:auto-rows-[110px] md:auto-rows-[130px] pt-4 sm:pt-8">
              {gridCells.map((item, index) => {
                
                if (item.type === 'project') {
@@ -210,16 +211,16 @@ export default function WebProjectsPage() {
       </div>
 
       {/* =========================================
-          SECTION 2.5: INFINITE MARQUEE SCROLL (NEW)
+          SECTION 2.5: INFINITE MARQUEE SCROLL
           ========================================= */}
-      <div className="relative z-10 w-full overflow-hidden py-4 lg:mb-10 mb-0 ">
+      <div className="relative z-10 w-full overflow-hidden py-3 sm:py-4 lg:mb-10 mb-0">
          <div className="flex w-max animate-marquee whitespace-nowrap items-center">
-            {/* ── Marquee Text (Repeated for infinite scroll) ── */}
+            {/* ── Marquee Text ── */}
             {[...Array(6)].map((_, i) => (
               <span key={i} className="flex items-center">
-                 <span className="text-4xl md:text-3xl font-thin tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-gray-500 to-gray-200 opacity-60 uppercase px-8">
- I thrive at the intersection of complex data and sleek design. My ultimate goal is to craft digital experiences where seamless, interactive UI/UX meets advanced algorithmic logic, ensuring every application is secure, blazing fast, and remarkably smart.                 </span>
-                 
+                 <span className="text-xl sm:text-2xl md:text-3xl font-thin tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-gray-500 to-gray-200 opacity-60 uppercase px-4 sm:px-8">
+                    I thrive at the intersection of complex data and sleek design. My ultimate goal is to craft digital experiences where seamless, interactive UI/UX meets advanced algorithmic logic, ensuring every application is secure, blazing fast, and remarkably smart.
+                 </span>
               </span>
             ))}
          </div>
@@ -228,7 +229,7 @@ export default function WebProjectsPage() {
       {/* =========================================
           SECTION 3: FOOTER (GREEN RADIAL WITH POTTED PLANT)
           ========================================= */}
-      <div className="relative z-10 w-full py-20 md:py-28 px-6 bg-[radial-gradient(ellipse_at_bottom,_rgba(163,230,53,0.15)_0%,_rgba(0,0,0,1)_70%)] flex flex-col items-center justify-center text-center overflow-hidden">
+      <div className="relative z-10 w-full py-16 sm:py-20 md:py-28 px-4 sm:px-6 bg-[radial-gradient(ellipse_at_bottom,_rgba(163,230,53,0.15)_0%,_rgba(0,0,0,1)_70%)] flex flex-col items-center justify-center text-center overflow-hidden">
          <motion.div 
            initial={{ opacity: 0, y: 30 }}
            whileInView={{ opacity: 1, y: 0 }}
@@ -236,36 +237,36 @@ export default function WebProjectsPage() {
            className="max-w-2xl relative z-10 w-full"
          >
             
-            {/* 🔥 Potted Plant (Tob Gas) Image Section 🔥 */}
+            {/* 🔥 Potted Plant Image Section 🔥 */}
             <motion.div 
               initial={{ y: 20, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.2 }}
-              className="relative w-32 h-32 md:w-40 md:h-40 mx-auto mb-6 cursor-pointer group"
+              className="relative w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 mx-auto mb-4 sm:mb-6 cursor-pointer group"
             >
-               <div className="absolute inset-0  blur-[30px] rounded-full animate-pulse transition-colors duration-500" />
+               <div className="absolute inset-0 blur-[20px] sm:blur-[30px] rounded-full animate-pulse transition-colors duration-500" />
                
                <img 
                  src="/pro/managePhoto.png" 
                  alt="Potted Plant" 
-                 className="relative z-10 w-full h-full object-contain  group-hover:scale-110 group-hover:-translate-y-2 transition-all duration-500" 
+                 className="relative z-10 w-full h-full object-contain group-hover:scale-110 group-hover:-translate-y-2 transition-all duration-500" 
                />
             </motion.div>
             
-            <hr className='w-full border-t border-[#a3e635]/20 mb-10'/>
+            <hr className='w-full border-t border-[#a3e635]/20 mb-6 sm:mb-10'/>
 
-            <h2 className="text-2xl md:text-4xl font-black text-white mb-4">
+            <h2 className="text-xl sm:text-2xl md:text-4xl font-black text-white mb-3 sm:mb-4">
               Ready to <br/> <span className="text-[#a3e635]">Innovate?</span>
             </h2>
-            <p className="text-gray-400 text-xs md:text-sm font-light leading-relaxed mb-6">
+            <p className="text-gray-400 text-[10px] sm:text-xs md:text-sm font-light leading-relaxed mb-5 sm:mb-6 px-4">
               Whether you need a full-stack application or a robust backend engine, I'm available for freelance work and full-time roles.
             </p>
             <motion.a 
               href="/hire"
               whileHover={{ x: 5 }}
-              className="inline-flex items-center gap-2 bg-[#a3e635] hover:bg-white text-black font-bold text-[10px] uppercase tracking-[0.2em] rounded-lg px-5 py-3 transition-all shadow-[0_0_15px_rgba(163,230,53,0.3)] hover:shadow-[0_0_25px_rgba(163,230,53,0.6)]"
+              className="inline-flex items-center gap-1.5 sm:gap-2 bg-[#a3e635] hover:bg-white text-black font-bold text-[9px] sm:text-[10px] uppercase tracking-[0.2em] rounded-lg px-4 sm:px-5 py-2.5 sm:py-3 transition-all shadow-[0_0_15px_rgba(163,230,53,0.3)] hover:shadow-[0_0_25px_rgba(163,230,53,0.6)]"
             >
-              <FiExternalLink className="text-[12px]" /> Contact Me
+              <FiExternalLink className="text-[10px] sm:text-[12px]" /> Contact Me
             </motion.a>
          </motion.div>
       </div>
@@ -286,33 +287,32 @@ export default function WebProjectsPage() {
   );
 }
 
-// ── 3D POP-OUT LEAF COMPONENT (With Sequential Deep-to-Light Animation) ──
+// ── 3D POP-OUT LEAF COMPONENT ──
 function PopOutLeafCard({ index }) {
   const isAlt = index % 2 === 0;
 
   return (
     <motion.div 
-      // 🔥 Sequential Deep-to-Light Animation Magic 🔥
       initial={{ opacity: 0, filter: 'brightness(0) blur(10px)' }}
       whileInView={{ opacity: 1, filter: 'brightness(1) blur(0px)' }}
       viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.8, ease: "easeOut", delay: index * 0.15 }} // Delay increases per item
-      
+      transition={{ duration: 0.8, ease: "easeOut", delay: index * 0.15 }}
       className="relative w-full h-full group z-0 hover:z-20 cursor-crosshair overflow-visible"
     >
-       <div className="absolute inset-0 rounded-2xl  backdrop-blur-2xl border-t-white/[0.12] shadow-[0_4px_30px_rgba(0,0,0,0.2)]  transition-all duration-500 overflow-hidden">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16  blur-2xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+       <div className="absolute inset-0 rounded-xl sm:rounded-2xl backdrop-blur-2xl border-t-white/[0.12] shadow-[0_4px_30px_rgba(0,0,0,0.2)] transition-all duration-500 overflow-hidden">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 sm:w-16 sm:h-16 blur-xl sm:blur-2xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
        </div>
        
        <motion.img 
          animate={{ 
-           y: [0, isAlt ? -8 : 8, 0], 
+           y: [0, isAlt ? -6 : 6, 0], 
            rotate: [0, isAlt ? 3 : -3, 0] 
          }}
          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: index * 0.2 }}
          src="/public/pro/updated3.png" 
          alt="3D Floating Leaf" 
-         className={`absolute ${isAlt ? '-top-8 -right-6' : '-bottom-6 -left-6 rotate-180'} w-28 h-28 md:w-36 md:h-36 object-contain drop-shadow-[0_15px_20px_rgba(0,255,136,0.3)] group-hover:scale-110 group-hover:-translate-y-4 group-hover:drop-shadow-[0_20px_30px_rgba(0,255,136,0.6)] transition-all duration-500 pointer-events-none`}
+         // Responsive sizes and positioning for mobile
+         className={`absolute ${isAlt ? '-top-4 -right-3 md:-top-8 md:-right-6' : '-bottom-4 -left-3 md:-bottom-6 md:-left-6 rotate-180'} w-16 h-16 sm:w-20 sm:h-20 md:w-36 md:h-36 object-contain drop-shadow-[0_10px_15px_rgba(0,255,136,0.3)] group-hover:scale-110 group-hover:-translate-y-2 sm:group-hover:-translate-y-4 group-hover:drop-shadow-[0_20px_30px_rgba(0,255,136,0.6)] transition-all duration-500 pointer-events-none`}
        />
     </motion.div>
   );
@@ -321,22 +321,22 @@ function PopOutLeafCard({ index }) {
 // ── Reusable Component: Carousel Card ──
 function CarouselCard({ project }) {
   return (
-    <div className="w-[280px] md:w-[320px] h-[100px] md:h-[120px] bg-[#0a0a0a] rounded-xl border border-white/5 flex overflow-hidden hover:border-[#00ff88]/50 hover:shadow-[0_0_20px_rgba(0,255,136,0.2)] transition-all duration-300 cursor-pointer">
-      <div className="w-[100px] md:w-[120px] h-full relative overflow-hidden shrink-0 bg-black">
+    <div className="w-[220px] sm:w-[280px] md:w-[320px] h-[80px] sm:h-[100px] md:h-[120px] bg-[#0a0a0a] rounded-lg sm:rounded-xl border border-white/5 flex overflow-hidden hover:border-[#00ff88]/50 hover:shadow-[0_0_20px_rgba(0,255,136,0.2)] transition-all duration-300 cursor-pointer">
+      <div className="w-[80px] sm:w-[100px] md:w-[120px] h-full relative overflow-hidden shrink-0 bg-black">
           <img src={project.img} alt={project.title} className="w-full h-full object-cover opacity-90 transition-all duration-500" />
       </div>
-      <div className="p-3 flex flex-col justify-center flex-1">
+      <div className="p-2 sm:p-3 flex flex-col justify-center flex-1">
           <div className="mb-1">
-            <span className="inline-block border border-[#00ff88]/30 text-[#00ff88] text-[7px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded-sm bg-[#00ff88]/5">
+            <span className="inline-block border border-[#00ff88]/30 text-[#00ff88] text-[6px] sm:text-[7px] font-bold uppercase tracking-widest px-1 sm:px-1.5 py-0.5 rounded-sm bg-[#00ff88]/5">
               {project.category}
             </span>
           </div>
-          <h3 className="text-white font-extrabold text-sm group-hover:text-[#00ff88] transition-colors leading-tight mb-1 truncate">
+          <h3 className="text-white font-extrabold text-xs sm:text-sm group-hover:text-[#00ff88] transition-colors leading-tight mb-0.5 sm:mb-1 truncate">
             {project.title}
           </h3>
-          <div className="flex flex-wrap gap-1 mt-1">
+          <div className="flex flex-wrap gap-1 mt-0.5 sm:mt-1">
             {project.tags.slice(0,2).map(tag => (
-              <span key={tag} className="text-[#a3e635] text-[6px] md:text-[7px] font-medium bg-[#a3e635]/10 px-1.5 py-0.5 rounded">
+              <span key={tag} className="text-[#a3e635] text-[5px] sm:text-[6px] md:text-[7px] font-medium bg-[#a3e635]/10 px-1 sm:px-1.5 py-0.5 rounded">
                 {tag}
               </span>
             ))}
@@ -346,17 +346,16 @@ function CarouselCard({ project }) {
   );
 }
 
-// ── Reusable Component: Nano Glass Row (With Sequential Deep-to-Light Animation) ──
+// ── Reusable Component: Nano Glass Row (Projects) ──
 function NanoGlassRow({ item, index }) {
   return (
     <motion.div 
-      // 🔥 Sequential Deep-to-Light Animation Magic 🔥
       initial={{ opacity: 0, filter: 'brightness(0) blur(10px)' }}
       whileInView={{ opacity: 1, filter: 'brightness(1) blur(0px)' }}
       viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.8, ease: "easeOut", delay: index * 0.15 }} // Delay increases per item
+      transition={{ duration: 0.8, ease: "easeOut", delay: index * 0.15 }}
 
-      className="w-full h-full group flex flex-row items-center justify-between p-3 md:p-4 rounded-2xl bg-black backdrop-blur-2xl border border-white/[0.05] border-t-white/[0.12] shadow-[0_8px_30px_rgba(0,0,0,0.3)] hover:-translate-y-1 hover:border-[#00ff88]/40 hover:shadow-[0_15px_40px_rgba(0,255,136,0.15)] transition-all duration-500 cursor-pointer relative z-10 hover:z-20 overflow-hidden"
+      className="w-full h-full group flex flex-row items-center justify-between p-2 sm:p-3 md:p-4 rounded-xl sm:rounded-2xl bg-black backdrop-blur-2xl border border-white/[0.05] border-t-white/[0.12] shadow-[0_8px_30px_rgba(0,0,0,0.3)] hover:-translate-y-1 hover:border-[#00ff88]/40 hover:shadow-[0_15px_40px_rgba(0,255,136,0.15)] transition-all duration-500 cursor-pointer relative z-10 hover:z-20 overflow-hidden"
     >
        <img 
          src={item.img} 
@@ -366,32 +365,32 @@ function NanoGlassRow({ item, index }) {
        
        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/30 group-hover:from-black/80 transition-colors duration-500 pointer-events-none" />
 
-       <div className="flex items-center gap-3 md:gap-4 relative z-10 w-full overflow-hidden pr-2">
+       <div className="flex items-center gap-2 sm:gap-3 md:gap-4 relative z-10 w-full overflow-hidden pr-1 sm:pr-2">
           <div className="flex-1 min-w-0">
-             <h3 className="text-sm md:text-2xl font-thin text-white/90 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-[#00ff88] group-hover:to-[#a3e635] transition-all duration-300 mb-1 truncate drop-shadow-sm">
+             <h3 className="text-xs sm:text-sm md:text-2xl font-bold sm:font-thin text-white/90 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-[#00ff88] group-hover:to-[#a3e635] transition-all duration-300 mb-0.5 sm:mb-1 truncate drop-shadow-sm">
                {item.title}
              </h3>
-             <div className="flex flex-wrap items-center gap-2">
-               <span className="text-[#00ff88]/80 group-hover:text-[#00ff88] text-[7px] md:text-[8px] uppercase tracking-[0.2em] font-black transition-colors">
+             <div className="flex flex-wrap items-center gap-1 sm:gap-2">
+               <span className="text-[#00ff88]/80 group-hover:text-[#00ff88] text-[5px] sm:text-[7px] md:text-[8px] uppercase tracking-wider sm:tracking-[0.2em] font-black transition-colors">
                  {item.category}
                </span>
              </div>
           </div>
        </div>
        
-       <div className="flex items-center relative z-10 justify-end shrink-0 ml-2">
+       <div className="flex items-center relative z-10 justify-end shrink-0 ml-1 sm:ml-2">
           
-          <div className="flex items-center gap-0 group-hover:gap-1.5 md:group-hover:gap-2 transition-all duration-500 ease-out overflow-hidden w-0 group-hover:w-[65px] md:group-hover:w-[75px] opacity-0 group-hover:opacity-100 mr-0 group-hover:mr-1.5 md:group-hover:mr-2">
-             <a href="#" className="w-7 h-7 md:w-8 md:h-8 shrink-0 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-white/80 hover:bg-white/20 transition-all duration-300 backdrop-blur-md">
-                <FiGithub className="text-[12px] md:text-[14px]" />
+          <div className="flex items-center gap-0 group-hover:gap-1 sm:group-hover:gap-1.5 md:group-hover:gap-2 transition-all duration-500 ease-out overflow-hidden w-0 group-hover:w-[50px] sm:group-hover:w-[65px] md:group-hover:w-[75px] opacity-0 group-hover:opacity-100 mr-0 group-hover:mr-1 sm:group-hover:mr-1.5 md:group-hover:mr-2">
+             <a href="#" className="w-5 h-5 sm:w-7 sm:h-7 md:w-8 md:h-8 shrink-0 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-white/80 hover:bg-white/20 transition-all duration-300 backdrop-blur-md">
+                <FiGithub className="text-[10px] sm:text-[12px] md:text-[14px]" />
              </a>
-             <a href="#" className="w-7 h-7 md:w-8 md:h-8 shrink-0 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-[#00ff88] hover:border-[#00ff88]/80 hover:bg-[#00ff88]/20 transition-all duration-300 backdrop-blur-md">
-                <FiInfo className="text-[12px] md:text-[14px]" />
+             <a href="#" className="w-5 h-5 sm:w-7 sm:h-7 md:w-8 md:h-8 shrink-0 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-[#00ff88] hover:border-[#00ff88]/80 hover:bg-[#00ff88]/20 transition-all duration-300 backdrop-blur-md">
+                <FiInfo className="text-[10px] sm:text-[12px] md:text-[14px]" />
              </a>
           </div>
 
-          <a href="#" className="w-8 h-8 md:w-10 md:h-10 shrink-0 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-[#00ff88] group-hover:border-[#00ff88] group-hover:text-black group-hover:shadow-[0_0_15px_rgba(0,255,136,0.6)] transition-all duration-300 bg-black/60 backdrop-blur-xl">
-             <FiArrowRight className="text-xs md:text-sm -rotate-45 group-hover:rotate-0 transition-transform duration-300" />
+          <a href="#" className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 shrink-0 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-[#00ff88] group-hover:border-[#00ff88] group-hover:text-black group-hover:shadow-[0_0_15px_rgba(0,255,136,0.6)] transition-all duration-300 bg-black/60 backdrop-blur-xl">
+             <FiArrowRight className="text-[10px] sm:text-xs md:text-sm -rotate-45 group-hover:rotate-0 transition-transform duration-300" />
           </a>
 
        </div>
