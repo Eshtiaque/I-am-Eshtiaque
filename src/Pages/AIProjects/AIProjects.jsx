@@ -434,14 +434,14 @@ export default function AIProjectsPage() {
              className="absolute top-[77%] right-[5%] w-[16%] h-[23%] bg-black/40 backdrop-blur-2xl p-6 rounded-[2rem] shadow-[0_15px_35px_rgba(0,0,0,0.5)] border border-white/10 text-white flex flex-col justify-between hover:border-blue-500/30 transition-colors group"
            >
               <div className="flex justify-between items-start mb-4">
-                 <h3 className="font-serif text-lg font-bold tracking-tight w-1/2">Collaborate <br/>other agents</h3>
+                 <h3 className="font-serif text-lg font-bold tracking-tight w-1/2">Collaborate </h3>
                  <button className="bg-white/10 border border-white/20 text-white px-3 py-2 rounded-full text-[10px] font-bold flex items-center gap-1.5 hover:bg-white hover:text-black transition-all shadow-lg">
                    <FiPlus /> Invite
                  </button>
               </div>
               <div className="flex -space-x-2.5">
                  {[1,2,3,4,5].map((i) => (
-                   <div key={i} className={`w-8 h-8 rounded-full border-2 border-[#030108] shadow-md overflow-hidden flex items-center justify-center ${i===1?'bg-pink-500/20 text-pink-400':i===2?'bg-blue-500/20 text-blue-400':i===3?'bg-purple-500/20 text-purple-400':i===4?'bg-green-500/20 text-green-400':'bg-yellow-500/20 text-yellow-400'}`}>
+                   <div key={i} className={`w-10 h-8 rounded-full border-2 border-[#030108] shadow-md overflow-hidden flex items-center justify-center ${i===1?'bg-pink-500/20 text-pink-400':i===2?'bg-blue-500/20 text-blue-400':i===3?'bg-purple-500/20 text-purple-400':i===4?'bg-green-500/20 text-green-400':'bg-yellow-500/20 text-yellow-400'}`}>
                       <FaRobot className="text-xs" />
                    </div>
                  ))}
