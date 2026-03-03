@@ -177,7 +177,7 @@ export default function AIProjectsPage() {
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#030108] to-transparent z-10 pointer-events-none" />
 
         {/* ── FREE-FORM BENTO CANVAS (Absolute Positioning) ── */}
-        {/* এই কন্টেইনারটি একটি ক্যানভাস। এর ভেতরের বক্সগুলো absolute পজিশনে আছে। */}
+       
         <div className="relative z-20 w-full max-w-[14500px] h-[650px] mx-auto mt-4 origin-center transform xl:scale-95">
            
            {/* ==========================================
@@ -187,33 +187,24 @@ export default function AIProjectsPage() {
            {/* Box 1: Write a Prompt */}
            <motion.div 
              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-             className="absolute top-[0%] left-[0%] w-[24%] h-[28%] bg-black/40 backdrop-blur-2xl p-6 rounded-[2rem] shadow-[0_15px_35px_rgba(0,0,0,0.5)] border border-white/10 text-white flex flex-col justify-between group hover:border-pink-500/30 transition-colors"
+             className="absolute top-[0%] left-[0%] w-[24%] h-[18%]  p-3 text-white  group hover:border-pink-500/30 transition-colors"
            >
-              <div className="flex justify-between items-start mb-4">
-                 <h3 className="font-serif text-2xl lg:text-3xl font-bold tracking-tight">Initialize query</h3>
-                 <FiExternalLink className="text-gray-400 group-hover:text-pink-400 transition-colors text-lg" />
-              </div>
-              <div className="flex flex-col justify-end flex-1">
-                 <p className="text-xs text-gray-300 mb-4 leading-relaxed font-light line-clamp-3">
-                   e.g. A decentralized node unveils secret parameters. Joined by a fearless agent...
+  
+                 <p className="text-base text-gray-300 mb-6 leading-relaxed font-light ">
+                   A Decentralized node unveils secret parameters. Joined by a fearless agent. Architect a highly scalable NLP pipeline using Llama 3 to analyze sentiment in real-time streaming data. Optimize for edge computing.
                  </p>
-                 {/* <div className="flex items-center justify-between border-t border-white/10 pt-3">
-                    <span className="text-gray-400 text-xs">What's your objective?</span>
-                    <button className="flex items-center gap-1.5 bg-white/10 hover:bg-pink-500/20 px-3 py-1.5 rounded-full text-[10px] font-bold text-white transition-colors border border-white/5">
-                      <FiCommand className="text-xs text-pink-400" /> Enter
-                    </button>
-                 </div> */}
-              </div>
+                 
+              
            </motion.div>
 
            {/* Box 2: Total Views / Stats */}
            <motion.div 
              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
-             className="absolute top-[43%] left-[16%] w-[16%] h-[28%] bg-black/40 backdrop-blur-2xl p-6 rounded-[2rem] shadow-[0_15px_35px_rgba(0,0,0,0.5)] border border-white/10 text-white flex flex-col justify-between hover:border-purple-500/30 transition-colors group"
+             className="absolute top-[43%] left-[22%] w-[8%] h-[28%]  p-6 rounded-[2rem] shadow-[0_15px_35px_rgba(0,0,0,0.5)]  text-white flex flex-col justify-between hover:border-purple-500/30 transition-colors group"
            >
               <div>
-                 <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1 group-hover:text-purple-400 transition-colors">Total Operations</h4>
-                 <div className="text-3xl font-serif font-bold tracking-tight">1,682,122</div>
+                 <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1 group-hover:text-purple-400 transition-colors">Total Projects</h4>
+                 <div className="text-6xl font-serif font-bold item tracking-tight">08</div>
               </div>
               {/* Mini Chart */}
               <div className="flex items-end justify-between h-10 gap-1.5 mt-2">
@@ -234,18 +225,21 @@ export default function AIProjectsPage() {
            {/* Box 8: System Health */}
            <motion.div 
              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 }}
-             className="absolute top-[74%] left-[0%] w-[16%] h-[26%] bg-gradient-to-br from-black/60 to-black/40 backdrop-blur-2xl p-6 rounded-[2rem] shadow-[0_15px_35px_rgba(0,0,0,0.5)] border border-white/10 text-white flex items-center justify-between hover:border-green-500/30 transition-colors"
+             className="absolute top-[68%] left-[0%] w-[20%] h-[46%]   p-1 rounded-[2rem]   text-white flex items-center justify-between hover:border-green-500/30 transition-colors"
            >
               <div>
-                 <h4 className="text-[9px] font-bold text-green-400 uppercase tracking-widest mb-1 flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse shadow-[0_0_8px_rgba(74,222,128,0.8)]" /> Optimal
+                 <h4 className="text-[9px] font-bold text-purple-400 uppercase tracking-widest mb-1 flex items-center gap-1.5">
+                  <div className="relative w-16 h-12 mb-2 flex items-center justify-center rounded-full border-[3px] border-white/10 border-t-pink-400 border-r-purple-400 transform rotate-45 shadow-[0_0_15px_rgba(74,222,128,0.2)]">
+                 <span className="transform -rotate-45 text-xs font-bold text-purple-300">98%</span>
+              </div>
+                    <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse shadow-[0_0_8px_rgba(74,222,128,0.8)]" /> Optimal
                  </h4>
-                 <h3 className="font-serif text-xl font-bold text-white tracking-tight">System Health</h3>
+                 <h3 className=" text-base font-light text-white tracking-tight">Accuracy: 98% . Powered by PyTorch, TensorFlow, LangChain & Kubernetes.</h3>
               </div>
               {/* Circle Progress Indicator */}
-              <div className="relative w-12 h-12 flex items-center justify-center rounded-full border-[3px] border-white/10 border-t-green-400 border-r-green-400 transform rotate-45 shadow-[0_0_15px_rgba(74,222,128,0.2)]">
-                 <span className="transform -rotate-45 text-xs font-bold text-green-300">98%</span>
-              </div>
+              {/* <div className="relative w-12 h-12 flex items-center justify-center rounded-full border-[3px] border-white/10 border-t-pink-400 border-r-purple-400 transform rotate-45 shadow-[0_0_15px_rgba(74,222,128,0.2)]">
+                 <span className="transform -rotate-45 text-xs font-bold text-purple-300">98%</span>
+              </div> */}
            </motion.div>
 
 
@@ -256,48 +250,31 @@ export default function AIProjectsPage() {
            {/* Box 3: Main Featured Cover */}
            <motion.div 
              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
-             className="absolute text-center top-[0%] left-[34%] w-[32%] h-[46%] bg-black/60 backdrop-blur-xl p-6 rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.8)] border border-white/10 text-white flex flex-col justify-end overflow-hidden group hover:border-pink-500/30 transition-all"
+             className="absolute text-center top-[0%] left-[34%] w-[32%] h-[46%] bg-black/60 backdrop-blur-xl p-6 rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.8)] border border-white/10 text-white flex flex-col justify-center overflow-hidden group hover:border-pink-500/30 transition-all"
            >
               <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?q=80&w=800&auto=format&fit=crop')] bg-cover bg-center opacity-50 mix-blend-overlay group-hover:scale-105 group-hover:opacity-60 transition-all duration-1000" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#030108] via-[#030108]/60 to-transparent" />
               
               <div className="relative z-10">
-                 <h4 className="text-[9px] font-bold text-pink-400 uppercase tracking-widest mb-1.5 flex items-center gap-1.5">
+                 {/* <h4 className="text-[9px] font-bold text-pink-400 uppercase tracking-widest mb-1.5 flex items-center gap-1.5">
                    <FiActivity className="animate-pulse" /> Live Execution
-                 </h4>
+                 </h4> */}
                  <h3 className="font-serif text-2xl lg:text-3xl font-bold mb-2 leading-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">Nexus of Desire<br/>and Darkness</h3>
-                 <p className="text-[10px] text-gray-300 mb-4 leading-relaxed font-light drop-shadow-md line-clamp-2">
+                 {/* <p className="text-[10px] text-gray-300 mb-4 leading-relaxed font-light drop-shadow-md line-clamp-2">
                    The execution of two autonomous neural networks accidentally resulted in an unprompted generative state.
                  </p>
                  <button className="bg-white/10 backdrop-blur-md border border-white/20 text-white px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 hover:bg-pink-500 hover:border-pink-500 transition-all w-max shadow-lg">
                    <FiArrowDownRight className="text-base -rotate-90" /> Continue execution
-                 </button>
+                 </button> */}
               </div>
            </motion.div>
 
-           {/* Box 9: Live Terminal / Logs */}
-           {/* <motion.div 
-             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }}
-             className="absolute top-[49%] left-[34%] w-[32%] h-[18%] bg-[#030108]/80 backdrop-blur-2xl p-5 rounded-[2rem] shadow-[0_15px_35px_rgba(0,0,0,0.6)] border border-white/5 text-green-400 font-mono text-[9px] sm:text-[10px] flex flex-col gap-1.5 overflow-hidden"
-           >
-              <p className="opacity-60">{">"} Initializing neural nodes...</p>
-              <p className="opacity-80">{">"} Establishing secure connection [OK]</p>
-              <p className="opacity-100">{">"} Compiling parameters (1.4s)</p>
-              <p className="text-white flex items-center gap-1">{">"} Awaiting prompt <span className="w-1.5 h-3 bg-green-400 animate-ping shadow-[0_0_8px_rgba(74,222,128,0.8)]" /></p>
-           </motion.div> */}
 
-           {/* Box 4: My Stories / Architectures Carousel */}
            {/* Box 4: My Stories / Architectures Carousel */}
            <motion.div 
              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
              className="absolute top-[70%] left-[34%] w-[32%] h-[30%]  backdrop-blur-2xl p-6 rounded-[2rem]   text-white hover:border-purple-500/30 transition-colors overflow-hidden"
            >
-              <div className="flex justify-between items-center mb-4 relative z-20">
-    
-                 {/* <div className="w-6 h-6 rounded-full border border-white/20 bg-white/5 flex items-center justify-center cursor-pointer hover:bg-pink-500/20 hover:border-pink-500 transition-all text-white">
-                   <FiPlus className="text-sm" />
-                 </div> */}
-              </div>
               
               {/* ── ANIMATED CAROUSEL WRAPPER ── */}
               <div className="relative w-full h-[100px] flex items-end justify-center">
@@ -371,21 +348,6 @@ export default function AIProjectsPage() {
                COLUMN 3 (RIGHT BOXES) 
            ========================================== */}
 
-           {/* Box 5: Generate an Image */}
-           {/* <motion.div 
-             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
-             className="absolute top-[0%] right-[1%] w-[16%] h-[25%] bg-black/20 backdrop-blur-xl rounded-2xl  shadow-[0_15px_35px_rgba(0,0,0,0.3)] border border-white/10 border-dashed text-center flex flex-col items-center justify-center cursor-pointer hover:bg-white/10 hover:border-pink-500/50 transition-all group"
-           >
-              <video 
-            src="/public/video/14852676_1920_1080_30fps.mp4" 
-            autoPlay 
-            loop 
-            muted 
-            playsInline 
-            onCanPlay={(e) => (e.target.playbackRate = 0.5)}
-            className="w-full h-full object-cover rounded-2xl border-pink-300 border opacity-80 filter brightness-110 contrast-125" 
-          />
-           </motion.div> */}
 
            {/* Box 6: Explore */}
            <motion.div 
