@@ -147,17 +147,17 @@ export default function AIProjectsPage() {
              whileTap={{ scale: 0.95 }}
              className="flex items-center gap-2 px-5 py-2.5 rounded-full text-gray-400 hover:text-white hover:bg-pink-500/10 hover:border-pink-500/30 transition-all shadow-[0_0_15px_rgba(0,0,0,0.5)] backdrop-blur-md group "
            >
-             <FiArrowLeft className="text-base group-hover:text-pink-300 transition-colors" />
-             <span className="text-[10px] font-black uppercase tracking-[0.2em] mt-[1px]">Return</span>
+             <FiArrowLeft className="text-base group-hover:text-pink-300 transition-colors lg:block md:block hidden" />
+             <span className="text-[10px] font-black uppercase tracking-[0.2em] mt-[1px] lg:block md:block hidden">Return</span>
            </motion.button>
          </div>
       </div>
 
       {/* ==============================================
-          🔥 BENTO BOX HERO SECTION (IMAGE REPLICA) 🔥
+          🔥 BENTO BOX HERO SECTION (IMAGE REPLICA) 🔥 l
       ============================================== */}
 
-      <div className="relative w-full h-screen pt-28 pb-10 flex flex-col items-center justify-center overflow-hidden border-b border-white/5 perspective-1000">
+      <div className="relative w-full max-lg:min-h-screen lg:h-screen pt-28 max-lg:pt-32 pb-10 flex flex-col items-center max-lg:justify-start lg:justify-center overflow-hidden border-b border-white/5 perspective-1000">
         
         {/* ── BACKGROUND VIDEO ── */}
         <div className="absolute inset-0 z-0 pointer-events-none">
@@ -176,38 +176,34 @@ export default function AIProjectsPage() {
         <div className="absolute inset-0 z-10 bg-[#030108]/30 backdrop-blur-[6px] pointer-events-none" />
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#030108] to-transparent z-10 pointer-events-none" />
 
-        {/* ── FREE-FORM BENTO CANVAS (Absolute Positioning) ── */}
-       
-        <div className="relative z-20 w-full max-w-[14500px] h-[650px] mx-auto mt-4 origin-center transform xl:scale-95">
+        {/* ── FREE-FORM BENTO CANVAS ── */}
+        <div className="relative z-20 w-full max-w-[1500px] h-[650px] mx-auto mt-4 origin-center transform xl:scale-95 max-lg:flex max-lg:flex-col max-lg:h-auto max-lg:gap-6 max-lg:px-4 max-lg:pb-20">
            
            {/* ==========================================
                COLUMN 1 (LEFT SIDE BOXES) 
            ========================================== */}
            
-           {/* Box 1: Write a Prompt */}
+           {/* Box 1:  */}
            <motion.div 
              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-             className="absolute top-[0%] left-[0%] w-[24%] h-[18%]  p-3 text-white  group hover:border-pink-500/30 transition-colors"
+             className="max-lg:order-3 max-lg:relative max-lg:top-auto max-lg:left-auto max-lg:w-full max-lg:h-auto max-lg:bg-black/40 max-lg:backdrop-blur-2xl max-lg:rounded-[2rem] max-lg:p-6 max-lg:border max-lg:border-white/10 absolute top-[0%] left-[0%] w-[24%] h-[18%] p-3 text-white group hover:border-pink-500/30 transition-colors"
            >
-  
-                 <p className="text-base text-gray-300 mb-6 leading-relaxed font-light ">
-                   A Decentralized node unveils secret parameters. Joined by a fearless agent. Architect a highly scalable NLP pipeline using Llama 3 to analyze sentiment in real-time streaming data. Optimize for edge computing.
-                 </p>
-                 
-              
+              <p className="text-base text-gray-300 mb-0 lg:mb-6 leading-relaxed font-light">
+                A Decentralized node unveils secret parameters. Joined by a fearless agent. Architect a highly scalable NLP pipeline using Llama 3 to analyze sentiment in real-time streaming data. Optimize for edge computing.
+              </p>
            </motion.div>
 
            {/* Box 2: Total Views / Stats */}
            <motion.div 
              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
-             className="absolute top-[43%] left-[22%] w-[8%] h-[28%]  p-6 rounded-[2rem] shadow-[0_15px_35px_rgba(0,0,0,0.5)]  text-white flex flex-col justify-between hover:border-purple-500/30 transition-colors group"
+             className="max-lg:order-5 max-lg:relative max-lg:top-auto max-lg:left-auto max-lg:w-full max-lg:h-auto max-lg:bg-black/40 max-lg:backdrop-blur-2xl max-lg:border max-lg:border-white/10 max-lg:min-h-[200px] absolute top-[43%] left-[22%] w-[8%] h-[28%] p-6 rounded-[2rem] shadow-[0_15px_35px_rgba(0,0,0,0.5)] text-white lg:flex flex-col justify-between hover:border-purple-500/30 transition-colors group  md:flex hidden"
            >
               <div>
                  <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1 group-hover:text-purple-400 transition-colors">Total Projects</h4>
                  <div className="text-6xl font-serif font-bold item tracking-tight">08</div>
               </div>
               {/* Mini Chart */}
-              <div className="flex items-end justify-between h-10 gap-1.5 mt-2">
+              <div className="flex items-end justify-between h-10 gap-1.5 mt-2 max-lg:mt-6">
                  {[40, 60, 45, 80, 50, 100, 70].map((h, i) => (
                     <div key={i} className="flex flex-col items-center gap-1.5 flex-1">
                        <motion.div 
@@ -225,18 +221,17 @@ export default function AIProjectsPage() {
            {/* Box 8: System Health */}
            <motion.div 
              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 }}
-             className="absolute top-[68%] left-[0%] w-[20%] h-[46%]   p-1 rounded-[2rem]   text-white flex items-center justify-between hover:border-green-500/30 transition-colors"
+             className="max-lg:order-4 max-lg:relative max-lg:top-auto max-lg:left-auto max-lg:w-full max-lg:h-auto max-lg:bg-black/40 max-lg:backdrop-blur-2xl max-lg:rounded-[2rem] max-lg:p-6 max-lg:border max-lg:border-white/10 absolute top-[68%] left-[0%] w-[20%] h-[46%] p-1 rounded-[2rem] text-white flex items-center justify-between hover:border-green-500/30 transition-colors"
            >
               <div>
-                 <h4 className="text-[9px] font-bold text-purple-400 uppercase tracking-widest mb-1 flex items-center gap-1.5">
-                  <div className="relative w-16 h-12 mb-2 flex items-center justify-center rounded-full border-[3px] border-white/10 border-t-pink-400 border-r-purple-400 transform rotate-45 shadow-[0_0_15px_rgba(74,222,128,0.2)]">
-                 <span className="transform -rotate-45 text-xs font-bold text-purple-300">98%</span>
-              </div>
+                 <h4 className="text-[9px] font-bold text-purple-400 uppercase tracking-widest mb-4 lg:mb-1 flex flex-row items-center gap-3 lg:gap-1.5">
+                  <div className="relative w-16 h-12 flex items-center justify-center rounded-full border-[3px] border-white/10 border-t-pink-400 border-r-purple-400 transform rotate-45 shadow-[0_0_15px_rgba(74,222,128,0.2)]">
+                     <span className="transform -rotate-45 text-xs font-bold text-purple-300">98%</span>
+                  </div>
                     <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse shadow-[0_0_8px_rgba(74,222,128,0.8)]" /> Optimal
                  </h4>
                  <h3 className=" text-base font-light text-white tracking-tight">Accuracy: 98% . Powered by PyTorch, TensorFlow, LangChain & Kubernetes.</h3>
               </div>
-              
            </motion.div>
 
 
@@ -244,18 +239,16 @@ export default function AIProjectsPage() {
                COLUMN 2 (CENTER BOXES) 
            ========================================== */}
 
-          
+           {/* Box 3: Main Title Box (Made ORDER-1 to appear first on mobile) */}
            <motion.div 
              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
-             className="absolute text-center top-[0%] left-[34%] w-[32%] h-[46%]  p-6 rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.8)]  text-white flex flex-col items-center justify-center overflow-hidden group hover:border-pink-500/30 transition-all"
+             className="max-lg:order-1 max-lg:relative max-lg:top-auto max-lg:left-auto max-lg:w-full max-lg:h-auto max-lg:bg-black/60 max-lg:backdrop-blur-xl absolute text-center top-[0%] left-[34%] w-[32%] h-[46%] p-6 rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.8)] text-white flex flex-col items-center justify-center overflow-hidden group hover:border-pink-500/30 transition-all"
            >
               {/* Background Image & Overlay */}
-              <div className="absolute inset-0  bg-center opacity-40 mix-blend-overlay group-hover:scale-105 group-hover:opacity-50 transition-all duration-1000" />
-              <div className="absolute inset-0 " />
+              <div className="absolute inset-0 bg-center opacity-40 mix-blend-overlay group-hover:scale-105 group-hover:opacity-50 transition-all duration-1000 max-lg:hidden" />
+              <div className="absolute inset-0 max-lg:hidden" />
               
               <div className="relative z-10 flex flex-col items-center justify-center w-full">
-                 
-                 {/* Signature Font Title */}
                  <h3 
                    className="text-5xl lg:text-8xl font-semibold mb-3 leading-[1.1] text-white drop-shadow-[0_0_20px_rgba(236,72,153,0.4)] transform "
                    style={{ fontFamily: "'Great Vibes', 'Caveat', 'Brush Script MT', cursive" }}
@@ -265,30 +258,25 @@ export default function AIProjectsPage() {
                      Projects.
                    </span>
                  </h3>
-
-                 {/* Short Subtitle indicating all projects are here */}
                  <p className="text-[10px] lg:text-xs text-gray-300 mt-2 leading-relaxed font-light drop-shadow-md max-w-[80%] mx-auto">
                    A centralized vault of my neural architectures and machine learning models.
                  </p>
-                 
               </div>
            </motion.div>
 
 
-          {/* Box 4: Tech Stack Carousel (Replaced Architectures) */}
+           {/* Box 4: Tech Stack Carousel */}
            <motion.div 
              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
-             className="absolute top-[80%] left-[34%] w-[32%] h-[16%] p-6 rounded-[2rem]   text-white hover:border-purple-500/30 transition-colors overflow-hidden flex flex-col justify-center"
+             className="max-lg:order-2 max-lg:relative max-lg:top-auto max-lg:left-auto max-lg:w-full max-lg:h-[120px] max-lg:bg-black/40 max-lg:backdrop-blur-2xl absolute top-[80%] left-[34%] w-[32%] h-[16%] p-6 rounded-[2rem] text-white hover:border-purple-500/30 transition-colors overflow-hidden flex flex-col justify-center"
            >
-              
               {/* ── CONTINUOUS SEAMLESS CAROUSEL ── */}
               <div className="relative w-full overflow-hidden flex items-center flex-1">
                  
-                 {/* Fade edges to hide elements smoothly as they enter/exit */}
-                 <div className="absolute top-0 bottom-0 left-0 w-8 bg-gradient-to-r from-[#030108] to-transparent z-20 pointer-events-none" />
-                 <div className="absolute top-0 bottom-0 right-0 w-8 bg-gradient-to-l from-[#030108] to-transparent z-20 pointer-events-none" />
+                 {/* Fade edges */}
+                 <div className="absolute top-0 bottom-0 left-0 w-8 bg-gradient-to-r from-[#030108] max-lg:from-transparent to-transparent z-20 pointer-events-none" />
+                 <div className="absolute top-0 bottom-0 right-0 w-8 bg-gradient-to-l from-[#030108] max-lg:from-transparent to-transparent z-20 pointer-events-none" />
 
-                 {/* Framer Motion Container */}
                  <motion.div 
                    className="flex items-center gap-4 w-max"
                    animate={{ x: ["0%", "-50%"] }} 
@@ -312,7 +300,7 @@ export default function AIProjectsPage() {
                        ))}
                     </div>
 
-                    {/* Second Set (Exact duplicate to make it seamless) */}
+                    {/* Second Set */}
                     <div className="flex items-center gap-4 pr-4">
                        {[
                          { name: "Machine Learning", color: "text-blue-400", bg: "bg-blue-500/10", border: "border-blue-500/30" },
@@ -336,7 +324,7 @@ export default function AIProjectsPage() {
            {/* ── OUTSIDE SCROLL ARROW ── */}
            <motion.div 
              initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }}
-             className="absolute top-[96%] left-[34%] w-[32%] flex items-center justify-center mt-0"
+             className="max-lg:order-10 max-lg:relative max-lg:top-auto max-lg:left-auto max-lg:w-full max-lg:mt-4 absolute top-[96%] left-[34%] w-[32%] flex items-center justify-center mt-0"
            >
               <div className="flex flex-col items-center gap-2 cursor-pointer group">
                  <span className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] group-hover:text-pink-400 transition-colors">Scroll to Explore</span>
@@ -353,28 +341,27 @@ export default function AIProjectsPage() {
            {/* ==========================================
                COLUMN 3 (RIGHT BOXES) 
            ========================================== */}
+           
+           {/* Total Projects 08 (Rotated Box) */}
            <motion.div 
              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.0 }}
-             // Retaining rotation and positioning
-             className="absolute top-[30%] rotate-90 left-[70%] w-[20%]    text-white flex justify-center items-center overflow-hidden hover:border-pink-500/30 transition-colors group cursor-pointer"
+             className="max-lg:order-6 max-lg:relative max-lg:top-auto max-lg:left-auto max-lg:rotate-0 max-lg:w-full max-lg:py-10 max-lg:bg-black/40 max-lg:backdrop-blur-xl max-lg:rounded-[2rem] absolute top-[30%] rotate-90 left-[70%] w-[20%] text-white flex justify-center items-center overflow-hidden hover:border-pink-500/30 transition-colors group cursor-pointer"
            >
-              
               <div>
-                 <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1 group-hover:text-purple-400 transition-colors">Total Projects</h4>
-                 <div className="text-6xl font-serif font-bold item tracking-tight">08</div>
+                 <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1 group-hover:text-purple-400 transition-colors text-center lg:text-left">Total Projects</h4>
+                 <div className="text-6xl font-serif font-bold item tracking-tight text-center lg:text-left">08</div>
               </div>
-
            </motion.div>
           
-        {/* Box 6: Explore / AI Model Zoo (5 Icons) */}
+           {/* Box 6: Explore / AI Model Zoo (5 Icons) */}
            <motion.div 
              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}
-             className="absolute top-[0%] right-[1%] w-[3%] h-[48%] bg-black/40 backdrop-blur-2xl p-1 rounded-[2rem] shadow-[0_15px_35px_rgba(0,0,0,0.5)] border border-white/10 text-white flex flex-col items-center justify-between hover:border-pink-500/30 transition-colors"
+             className="max-lg:order-7 max-lg:relative max-lg:top-auto max-lg:right-auto max-lg:w-full max-lg:h-auto max-lg:p-6 max-lg:mb-4 absolute top-[0%] right-[1%] w-[3%] h-[48%] bg-black/40 backdrop-blur-2xl p-1 rounded-[2rem] shadow-[0_15px_35px_rgba(0,0,0,0.5)] border border-white/10 text-white flex flex-col items-center justify-between hover:border-pink-500/30 transition-colors"
            >
-              <div className="w-full flex flex-col items-center text-center mt-4 shrink-0">
+              <div className="w-full flex flex-col items-center text-center mt-4 shrink-0 max-lg:mt-0">
                  
                  {/* ── VERTICAL ICON COLUMN (5 Icons) ── */}
-                 <div className="flex flex-col gap-3 items-center justify-center mb-1">
+                 <div className="flex flex-col gap-3 items-center justify-center mb-1 max-lg:flex-row max-lg:gap-6">
                     {/* 1. Data Pipeline Icon (Pink) */}
                     <div className="w-8 h-8 flex items-center justify-center text-pink-400 drop-shadow-[0_0_15px_rgba(236,72,153,0.6)] hover:scale-110 transition-transform cursor-pointer">
                       <FiDatabase className="text-2xl" />
@@ -396,23 +383,19 @@ export default function AIProjectsPage() {
                       <FiTrendingUp className="text-2xl" />
                     </div>
                  </div>
-               
-                 
               </div>
-              
-             
            </motion.div>
 
            {/* Box 10: Quick Controls */}
            <motion.div 
              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.0 }}
-             className="absolute top-[50%] rotate-45  left-[70%] w-[12%] h-[15%]  rounded-[2rem]  text-white flex justify-around items-center"
+             className="max-lg:order-8 max-lg:relative max-lg:top-auto max-lg:left-auto max-lg:rotate-0 max-lg:w-full max-lg:h-[80px] max-lg:bg-black/40 max-lg:backdrop-blur-xl absolute top-[50%] rotate-45 left-[70%] w-[12%] h-[15%] rounded-[2rem] text-white flex justify-around items-center"
            >
-              <div className="flex flex-col items-center gap-1.5 cursor-pointer group  rotate-90 ">
+              <div className="flex flex-col items-center gap-1.5 cursor-pointer group rotate-90 max-lg:rotate-0">
                  <div className="w-9 h-5 bg-pink-500 rounded-full flex items-center p-1 shadow-[0_0_10px_rgba(236,72,153,0.5)] transition-colors">
                     <div className="w-3.5 h-3.5 bg-white rounded-full translate-x-4 transition-transform shadow-md" />
                  </div>
-                 <span className="text-[8px] font-bold text-gray-400 group-hover:text-pink-400 transition-colors  ">AUTO-SCALE</span>
+                 <span className="text-[8px] font-bold text-gray-400 group-hover:text-pink-400 transition-colors">AUTO-SCALE</span>
               </div>
               <div className="w-[1px] h-8 bg-white/10" />
               <div className="flex flex-col items-center gap-1.5 cursor-pointer group rotate-0">
@@ -426,13 +409,12 @@ export default function AIProjectsPage() {
            {/* Box 7: Collaborate */}
            <motion.div 
              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-             className="absolute bottom-[0%]  text-right right-[0%] w-[24%] h-[18%]  p-3 text-white  group hover:border-pink-500/30 transition-colors"
+             className="max-lg:order-9 max-lg:relative max-lg:bottom-auto max-lg:right-auto max-lg:w-full max-lg:h-auto max-lg:bg-black/40 max-lg:backdrop-blur-xl max-lg:rounded-[2rem] max-lg:p-6 max-lg:text-center absolute bottom-[0%] text-right right-[0%] w-[24%] h-[18%] p-3 text-white group hover:border-pink-500/30 transition-colors"
            >
-  
-                 <p className="text-base text-gray-300 mb-6 leading-relaxed font-light ">
-                   A Decentralized node unveils secret parameters. Joined by a fearless agent. Architect a highly scalable NLP pipeline using Llama 3 to analyze sentiment in real-time streaming data. Optimize for edge computing.
-                 </p>
-              <div className="flex -space-x-2.5">
+              <p className="text-base text-gray-300 mb-6 leading-relaxed font-light">
+                A Decentralized node unveils secret parameters. Joined by a fearless agent. Architect a highly scalable NLP pipeline using Llama 3 to analyze sentiment in real-time streaming data. Optimize for edge computing.
+              </p>
+              <div className="flex -space-x-2.5 justify-end max-lg:justify-center">
                  {[1,2,3,4,5].map((i) => (
                    <div key={i} className={`w-10 h-8 rounded-full border-2 border-[#030108] shadow-md overflow-hidden flex items-center justify-center ${i===1?'bg-pink-500/20 text-pink-400':i===2?'bg-blue-500/20 text-blue-400':i===3?'bg-purple-500/20 text-purple-400':i===4?'bg-green-500/20 text-green-400':'bg-yellow-500/20 text-yellow-400'}`}>
                       <FaRobot className="text-xs" />
@@ -459,7 +441,7 @@ export default function AIProjectsPage() {
             <div className="absolute top-0 right-0 w-64 h-64 bg-pink-500/10 blur-[80px] rounded-full pointer-events-none" />
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/10 blur-[80px] rounded-full pointer-events-none" />
 
-            <div className="relative z-10 flex flex-col lg:flex-row gap-12 lg:gap-20 items-center">
+            <div className="relative z-10 flex flex-col-reverse lg:flex-row gap-12 lg:gap-20 items-center">
               <div className="w-full lg:w-[40%] shrink-0 flex flex-col gap-4">
                   {['Distributed Federated Learning', 'Retrieval-Augmented Generation (RAG)', 'Large Language Model Agents', 'Predictive Anomaly Detection'].map((item, i) => (
                      <div key={i} className="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/5 hover:border-pink-500/30 transition-colors">
@@ -621,8 +603,7 @@ export default function AIProjectsPage() {
       {/* ==============================================
           🔥 CONTACT / ENDING SECTION 🔥
       ============================================== */}
-
-      <div className="relative z-30 w-full pt-20 pb-8 flex justify-center items-center">
+  <div className="relative z-30 w-full pt-20 pb-8 flex justify-center items-center">
          
          {/* ── Background Horizontal Lines  ── */}
          
@@ -635,7 +616,7 @@ export default function AIProjectsPage() {
          </div>
 
          {/* ── Contact Box (Glass Effect) ── */}
-         <div className="relative z-10 w-full max-w-3xl mx-auto px-4 md:px-10 text-center">
+  <div className="relative z-10 w-full max-w-3xl mx-auto px-4 md:px-10 text-center">
             <motion.div
                initial={{ opacity: 0, y: 20 }}
                whileInView={{ opacity: 1, y: 0 }}
