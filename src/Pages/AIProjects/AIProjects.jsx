@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   FiArrowLeft, FiGithub, FiExternalLink, FiActivity, FiDatabase, 
   FiArrowDownRight, FiMail, FiLinkedin, FiCommand, FiImage, 
-  FiPlus, FiUsers, FiTrendingUp, FiHome, FiSettings, FiFeather, FiMessageSquare
+  FiPlus, FiUsers, FiTrendingUp, FiHome, FiSettings,FiHelpCircle, FiFeather,FiCpu, FiMessageSquare
 } from 'react-icons/fi';
 import { FaRobot, FaBrain, FaWaveSquare, FaPlane, FaProjectDiagram } from 'react-icons/fa';
 import Navbar from '../../Components/shared/Navbar';
@@ -236,10 +236,7 @@ export default function AIProjectsPage() {
                  </h4>
                  <h3 className=" text-base font-light text-white tracking-tight">Accuracy: 98% . Powered by PyTorch, TensorFlow, LangChain & Kubernetes.</h3>
               </div>
-              {/* Circle Progress Indicator */}
-              {/* <div className="relative w-12 h-12 flex items-center justify-center rounded-full border-[3px] border-white/10 border-t-pink-400 border-r-purple-400 transform rotate-45 shadow-[0_0_15px_rgba(74,222,128,0.2)]">
-                 <span className="transform -rotate-45 text-xs font-bold text-purple-300">98%</span>
-              </div> */}
+              
            </motion.div>
 
 
@@ -247,25 +244,33 @@ export default function AIProjectsPage() {
                COLUMN 2 (CENTER BOXES) 
            ========================================== */}
 
-           {/* Box 3: Main Featured Cover */}
+          
            <motion.div 
              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
-             className="absolute text-center top-[0%] left-[34%] w-[32%] h-[46%] bg-black/60 backdrop-blur-xl p-6 rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.8)] border border-white/10 text-white flex flex-col justify-center overflow-hidden group hover:border-pink-500/30 transition-all"
+             className="absolute text-center top-[0%] left-[34%] w-[32%] h-[46%]  p-6 rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.8)]  text-white flex flex-col items-center justify-center overflow-hidden group hover:border-pink-500/30 transition-all"
            >
-              <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?q=80&w=800&auto=format&fit=crop')] bg-cover bg-center opacity-50 mix-blend-overlay group-hover:scale-105 group-hover:opacity-60 transition-all duration-1000" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#030108] via-[#030108]/60 to-transparent" />
+              {/* Background Image & Overlay */}
+              <div className="absolute inset-0  bg-center opacity-40 mix-blend-overlay group-hover:scale-105 group-hover:opacity-50 transition-all duration-1000" />
+              <div className="absolute inset-0 " />
               
-              <div className="relative z-10">
-                 {/* <h4 className="text-[9px] font-bold text-pink-400 uppercase tracking-widest mb-1.5 flex items-center gap-1.5">
-                   <FiActivity className="animate-pulse" /> Live Execution
-                 </h4> */}
-                 <h3 className="font-serif text-2xl lg:text-3xl font-bold mb-2 leading-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">Nexus of Desire<br/>and Darkness</h3>
-                 {/* <p className="text-[10px] text-gray-300 mb-4 leading-relaxed font-light drop-shadow-md line-clamp-2">
-                   The execution of two autonomous neural networks accidentally resulted in an unprompted generative state.
+              <div className="relative z-10 flex flex-col items-center justify-center w-full">
+                 
+                 {/* Signature Font Title */}
+                 <h3 
+                   className="text-5xl lg:text-8xl font-semibold mb-3 leading-[1.1] text-white drop-shadow-[0_0_20px_rgba(236,72,153,0.4)] transform "
+                   style={{ fontFamily: "'Great Vibes', 'Caveat', 'Brush Script MT', cursive" }}
+                 >
+                   AI & ML <br/> 
+                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-purple-400">
+                     Projects.
+                   </span>
+                 </h3>
+
+                 {/* Short Subtitle indicating all projects are here */}
+                 <p className="text-[10px] lg:text-xs text-gray-300 mt-2 leading-relaxed font-light drop-shadow-md max-w-[80%] mx-auto">
+                   A centralized vault of my neural architectures and machine learning models.
                  </p>
-                 <button className="bg-white/10 backdrop-blur-md border border-white/20 text-white px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 hover:bg-pink-500 hover:border-pink-500 transition-all w-max shadow-lg">
-                   <FiArrowDownRight className="text-base -rotate-90" /> Continue execution
-                 </button> */}
+                 
               </div>
            </motion.div>
 
@@ -275,12 +280,6 @@ export default function AIProjectsPage() {
              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
              className="absolute top-[80%] left-[34%] w-[32%] h-[16%] p-6 rounded-[2rem]   text-white hover:border-purple-500/30 transition-colors overflow-hidden flex flex-col justify-center"
            >
-              {/* <div className="flex justify-between items-center mb-3 relative z-20">
-                 <h3 className="font-serif text-xl font-bold tracking-tight">Core Technologies</h3>
-                 <div className="w-6 h-6 rounded-full border border-white/20 bg-white/5 flex items-center justify-center cursor-pointer hover:bg-pink-500/20 hover:border-pink-500 transition-all text-white">
-                   <FiActivity className="text-xs" />
-                 </div>
-              </div> */}
               
               {/* ── CONTINUOUS SEAMLESS CAROUSEL ── */}
               <div className="relative w-full overflow-hidden flex items-center flex-1">
@@ -291,7 +290,6 @@ export default function AIProjectsPage() {
 
                  {/* Framer Motion Container */}
                  <motion.div 
-                   // gap-4 নিশ্চিত করবে যেন দুটি সেটের মাঝেও সমান দূরত্ব থাকে
                    className="flex items-center gap-4 w-max"
                    animate={{ x: ["0%", "-50%"] }} 
                    transition={{ repeat: Infinity, duration: 25, ease: "linear" }}
@@ -336,7 +334,6 @@ export default function AIProjectsPage() {
            </motion.div>
 
            {/* ── OUTSIDE SCROLL ARROW ── */}
-           {/* Placed absolutely outside the box, specifically below it */}
            <motion.div 
              initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }}
              className="absolute top-[96%] left-[34%] w-[32%] flex items-center justify-center mt-0"
@@ -356,47 +353,69 @@ export default function AIProjectsPage() {
            {/* ==========================================
                COLUMN 3 (RIGHT BOXES) 
            ========================================== */}
+           <motion.div 
+             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.0 }}
+             // Retaining rotation and positioning
+             className="absolute top-[30%] rotate-90 left-[70%] w-[20%]    text-white flex justify-center items-center overflow-hidden hover:border-pink-500/30 transition-colors group cursor-pointer"
+           >
+              
+              <div>
+                 <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1 group-hover:text-purple-400 transition-colors">Total Projects</h4>
+                 <div className="text-6xl font-serif font-bold item tracking-tight">08</div>
+              </div>
 
-
-           {/* Box 6: Explore */}
-           {/* Box 6: Explore / Model Zoo */}
+           </motion.div>
+          
+        {/* Box 6: Explore / AI Model Zoo (5 Icons) */}
            <motion.div 
              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}
-             className="absolute top-[0%] right-[1%] w-[14%] h-[48%] bg-black/40 backdrop-blur-2xl p-4 rounded-[2rem] shadow-[0_15px_35px_rgba(0,0,0,0.5)] border border-white/10 text-white flex flex-col items-center justify-between hover:border-pink-500/30 transition-colors"
+             className="absolute top-[0%] right-[1%] w-[3%] h-[48%] bg-black/40 backdrop-blur-2xl p-1 rounded-[2rem] shadow-[0_15px_35px_rgba(0,0,0,0.5)] border border-white/10 text-white flex flex-col items-center justify-between hover:border-pink-500/30 transition-colors"
            >
-              <div className="w-full flex flex-col items-center text-center mt-2">
-                 <div className="w-8 h-8 rounded-full bg-pink-500/20 border border-pink-500/50 flex items-center justify-center text-pink-400 mb-3 shadow-[0_0_10px_rgba(236,72,153,0.3)]">
-                   <FaBrain className="text-[12px]" />
+              <div className="w-full flex flex-col items-center text-center mt-4 shrink-0">
+                 
+                 {/* ── VERTICAL ICON COLUMN (5 Icons) ── */}
+                 <div className="flex flex-col gap-3 items-center justify-center mb-1">
+                    {/* 1. Data Pipeline Icon (Pink) */}
+                    <div className="w-8 h-8 flex items-center justify-center text-pink-400 drop-shadow-[0_0_15px_rgba(236,72,153,0.6)] hover:scale-110 transition-transform cursor-pointer">
+                      <FiDatabase className="text-2xl" />
+                    </div>
+                    {/* 2. Compute/GPU Icon (Purple) */}
+                    <div className="w-10 h-10 flex items-center justify-center text-purple-400 drop-shadow-[0_0_15px_rgba(168,85,247,0.6)] hover:scale-110 transition-transform cursor-pointer">
+                      <FiCpu className="text-2xl" />
+                    </div>
+                    {/* 3. Cognitive Models Icon (Pink) */}
+                    <div className="w-8 h-8 flex items-center justify-center text-pink-400 drop-shadow-[0_0_15px_rgba(236,72,153,0.6)] hover:scale-110 transition-transform cursor-pointer">
+                      <FaBrain className="text-2xl" />
+                    </div>
+                    {/* 4. Neural Pattern Icon (Purple) */}
+                    <div className="w-8 h-8 flex items-center justify-center text-purple-400 drop-shadow-[0_0_15px_rgba(168,85,247,0.6)] hover:scale-110 transition-transform cursor-pointer">
+                      <FaWaveSquare className="text-2xl" />
+                    </div>
+                    {/* 5. Model Training Icon (Pink) */}
+                    <div className="w-8 h-8 flex items-center justify-center text-pink-400 drop-shadow-[0_0_15px_rgba(236,72,153,0.6)] hover:scale-110 transition-transform cursor-pointer">
+                      <FiTrendingUp className="text-2xl" />
+                    </div>
                  </div>
-                 <h4 className="text-[8px] font-bold text-gray-400 uppercase tracking-widest mb-1.5">15+ Custom Models</h4>
-                 <h3 className="font-serif text-lg font-bold tracking-tight leading-tight">Explore the<br/>Model Zoo</h3>
+               
+                 
               </div>
               
-              {/* Stacked Mini Cards */}
-              <div className="w-[90%] flex flex-col gap-2 relative mb-2">
-                 {/* Back Card */}
-                 <div className="w-full h-16 rounded-xl bg-gradient-to-br from-purple-900 to-black border border-white/20 shadow-md transform rotate-3 absolute top-0 right-0 z-10" />
-                 {/* Front Card */}
-                 <div className="w-full h-16 rounded-xl bg-gradient-to-br from-pink-900 to-black border border-pink-500/30 shadow-[0_0_15px_rgba(236,72,153,0.2)] transform -rotate-6 relative z-20 mt-3 p-2.5 flex flex-col justify-end">
-                    <span className="text-white text-[9px] font-bold">Bangla-Llama-3</span>
-                    <span className="text-pink-300 text-[6px] tracking-wide mt-0.5">8B • INSTRUCT MODEL</span>
-                 </div>
-              </div>
+             
            </motion.div>
 
            {/* Box 10: Quick Controls */}
            <motion.div 
              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.0 }}
-             className="absolute top-[40%] left-[70%] w-[12%] h-[15%] bg-black/40 backdrop-blur-2xl p-5 rounded-[2rem] shadow-[0_15px_35px_rgba(0,0,0,0.5)] border border-white/10 text-white flex justify-around items-center"
+             className="absolute top-[50%] rotate-45  left-[70%] w-[12%] h-[15%]  rounded-[2rem]  text-white flex justify-around items-center"
            >
-              <div className="flex flex-col items-center gap-1.5 cursor-pointer group">
+              <div className="flex flex-col items-center gap-1.5 cursor-pointer group  rotate-90 ">
                  <div className="w-9 h-5 bg-pink-500 rounded-full flex items-center p-1 shadow-[0_0_10px_rgba(236,72,153,0.5)] transition-colors">
                     <div className="w-3.5 h-3.5 bg-white rounded-full translate-x-4 transition-transform shadow-md" />
                  </div>
-                 <span className="text-[8px] font-bold text-gray-400 group-hover:text-pink-400 transition-colors">AUTO-SCALE</span>
+                 <span className="text-[8px] font-bold text-gray-400 group-hover:text-pink-400 transition-colors  ">AUTO-SCALE</span>
               </div>
               <div className="w-[1px] h-8 bg-white/10" />
-              <div className="flex flex-col items-center gap-1.5 cursor-pointer group">
+              <div className="flex flex-col items-center gap-1.5 cursor-pointer group rotate-0">
                  <div className="w-9 h-5 bg-white/20 rounded-full flex items-center p-1 shadow-inner transition-colors">
                     <div className="w-3.5 h-3.5 bg-gray-400 rounded-full transition-transform shadow-md group-hover:bg-white" />
                  </div>
@@ -406,15 +425,13 @@ export default function AIProjectsPage() {
 
            {/* Box 7: Collaborate */}
            <motion.div 
-             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }}
-             className="absolute top-[77%] right-[5%] w-[16%] h-[23%] bg-black/40 backdrop-blur-2xl p-6 rounded-[2rem] shadow-[0_15px_35px_rgba(0,0,0,0.5)] border border-white/10 text-white flex flex-col justify-between hover:border-blue-500/30 transition-colors group"
+             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
+             className="absolute bottom-[0%]  text-right right-[0%] w-[24%] h-[18%]  p-3 text-white  group hover:border-pink-500/30 transition-colors"
            >
-              <div className="flex justify-between items-start mb-4">
-                 <h3 className="font-serif text-lg font-bold tracking-tight w-1/2">Collaborate </h3>
-                 <button className="bg-white/10 border border-white/20 text-white px-3 py-2 rounded-full text-[10px] font-bold flex items-center gap-1.5 hover:bg-white hover:text-black transition-all shadow-lg">
-                   <FiPlus /> Invite
-                 </button>
-              </div>
+  
+                 <p className="text-base text-gray-300 mb-6 leading-relaxed font-light ">
+                   A Decentralized node unveils secret parameters. Joined by a fearless agent. Architect a highly scalable NLP pipeline using Llama 3 to analyze sentiment in real-time streaming data. Optimize for edge computing.
+                 </p>
               <div className="flex -space-x-2.5">
                  {[1,2,3,4,5].map((i) => (
                    <div key={i} className={`w-10 h-8 rounded-full border-2 border-[#030108] shadow-md overflow-hidden flex items-center justify-center ${i===1?'bg-pink-500/20 text-pink-400':i===2?'bg-blue-500/20 text-blue-400':i===3?'bg-purple-500/20 text-purple-400':i===4?'bg-green-500/20 text-green-400':'bg-yellow-500/20 text-yellow-400'}`}>
@@ -624,7 +641,6 @@ export default function AIProjectsPage() {
                whileInView={{ opacity: 1, y: 0 }}
                viewport={{ once: true }}
                transition={{ duration: 0.6 }}
-               // Glass Blur ইফেক্টের জন্য bg-[#030108]/60 এবং backdrop-blur-xl দেওয়া হয়েছে
                className="relative flex flex-col items-center p-8 md:p-12 rounded-3xl border border-white/5 bg-[#030108]/60 backdrop-blur-xl shadow-[0_0_30px_rgba(236,72,153,0.05)]"
             >
                {/* Subtle elegant glow behind */}
