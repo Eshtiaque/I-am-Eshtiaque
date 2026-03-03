@@ -109,6 +109,7 @@ const ResearchAwardCard = ({ delay, className }) => {
       <div className="block md:hidden w-full h-[320px] relative bg-[#050505] rounded-2xl overflow-hidden shadow-2xl">
 
         {/* --- TOP: Research Part (Tech Vibe) --- */}
+        <Link to="/research">
         <div className="absolute top-0 left-0 w-full h-[50%] p-5 bg-gradient-to-br from-[#0a0a0a] to-transparent z-10">
           {/* Ambient Top Glow */}
           <div className="absolute -top-10 -left-10 w-32 h-32 bg-indigo-600/10 blur-[40px] rounded-full pointer-events-none" />
@@ -139,8 +140,10 @@ const ResearchAwardCard = ({ delay, className }) => {
             </div>
           </div>
         </div>
+        </Link>
 
         {/* --- BOTTOM: Award Part (Glassmorphic Gold) --- */}
+        <Link to="/achievements">
         <div className="absolute bottom-0 left-0 w-full h-[50%] p-5 flex flex-col justify-end overflow-hidden z-20
       bg-[#0a0a0a]/80 backdrop-blur-xl 
       border-t border-yellow-500/20 
@@ -196,6 +199,8 @@ const ResearchAwardCard = ({ delay, className }) => {
 
           </div>
         </div>
+        </Link>
+        
 
       </div>
     </BentoCard>

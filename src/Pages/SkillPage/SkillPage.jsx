@@ -159,10 +159,10 @@ const SkillsPage = () => {
           <motion.a href="/" 
             initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}
             className="inline-flex items-center gap-3 group mb-4 w-fit shrink-0 z-20">
-            <div className="p-2.5 rounded-full bg-white/[0.03] border border-white/10 group-hover:bg-purple-500/20 group-hover:border-purple-500/40 group-hover:scale-110 transition-all duration-300">
-              <FiArrowLeft size={16} className="text-gray-400 group-hover:text-purple-300 transition-colors" />
+            <div className="lg:block md:block hidden p-2.5 rounded-full bg-white/[0.03] border border-white/10 group-hover:bg-purple-500/20 group-hover:border-purple-500/40 group-hover:scale-110 transition-all duration-300">
+              <FiArrowLeft size={16} className="text-gray-400 group-hover:text-purple-300 transition-colors " />
             </div>
-            <span className="tracking-[0.2em] uppercase text-[10px] font-bold text-gray-400 group-hover:text-white transition-colors">Back</span>
+            <span className="tracking-[0.2em] uppercase text-[10px] font-bold text-gray-400 group-hover:text-white transition-colors lg:block md:block hidden">Back</span>
           </motion.a>
 
           {/* Floating Text Marquee */}
