@@ -17,7 +17,7 @@ export default function CreativeConnect() {
       id: 1,
       type: "logo",
       bigIcon: <FaMediumM className="text-[60px] md:text-[80px] lg:text-[100px] text-white group-hover:scale-125 group-hover:-translate-y-2 transition-all duration-500 drop-shadow-[0_0_20px_rgba(255,255,255,0.2)]" />,
-      link: "#",
+      link: "https://medium.com/@est.ahmed111",
       gridClass: "col-span-1 md:col-span-1 lg:col-span-1 lg:row-span-1 min-h-[150px] md:min-h-0",
       mobileOrder: "order-3" 
     },
@@ -32,14 +32,14 @@ export default function CreativeConnect() {
       role: "AI/ML Engineer",
       time: "2h • Edited",
       content: "Thrilled to share my latest research on Privacy-Preserving Disease Detection! 🚀\nBy combining Vision Transformers (ViT) with Split Federated Learning, we can collaboratively train medical AI without sharing raw data.Thrilled to share my latest research on Privacy-Preserving Disease Detection! 🚀\nBy combining Vision Transformers (ViT) with Split Federated Learning, we can collaboratively train medical AI without sharing raw data.Thrilled to share my latest research on Privacy-Preserving Disease Detection! 🚀\nBy combining Vision Transformers (ViT) with Split Federated Learning, we can collaboratively train medical AI without sharing raw data.",
-      link: "#",
+      link: "https://www.linkedin.com/in/eshtiaque-ahmed/",
       gridClass: "col-span-1 md:col-span-1 lg:col-span-1 md:row-span-2 lg:row-span-2 min-h-[250px] md:min-h-0",
       mobileOrder: "order-4" 
     },
     {
       id: 3,
       type: "intro", 
-      link: "mailto:est.ahmed111@gmail.com",
+      link: "#",
       gridClass: "col-span-1 md:col-span-2 lg:col-span-2 lg:row-span-1 min-h-[200px] md:min-h-0",
       mobileOrder: "order-1" 
     },
@@ -55,7 +55,7 @@ export default function CreativeConnect() {
       time: "Feb 28",
       content: "Just deployed 'Health-ease' on Vercel! ⚡️\nBuilt a Multi-Tool Medical AI Agent using LangChain & Groq.",
       stats: { replies: 5, retweets: 24, likes: 108 },
-      link: "#",
+      link: "https://x.com/Eshtiaque_07",
       gridClass: "col-span-1 md:col-span-1 lg:col-span-1 lg:row-span-1 min-h-[180px] md:min-h-0",
       mobileOrder: "order-2" 
     },
@@ -63,7 +63,7 @@ export default function CreativeConnect() {
       id: 5,
       type: "logo",
       bigIcon: <FaKaggle className="text-[60px] md:text-[80px] lg:text-[100px] text-[#20BEFF] group-hover:scale-125 group-hover:-translate-y-2 transition-all duration-500 drop-shadow-[0_0_30px_rgba(32,190,255,0.4)]" />,
-      link: "#",
+      link: "https://www.kaggle.com/eshtiaqueahmed",
       gridClass: "col-span-1 md:col-span-1 lg:col-span-1 lg:row-span-1 min-h-[150px] md:min-h-0",
       mobileOrder: "order-5"
     },
@@ -81,7 +81,7 @@ export default function CreativeConnect() {
       language: "Python",
       langColor: "bg-[#f1e05a]",
       stats: { stars: 45, forks: 12 }, 
-      link: "#",
+      link: "https://github.com/Eshtiaque",
       gridClass: "col-span-1 md:col-span-1 lg:col-span-1 lg:row-span-1 min-h-[180px] md:min-h-0",
       mobileOrder: "order-6"
     }
@@ -101,7 +101,9 @@ export default function CreativeConnect() {
       case "linkedin":
         return (
           <>
-            <div className="px-5 py-4 flex justify-between items-start -mb-2 shrink-0">
+            <a href={post.link} target="_blank" rel="noopener noreferrer">
+
+              <div className="px-5 py-4 flex justify-between items-start -mb-2 shrink-0">
                <div className="flex gap-3">
                   <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-full overflow-hidden border border-white/10">
                      <img src={post.pfp} alt="Profile" className="w-full h-full object-cover"/>
@@ -123,11 +125,13 @@ export default function CreativeConnect() {
                  <button className="flex items-center gap-1.5 text-gray-400 hover:text-white transition-colors font-medium"><FaShareSquare className="text-sm"/> Share</button>
                </div>
             </div>
+            </a>
           </>
         );
       case "twitter":
         return (
-          <div className="p-5 flex gap-3 md:gap-4 h-full">
+          <a href={post.link} target="_blank" rel="noopener noreferrer">
+            <div className="p-5 flex gap-3 md:gap-4 h-full">
             <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 border border-white/10 group-hover:border-white/30 transition-colors">
                <img src={post.pfp} alt={post.username} className="w-full h-full object-cover"/>
             </div>
@@ -146,11 +150,13 @@ export default function CreativeConnect() {
               </div>
             </div>
           </div>
+          </a>
         );
       case "github":
         return (
           <>
-            <div className="px-5 py-4 flex justify-between items-start -mb-2 shrink-0">
+           <a href={post.link} target="_blank" rel="noopener noreferrer">
+           <div className="px-5 py-4 flex justify-between items-start -mb-2 shrink-0">
                <div className="flex gap-3">
                   <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-full overflow-hidden border border-white/10 bg-white/5 flex items-center justify-center">
                      <FaGithub className="text-white text-lg md:text-2xl lg:text-3xl" />
@@ -175,6 +181,8 @@ export default function CreativeConnect() {
                   <div className="flex items-center gap-1.5 hover:text-blue-400 cursor-pointer transition-colors"><FaRegStar /> {post.stats.stars}</div>
                </div>
             </div>
+
+           </a>
           </>
         );
       case "intro":
@@ -190,7 +198,9 @@ export default function CreativeConnect() {
                  <span className="text-[12px] md:text-[11px] text-slate-300 font-normal tracking-widest w-full text-center truncate">est.ahmed111@gmail.com</span>
                  <div className="w-full max-w-[260px] md:max-w-[180px] flex items-center border border-white/30 rounded-full mt-1 md:mt-2 group-hover/intro:border-white transition-all duration-500">
                    <span className="flex-1 text-[8px] md:text-[10px] text-gray-500 px-2 md:px-3 truncate text-left">Send message...</span>
-                   <div className="w-10 h-10 md:w-6 md:h-6 lg:w-8 lg:h-8 shrink-0 bg-white/5 border border-white/10 rounded-full flex items-center justify-center text-gray-400 shadow-[inset_0_0_10px_rgba(255,255,255,0.02)] transition-all duration-500 backdrop-blur-sm group-hover/intro:rotate-45 group-hover/intro:border-white group-hover/intro:bg-blue-500/20 group-hover/intro:text-white group-hover/intro:shadow-[0_0_15px_rgba(234,67,53,0.3)]"><FiArrowUpRight className="text-[10px] md:text-xs lg:text-sm" /></div>
+                              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=est.ahmed111@gmail.com" target="_blank" rel="noopener noreferrer">
+<div className="w-10 h-10 md:w-6 md:h-6 lg:w-8 lg:h-8 shrink-0 bg-white/5 border border-white/10 rounded-full flex items-center justify-center text-gray-400 shadow-[inset_0_0_10px_rgba(255,255,255,0.02)] transition-all duration-500 backdrop-blur-sm group-hover/intro:rotate-45 group-hover/intro:border-white group-hover/intro:bg-blue-500/20 group-hover/intro:text-white group-hover/intro:shadow-[0_0_15px_rgba(234,67,53,0.3)]"><FiArrowUpRight className="text-[10px] md:text-xs lg:text-sm" /></div>
+</a>
                  </div>
              </div>
           </a>
@@ -216,7 +226,7 @@ export default function CreativeConnect() {
       </div>
 
       <div className="relative hidden lg:block md:block z-40 w-full max-w-[1500px]  mx-auto px-4 md:px-10 lg:px-12 mt-6 lg:mt-16  justify-start shrink-0 mb-4 lg:mb-1">
-        <motion.a href="#" whileHover={{ x: -5 }} whileTap={{ scale: 0.95 }} className="inline-flex items-center gap-2 px-2 py-2 text-gray-400 hover:text-white transition-all cursor-pointer text-[14px] lg:text-[16px] font-normal uppercase tracking-widest bg-transparent border-none "><FiArrowLeft className="text-base "/> Return</motion.a>
+        <motion.a href="/" whileHover={{ x: -5 }} whileTap={{ scale: 0.95 }} className="inline-flex items-center gap-2 px-2 py-2 text-gray-400 hover:text-white transition-all cursor-pointer text-[14px] lg:text-[16px] font-normal uppercase tracking-widest bg-transparent border-none "><FiArrowLeft className="text-base "/> Return</motion.a>
       </div>
 
       <div className="relative z-30 w-full max-w-[1500px] mx-auto px-4 md:px-10 lg:px-12 flex-1 min-h-0 pb-10 lg:pb-8 flex flex-col overflow-y-auto lg:overflow-hidden no-scrollbar">
@@ -226,7 +236,6 @@ export default function CreativeConnect() {
               key={post.id}
               variants={postVariants}
               whileHover={{ y: -5, borderColor: "rgba(255,255,255,0.25)", boxShadow: "0 25px 50px -12px rgba(0,0,0,0.5)" }}
-              // 🔥 ল্যাপটপে order থাকবে না (অটো), মোবাইলে CSS Order অনুযায়ী সাজবে 🔥
               className={`relative w-full rounded-[1.5rem] overflow-hidden backdrop-blur-lg shadow-xl group transition-all duration-500 flex flex-col ${post.gridClass} ${post.mobileOrder} lg:order-none`}
             >
               {(post.type === "twitter" || post.type === "linkedin") && (
