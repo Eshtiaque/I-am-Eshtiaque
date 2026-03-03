@@ -284,7 +284,7 @@ export default function AIProjectsPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="relative rounded-[2.5rem] bg-gradient-to-br from-white/[0.04] to-black/60 backdrop-blur-2xl border border-white/10 p-8 md:p-14 lg:p-20 overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] group"
+            className="relative rounded-[2.5rem]  backdrop-blur-2xl  p-8 md:p-14 lg:p-20 overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] group"
          >
             {/* Inner ambient glows */}
             <div className="absolute top-0 right-0 w-64 h-64 bg-pink-500/10 blur-[80px] rounded-full pointer-events-none" />
