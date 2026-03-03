@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 
 const Navbar = ({ theme = 'purple' }) => {
   const navLinks = [
@@ -59,12 +59,14 @@ const Navbar = ({ theme = 'purple' }) => {
           Signature Logo Section
       ======================================================== */}
       <div className="flex items-baseline mr-6 border-r border-white/20 pr-6">
+       <Link to="/">
         <span 
           style={{ fontFamily: "'Dancing Script', cursive" }} 
           className="text-white text-2xl md:text-3xl font-bold tracking-wider"
         >
           Eshtiaque
         </span>
+       </Link>
         <span className={`${current.dot} font-black text-3xl leading-none`}>.</span>
       </div>
 
