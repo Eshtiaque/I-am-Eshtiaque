@@ -141,7 +141,7 @@ export default function AIProjectsPage() {
          <div className="flex justify-center pt-6 px-4 md:px-10 pointer-events-auto">
            <Navbar theme='pink' />
          </div>
-         <div className="max-w-full mx-auto px-4 md:px-10 lg:px-16 mt-8 flex justify-between items-center w-full pointer-events-auto">
+         <div className="max-w-full mx-auto px-4 md:px-10 lg:px-8 mt-8 flex justify-between items-center w-full pointer-events-auto">
            <motion.button 
              whileHover={{ x: -5 }}
              whileTap={{ scale: 0.95 }}
@@ -270,79 +270,88 @@ export default function AIProjectsPage() {
            </motion.div>
 
 
-           {/* Box 4: My Stories / Architectures Carousel */}
+          {/* Box 4: Tech Stack Carousel (Replaced Architectures) */}
            <motion.div 
              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
-             className="absolute top-[70%] left-[34%] w-[32%] h-[30%]  backdrop-blur-2xl p-6 rounded-[2rem]   text-white hover:border-purple-500/30 transition-colors overflow-hidden"
+             className="absolute top-[80%] left-[34%] w-[32%] h-[16%] p-6 rounded-[2rem]   text-white hover:border-purple-500/30 transition-colors overflow-hidden flex flex-col justify-center"
            >
+              {/* <div className="flex justify-between items-center mb-3 relative z-20">
+                 <h3 className="font-serif text-xl font-bold tracking-tight">Core Technologies</h3>
+                 <div className="w-6 h-6 rounded-full border border-white/20 bg-white/5 flex items-center justify-center cursor-pointer hover:bg-pink-500/20 hover:border-pink-500 transition-all text-white">
+                   <FiActivity className="text-xs" />
+                 </div>
+              </div> */}
               
-              {/* ── ANIMATED CAROUSEL WRAPPER ── */}
-              <div className="relative w-full h-[100px] flex items-end justify-center">
+              {/* ── CONTINUOUS SEAMLESS CAROUSEL ── */}
+              <div className="relative w-full overflow-hidden flex items-center flex-1">
                  
-                 {/* Framer Motion Container for continuous sliding */}
+                 {/* Fade edges to hide elements smoothly as they enter/exit */}
+                 <div className="absolute top-0 bottom-0 left-0 w-8 bg-gradient-to-r from-[#030108] to-transparent z-20 pointer-events-none" />
+                 <div className="absolute top-0 bottom-0 right-0 w-8 bg-gradient-to-l from-[#030108] to-transparent z-20 pointer-events-none" />
+
+                 {/* Framer Motion Container */}
                  <motion.div 
-                   className="flex items-end gap-3 absolute left-0"
-                   // Move left by the width of one card + gap, then reset instantly to create an infinite loop
-                   animate={{ x: [0, -97] }} 
-                   transition={{ repeat: Infinity, duration: 3, ease: "linear" }}
+                   // gap-4 নিশ্চিত করবে যেন দুটি সেটের মাঝেও সমান দূরত্ব থাকে
+                   className="flex items-center gap-4 w-max"
+                   animate={{ x: ["0%", "-50%"] }} 
+                   transition={{ repeat: Infinity, duration: 25, ease: "linear" }}
                  >
-                    
-                    {/* Card 1 */}
-                    <div className="w-[85px] h-[95px] shrink-0 rounded-[1rem] bg-black p-2 flex flex-col justify-end relative overflow-hidden border border-white/10 group">
-                       <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=400&auto=format&fit=crop')] bg-cover opacity-60 mix-blend-luminosity group-hover:mix-blend-normal transition-all duration-500" />
-                       <div className="relative z-10 text-white">
-                         <div className="text-[6px] uppercase font-bold text-gray-400 mb-0.5">Yesterday</div>
-                         <div className="text-[9px] font-serif font-bold leading-tight">The Fractured Node</div>
-                       </div>
+                    {/* First Set */}
+                    <div className="flex items-center gap-4">
+                       {[
+                         { name: "Machine Learning", color: "text-blue-400", bg: "bg-blue-500/10", border: "border-blue-500/30" },
+                         { name: "Deep Learning", color: "text-purple-400", bg: "bg-purple-500/10", border: "border-purple-500/30" },
+                         { name: "Neural Networks", color: "text-pink-400", bg: "bg-pink-500/10", border: "border-pink-500/30" },
+                         { name: "LLMs", color: "text-red-400", bg: "bg-red-500/10", border: "border-red-500/30" },
+                         { name: "CNN", color: "text-green-400", bg: "bg-green-500/10", border: "border-green-500/30" },
+                         { name: "ViT", color: "text-yellow-400", bg: "bg-yellow-500/10", border: "border-yellow-500/30" },
+                         { name: "RAG", color: "text-indigo-400", bg: "bg-indigo-500/10", border: "border-indigo-500/30" },
+                       ].map((tech, index) => (
+                         <div key={`set1-${index}`} className={`shrink-0 px-4 py-2 rounded-full border flex items-center justify-center gap-2 ${tech.bg} ${tech.border} shadow-sm`}>
+                            <span className={`w-1.5 h-1.5 rounded-full bg-current ${tech.color} animate-pulse`} />
+                            <span className={`text-[10px] font-bold uppercase tracking-widest ${tech.color} whitespace-nowrap`}>{tech.name}</span>
+                         </div>
+                       ))}
                     </div>
 
-                    {/* Card 2 (Center Active Style) */}
-                    <div className="w-[100px] h-[105px] shrink-0 rounded-[1rem] bg-black p-2 flex flex-col justify-end relative overflow-hidden shadow-[0_0_20px_rgba(168,85,247,0.3)] border border-purple-500/50 z-10 group">
-                       <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=400&auto=format&fit=crop')] bg-cover opacity-80 mix-blend-luminosity group-hover:mix-blend-normal transition-all duration-500" />
-                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent" />
-                       <div className="relative z-10 text-white">
-                         <div className="text-[7px] uppercase font-bold text-purple-300 mb-0.5">Yesterday</div>
-                         <div className="text-[11px] font-serif font-bold leading-tight drop-shadow-md">The Ghosts of Variables</div>
-                       </div>
+                    {/* Second Set (Exact duplicate to make it seamless) */}
+                    <div className="flex items-center gap-4 pr-4">
+                       {[
+                         { name: "Machine Learning", color: "text-blue-400", bg: "bg-blue-500/10", border: "border-blue-500/30" },
+                         { name: "Deep Learning", color: "text-purple-400", bg: "bg-purple-500/10", border: "border-purple-500/30" },
+                         { name: "Neural Networks", color: "text-pink-400", bg: "bg-pink-500/10", border: "border-pink-500/30" },
+                         { name: "LLMs", color: "text-red-400", bg: "bg-red-500/10", border: "border-red-500/30" },
+                         { name: "CNN", color: "text-green-400", bg: "bg-green-500/10", border: "border-green-500/30" },
+                         { name: "ViT", color: "text-yellow-400", bg: "bg-yellow-500/10", border: "border-yellow-500/30" },
+                         { name: "RAG", color: "text-indigo-400", bg: "bg-indigo-500/10", border: "border-indigo-500/30" },
+                       ].map((tech, index) => (
+                         <div key={`set2-${index}`} className={`shrink-0 px-4 py-2 rounded-full border flex items-center justify-center gap-2 ${tech.bg} ${tech.border} shadow-sm`}>
+                            <span className={`w-1.5 h-1.5 rounded-full bg-current ${tech.color} animate-pulse`} />
+                            <span className={`text-[10px] font-bold uppercase tracking-widest ${tech.color} whitespace-nowrap`}>{tech.name}</span>
+                         </div>
+                       ))}
                     </div>
-
-                    {/* Card 3 */}
-                    <div className="w-[85px] h-[95px] shrink-0 rounded-[1rem] bg-black p-2 flex flex-col justify-end relative overflow-hidden border border-white/10 group">
-                       <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?q=80&w=400&auto=format&fit=crop')] bg-cover opacity-50 mix-blend-luminosity group-hover:mix-blend-normal transition-all duration-500" />
-                       <div className="relative z-10 text-white">
-                         <div className="text-[6px] uppercase font-bold text-gray-400 mb-0.5">Yesterday</div>
-                         <div className="text-[9px] font-serif font-bold leading-tight">Bonds of the System</div>
-                       </div>
-                    </div>
-
-                    {/* Card 4 (Duplicate of Card 1 to make the loop seamless) */}
-                    <div className="w-[85px] h-[95px] shrink-0 rounded-[1rem] bg-black p-2 flex flex-col justify-end relative overflow-hidden border border-white/10 group">
-                       <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=400&auto=format&fit=crop')] bg-cover opacity-60 mix-blend-luminosity group-hover:mix-blend-normal transition-all duration-500" />
-                       <div className="relative z-10 text-white">
-                         <div className="text-[6px] uppercase font-bold text-gray-400 mb-0.5">Yesterday</div>
-                         <div className="text-[9px] font-serif font-bold leading-tight">The Fractured Node</div>
-                       </div>
-                    </div>
-
-                    {/* Card 5 (Duplicate of Card 2 for seamless loop) */}
-                    <div className="w-[100px] h-[105px] shrink-0 rounded-[1rem] bg-black p-2 flex flex-col justify-end relative overflow-hidden shadow-[0_0_20px_rgba(168,85,247,0.3)] border border-purple-500/50 z-10 group">
-                       <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=400&auto=format&fit=crop')] bg-cover opacity-80 mix-blend-luminosity group-hover:mix-blend-normal transition-all duration-500" />
-                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent" />
-                       <div className="relative z-10 text-white">
-                         <div className="text-[7px] uppercase font-bold text-purple-300 mb-0.5">Yesterday</div>
-                         <div className="text-[11px] font-serif font-bold leading-tight drop-shadow-md">The Ghosts of Variables</div>
-                       </div>
-                    </div>
-
                  </motion.div>
-                 
-                 {/* Fade edges to make the slider look like it's emerging from the glass */}
-                 <div className="absolute top-0 bottom-0 left-0 w-8 bg-gradient-to-r from-[#111111]/80 to-transparent z-20 pointer-events-none" />
-                 <div className="absolute top-0 bottom-0 right-0 w-8 bg-gradient-to-l from-[#111111]/80 to-transparent z-20 pointer-events-none" />
-
               </div>
            </motion.div>
 
+           {/* ── OUTSIDE SCROLL ARROW ── */}
+           {/* Placed absolutely outside the box, specifically below it */}
+           <motion.div 
+             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }}
+             className="absolute top-[96%] left-[34%] w-[32%] flex items-center justify-center mt-0"
+           >
+              <div className="flex flex-col items-center gap-2 cursor-pointer group">
+                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] group-hover:text-pink-400 transition-colors">Scroll to Explore</span>
+                 <motion.div 
+                   animate={{ y: [0, 5, 0] }} 
+                   transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
+                   className="w-8 h-8 rounded-full border border-white/20 bg-black/40 backdrop-blur-md flex items-center justify-center group-hover:border-pink-500/50 transition-colors"
+                 >
+                   <FiArrowDownRight className="text-sm text-gray-300 group-hover:text-pink-400 transition-colors rotate-45" />
+                 </motion.div>
+              </div>
+           </motion.div>
 
            {/* ==========================================
                COLUMN 3 (RIGHT BOXES) 
@@ -350,22 +359,27 @@ export default function AIProjectsPage() {
 
 
            {/* Box 6: Explore */}
+           {/* Box 6: Explore / Model Zoo */}
            <motion.div 
              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}
-             className="absolute top-[0%] right-[1%] w-[12%] h-[48%] bg-black/40 backdrop-blur-2xl p-6 rounded-[2rem] shadow-[0_15px_35px_rgba(0,0,0,0.5)] border border-white/10 text-white flx flex-col items-center justify-between hover:border-pink-500/30 transition-colors"
+             className="absolute top-[0%] right-[1%] w-[14%] h-[48%] bg-black/40 backdrop-blur-2xl p-4 rounded-[2rem] shadow-[0_15px_35px_rgba(0,0,0,0.5)] border border-white/10 text-white flex flex-col items-center justify-between hover:border-pink-500/30 transition-colors"
            >
-              <div className="w-[%]">
-                 <div className="w-7 h-7 rounded-full bg-pink-500/20 border border-pink-500/50 flex items-center justify-center text-pink-400 mb-3 shadow-[0_0_10px_rgba(236,72,153,0.3)]">
-                   <FaBrain className="text-[10px]" />
+              <div className="w-full flex flex-col items-center text-center mt-2">
+                 <div className="w-8 h-8 rounded-full bg-pink-500/20 border border-pink-500/50 flex items-center justify-center text-pink-400 mb-3 shadow-[0_0_10px_rgba(236,72,153,0.3)]">
+                   <FaBrain className="text-[12px]" />
                  </div>
-                 <h4 className="text-[9px] font-bold text-gray-400 uppercase tracking-widest mb-1.5">12 New Models</h4>
-                 <h3 className="font-serif text-lg xl:text-xl font-bold tracking-tight leading-tight">Explore new<br/>exciting spaces</h3>
+                 <h4 className="text-[8px] font-bold text-gray-400 uppercase tracking-widest mb-1.5">15+ Custom Models</h4>
+                 <h3 className="font-serif text-lg font-bold tracking-tight leading-tight">Explore the<br/>Model Zoo</h3>
               </div>
-              <div className="w-[40%] flex flex-col gap-2 relative">
+              
+              {/* Stacked Mini Cards */}
+              <div className="w-[90%] flex flex-col gap-2 relative mb-2">
+                 {/* Back Card */}
                  <div className="w-full h-16 rounded-xl bg-gradient-to-br from-purple-900 to-black border border-white/20 shadow-md transform rotate-3 absolute top-0 right-0 z-10" />
-                 <div className="w-full h-16 rounded-xl bg-gradient-to-br from-pink-900 to-black border border-pink-500/30 shadow-[0_0_15px_rgba(236,72,153,0.2)] transform -rotate-6 relative z-20 mt-3 ml-2 p-2 flex flex-col justify-end">
-                    <span className="text-white text-[7px] font-bold">Amulet of Desire...</span>
-                    <span className="text-pink-300 text-[5px]">AI generated model</span>
+                 {/* Front Card */}
+                 <div className="w-full h-16 rounded-xl bg-gradient-to-br from-pink-900 to-black border border-pink-500/30 shadow-[0_0_15px_rgba(236,72,153,0.2)] transform -rotate-6 relative z-20 mt-3 p-2.5 flex flex-col justify-end">
+                    <span className="text-white text-[9px] font-bold">Bangla-Llama-3</span>
+                    <span className="text-pink-300 text-[6px] tracking-wide mt-0.5">8B • INSTRUCT MODEL</span>
                  </div>
               </div>
            </motion.div>
