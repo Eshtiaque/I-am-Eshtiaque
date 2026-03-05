@@ -68,7 +68,7 @@ export default function AIProjectsPage() {
       tagBg: "bg-purple-500/10",
       tagText: "text-purple-300",
       github: "https://github.com/Eshtiaque/Bangla-AI-Assistant",
-      live: "bangla-ai-assistant-sem4qq3wcxpeup9r2eyjbs.streamlit.app/"
+      live: "https://bangla-ai-assistant-sem4qq3wcxpeup9r2eyjbs.streamlit.app/"
     },
     {
       id: 5,
@@ -166,7 +166,7 @@ export default function AIProjectsPage() {
       tagBg: "bg-pink-500/10",
       tagText: "text-pink-300",
       github: "https://github.com/Eshtiaque/Ai-Agent",
-      live: "colab.research.google.com/drive/1RkzkwHzMHIEgzP12osWyU3815WbLbD3z?usp=sharing"
+      live: "https://colab.research.google.com/drive/1RkzkwHzMHIEgzP12osWyU3815WbLbD3z?usp=sharing"
     },
     {
       id: 12,
@@ -180,7 +180,7 @@ export default function AIProjectsPage() {
       tagBg: "bg-purple-500/10",
       tagText: "text-purple-300",
       github: "https://github.com/Eshtiaque/Text-to-Speech-Converter",
-      live: "text-to-speech-converter-jrt4b4gvmfpj5guve5igkj.streamlit.app/"
+      live: "https://text-to-speech-converter-jrt4b4gvmfpj5guve5igkj.streamlit.app/"
     }
   ];
 
