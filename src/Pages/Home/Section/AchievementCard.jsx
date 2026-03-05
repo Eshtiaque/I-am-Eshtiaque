@@ -17,11 +17,11 @@ const AchievementCard = ({ delay, className }) => {
       colSpan: "col-span-2",
       rowSpan: "row-span-2"
     },
-    { id: 2, type: "image", src: "/certificate/Screenshot 2026-02-25 145731.png", colSpan: "col-span-1", rowSpan: "row-span-1" },
-    { id: 3, type: "image", src: "/certificate/Screenshot 2026-02-25 145756.png", colSpan: "col-span-1", rowSpan: "row-span-1" },
-    { id: 4, type: "image", src: "/certificate/Screenshot 2026-02-25 145820.png", colSpan: "col-span-1", rowSpan: "row-span-2" },
-    { id: 5, src: "/certificate/Screenshot 2026-02-25 145841.png", colSpan: "col-span-2", rowSpan: "row-span-1" },
-    { id: 6, src: "/certificate/Screenshot 2026-02-25 145900.png", colSpan: "col-span-2", rowSpan: "row-span-1" },
+    { id: 2, type: "image", src: "/certificate/bongodev.png", colSpan: "col-span-1", rowSpan: "row-span-1" },
+    { id: 3, type: "image", src: "/certificate/ieee.png", colSpan: "col-span-1", rowSpan: "row-span-1" },
+    { id: 4, type: "image", src: "/certificate/bongodev.png", colSpan: "col-span-1", rowSpan: "row-span-2" },
+    { id: 5, src: "/certificate/aiengineering.png", colSpan: "col-span-2", rowSpan: "row-span-1" },
+    { id: 6, src: "/certificate/web.png", colSpan: "col-span-2", rowSpan: "row-span-1" },
   ];
 
   return (

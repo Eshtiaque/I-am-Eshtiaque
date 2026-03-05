@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FaAward, FaCertificate, FaTrophy, FaHandsHelping, FaServer } from 'react-icons/fa';
 import { FiArrowLeft, FiArrowDownRight } from 'react-icons/fi';
 import Navbar from '../../Components/shared/Navbar';
+import Footer from '../../Components/shared/Footer';
 
 export default function AchievementsPage() {
   // ── ১. Certificates Data (Total 6) ──
@@ -10,59 +11,51 @@ export default function AchievementsPage() {
     { 
       id: 1, 
       num: "01",
-      title: "Machine Learning", 
-      provider: "Stanford University", 
-      desc: "An in-depth exploration of modern AI, covering supervised and unsupervised learning, and advanced algorithmic implementations.", 
-      src: "/certificate/Screenshot 2026-02-25 145731.png" 
+      title: "AI Engineering Bootcamp", 
+      provider: "Ostad", 
+      desc: "Successfully completed a comprehensive bootcamp focused on AI engineering, generative models, and programmatic implementation of ML concepts.", 
+      src: "/certificate/aiengineering.png" 
     },
     { 
       id: 2, 
       num: "02",
-      title: "Deep Learning Masterclass", 
-      provider: "DeepLearning.AI", 
-      desc: "Structured education on complex neural architectures, bringing vectorized neural networks and deep model optimization to the forefront.", 
-      src: "/certificate/Screenshot 2026-02-25 145756.png" 
+      title: "Gemini Certified Educator", 
+      provider: "Google for Education", 
+      desc: "Demonstrated the knowledge, skills, and core competencies needed to effectively use and integrate Google's AI into educational and professional workflows.", 
+      src: "/certificate/Gemini.png" 
     },
     { 
       id: 3, 
       num: "03",
-      title: "Algorithms & Data Structures", 
-      provider: "University of California", 
-      desc: "Gaining rigorous analytical skills with advanced implementations of core structures like trees, graphs, and sorting algorithms.", 
-      src: "/certificate/Screenshot 2026-02-25 145820.png" 
+      title: "Cython Codecraft (DSA)", 
+      provider: "bongoDev", 
+      desc: "Completed an intensive 3-day bootcamp unleashing the potential of Data Structures & Algorithms using C++ and Python.", 
+      src: "/certificate/bongodev.png" 
     },
     { 
       id: 4, 
       num: "04",
-      title: "Federated Learning Masters", 
-      provider: "Global AI Summit", 
-      desc: "Deep diving into decentralized model training paradigms with focus on strict data privacy and security protocols.", 
-      src: "/certificate/Screenshot 2026-02-25 145841.png" 
+      title: "Complete Web Development", 
+      provider: "Programming Hero", 
+      desc: "Rigorous training in JavaScript, HTML, CSS, and React, applying these skills to build and deploy several full-stack projects.", 
+      src: "/certificate/web.png" 
     },
     { 
       id: 5, 
       num: "05",
-      title: "Digital Twin Analytics", 
-      provider: "Tech Symposium 2025", 
-      desc: "Mastering the creation of virtual replicas for physical systems to perform predictive analytics and real-time monitoring.", 
-      src: "/certificate/Screenshot 2026-02-25 145900.png" 
+      title: "Professional Digital Marketing", 
+      provider: "UY LAB", 
+      desc: "Professional certification covering comprehensive online digital marketing strategies, SEO, and campaign management.", 
+      src: "/certificate/digitalmarket.png" 
     },
     { 
       id: 6, 
       num: "06",
-      title: "Advanced NLP & LLMs", 
-      provider: "Hugging Face Institute", 
-      desc: "Fine-tuning large language models and transformer architectures to solve complex natural language processing tasks.", 
-      src: "/certificate/Screenshot 2026-02-25 145731.png" 
-    },
-    { 
-      id: 7, 
-      num: "07",
-      title: "Digital Twin Analytics", 
-      provider: "Tech Symposium 2025", 
-      desc: "Mastering the creation of virtual replicas for physical systems to perform predictive analytics and real-time monitoring.", 
-      src: "/certificate/Screenshot 2026-02-25 145900.png" 
-    },
+      title: "IEEE Appreciation Award", 
+      provider: "IEEE Computer Society", 
+      desc: "Recognition for active participation in 'Connecting, Contributing, and Leading' exploring the rewards of volunteering in IEEE Congresses.", 
+      src: "/certificate/ieee.png" 
+    }
   ];
 
   // ── State for Active Certificate Hover Gallery ──
@@ -104,7 +97,7 @@ export default function AchievementsPage() {
 
   return (
     // 🔥 Deep Black Editorial Magazine Theme 🔥
-    <div className="relative min-h-screen w-full bg-[#030303] text-white font-sans overflow-x-hidden selection:bg-orange-500 selection:text-white pb-20 md:pb-32">
+    <div className="relative min-h-screen w-full bg-[#030303] text-white font-sans overflow-x-hidden selection:bg-orange-500 selection:text-white pb-12 md:pb-4">
       
       {/* ── Background Glow ── */}
       <div className="fixed top-[-10%] right-[-20%] w-[80vw] md:w-[50vw] h-[80vw] md:h-[50vw] bg-orange-600/10 blur-[150px] md:blur-[200px] pointer-events-none z-0 rounded-full" />
@@ -322,7 +315,7 @@ export default function AchievementsPage() {
             </div>
             
             <p className="text-gray-400 text-xs md:text-sm lg:text-lg leading-relaxed mb-8 md:mb-10 text-justify border-l-2 border-orange-500 pl-4 md:pl-6">
-              Throughout my journey, pushing the boundaries of technology has led to incredible milestones. From engineering rapid solutions under pressure in national hackathons to presenting complex privacy-preserving architectures at prestigious IEEE conferences, these awards are a testament to relentless innovation and dedication.
+              Pushing the boundaries of technology has always been my driving force. Securing 2nd Place at the BUBT Software Development Project Showcasing & Idea Pitching Competition is a proud milestone that reflects my dedication, creativity, and passion for innovation. Driven by these experiences, I am constantly striving for excellence and building software that makes a real impact.
             </p>
 
             <div className="flex flex-col gap-6 md:gap-8">
@@ -417,7 +410,7 @@ export default function AchievementsPage() {
           </div>
         </motion.div>
       </div>
-
+<Footer />
     </div>
   );
 }

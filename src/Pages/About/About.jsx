@@ -84,7 +84,7 @@ const AboutPage = () => {
                 During my undergrad at <span className="text-orange-400 font-semibold">BUBT</span>, I realized that understanding AI wasn't enough — I wanted to <span className="text-white font-medium">build things people could actually use</span>. That's when I dove into the MERN Stack, learning to bridge the gap between a trained model and a polished user-facing product. Today, I build end-to-end: from data pipelines to deployment, from REST APIs to responsive UIs.
               </p>
               <p className="text-gray-300 leading-relaxed text-sm md:text-base font-light">
-                My thesis research on <span className="text-white font-medium">Split Federated Learning for disease detection</span> using Vision Transformers represents my most ambitious work yet — combining cutting-edge ML architecture with privacy-preserving distributed computing. It's been challenging, humbling, and deeply rewarding.
+                My thesis research on <span className="text-white font-medium">**** ****** for ***** detection</span> using Vision Transformers represents my most ambitious work yet — combining cutting-edge ML architecture with privacy-preserving distributed computing. It's been challenging, humbling, and deeply rewarding.
               </p>
             </div>
           </section>

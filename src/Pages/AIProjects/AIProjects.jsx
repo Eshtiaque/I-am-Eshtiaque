@@ -7,6 +7,7 @@ import {
 } from 'react-icons/fi';
 import { FaRobot, FaBrain, FaWaveSquare, FaPlane, FaProjectDiagram } from 'react-icons/fa';
 import Navbar from '../../Components/shared/Navbar';
+import { Link } from 'react-router-dom';
 
 export default function AIProjectsPage() {
   const [activeId, setActiveId] = useState(10);
@@ -230,7 +231,7 @@ export default function AIProjectsPage() {
                   </div>
                     <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse shadow-[0_0_8px_rgba(74,222,128,0.8)]" /> Optimal
                  </h4>
-                 <h3 className=" text-base font-light text-white tracking-tight">Accuracy: 98% . Powered by PyTorch, TensorFlow, LangChain & Kubernetes.</h3>
+                 <h3 className=" text-base font-light text-white tracking-tight">Accuracy: 98% . Powered by PyTorch, TensorFlow, Numpy, Pandas & LangChain.</h3>
               </div>
            </motion.div>
 
@@ -640,12 +641,19 @@ export default function AIProjectsPage() {
                </p>
 
                <div className="flex flex-col sm:flex-row items-center gap-4 z-10">
+                  <Link to={'/hire'}>
                   <button className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-pink-500/10 hover:bg-pink-500/20 border border-pink-500/30 text-pink-100 text-sm font-medium transition-all hover:shadow-[0_0_20px_rgba(236,72,153,0.15)] hover:-translate-y-0.5">
                      <FiMail className="text-base" /> Send an Email
                   </button>
-                  <button className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-transparent hover:bg-white/5 border border-transparent hover:border-white/10 text-gray-400 hover:text-white text-sm font-medium transition-all">
-                     <FiLinkedin className="text-base text-blue-400" /> View LinkedIn
-                  </button>
+                  </Link>
+                  <a 
+  href="https://www.linkedin.com/in/eshtiaque-ahmed/" 
+  target="_blank" 
+  rel="noopener noreferrer"
+  className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-transparent hover:bg-white/5 border border-transparent hover:border-white/10 text-gray-400 hover:text-white text-sm font-medium transition-all"
+>
+  <FiLinkedin className="text-base text-blue-400" /> View LinkedIn
+</a>
                </div>
             </motion.div>
          </div>

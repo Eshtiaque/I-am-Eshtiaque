@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { FiArrowLeft, FiArrowUpRight, FiDatabase, FiLayers, FiActivity, FiUsers } from 'react-icons/fi';
 import { FaBrain, FaNetworkWired } from 'react-icons/fa';
 import Navbar from '../../Components/shared/Navbar';
+import Footer from '../../Components/shared/Footer';
 
 export default function ResearchPage() {
   // ── ১. Core Research Focus Areas (For Marquee) ──
@@ -16,32 +17,41 @@ export default function ResearchPage() {
   const marqueeItems = [...focusAreas, ...focusAreas, ...focusAreas]; 
 
   // ── ২. Featured Research Projects / Papers ──
-  const researchProjects = [
+ const researchProjects = [
     { 
       id: 1,
       num: "01", 
-      title: "Mitigating Hallucinations in Large Language Models", 
-      timeline: "2025",
-      desc: "A novel framework introducing real-time factual cross-referencing during token generation, significantly reducing hallucination rates.", 
-      tags: ["LLM", "NLP", "Fact-Checking"],
+      title: "Skin Disease Detection using Vision Transformers (ViT)", 
+      timeline: "2024",
+      desc: "A highly accurate diagnostic tool leveraging advanced Vision Transformers to classify and detect various skin diseases from dermatological imagery.", 
+      tags: ["ViT", "Computer Vision", "Healthcare AI"],
       link: "#"
     },
     { 
       id: 2,
       num: "02", 
-      title: "Adaptive Multi-Agent Systems in Environments", 
+      title: "Real-Time Emotion Recognition via Deep Learning", 
       timeline: "2025",
-      desc: "Designing a decentralized communication protocol for autonomous agents to collaboratively optimize resource allocation.", 
-      tags: ["Agentic AI", "Reinforcement Learning"],
+      desc: "An advanced multimodal framework capable of analyzing facial micro-expressions to accurately detect and classify human emotions in real-time.", 
+      tags: ["Deep Learning", "Computer Vision", "Affective Computing"],
       link: "#"
     },
     { 
       id: 3,
       num: "03", 
-      title: "Synthetic Data Generation for Computer Vision", 
-      timeline: "2024",
-      desc: "Leveraging advanced diffusion models to generate high-fidelity, edge-case synthetic datasets for imbalanced real-world data.", 
-      tags: ["Computer Vision", "Generative AI"],
+      title: "Domain-Specific QA with Retrieval-Augmented Generation", 
+      timeline: "2025",
+      desc: "Building a secure RAG pipeline that integrates local knowledge bases with large language models to provide hallucination-free, context-aware answers.", 
+      tags: ["RAG", "LLM", "NLP"],
+      link: "#"
+    },
+    { 
+      id: 4,
+      num: "04", 
+      title: "Autonomous Multi-Agent Workflow Orchestration", 
+      timeline: "2026",
+      desc: "An intelligent framework deploying specialized AI agents that collaborate in real-time to autonomously solve multi-step tasks like code generation and data analysis.", 
+      tags: ["Agentic AI", "LLMs", "Automation"],
       link: "#"
     },
   ];
@@ -66,7 +76,7 @@ export default function ResearchPage() {
 
   return (
     // 🔥 Symmetrical 3-Column Dashboard Theme 🔥
-    <div className="relative min-h-screen w-full bg-[#050505] text-white font-sans overflow-x-hidden pb-20 md:pb-32 selection:bg-yellow-500 selection:text-black">
+    <div className="relative min-h-screen w-full bg-[#050505] text-white font-sans overflow-x-hidden pb-12 md:pb-4 selection:bg-yellow-500 selection:text-black">
       
       {/* ── Background: Radial Gradient & Subtle Grid ── */}
       <div className="fixed inset-0 pointer-events-none z-0 flex items-center justify-center">
@@ -184,8 +194,7 @@ export default function ResearchPage() {
             </h1>
             
             <p className="text-gray-400 text-xs md:text-sm lg:text-base font-light leading-relaxed max-w-sm md:max-w-lg mx-auto lg:mx-0">
-              Mitigating Hallucinations in Vision Transformers through novel data generation and adaptive attention mechanisms. Leveraging advanced synthetic datasets to improve cross-domain generalization.
-            </p>
+Optimizing Vision Transformers for precise skin disease detection and affective computing. Integrating LLM agents and Retrieval-Augmented Generation (RAG) to bridge the gap between complex visual data and intelligent automation.            </p>
 
             <div className="mt-6 md:mt-8 text-[9px] md:text-[10px] text-gray-500 font-bold uppercase tracking-[0.3em]">
               Portfolio Edition 2026
@@ -370,7 +379,7 @@ export default function ResearchPage() {
         </div>
 
       </div>
-
+<Footer />
     </div>
   );
 }

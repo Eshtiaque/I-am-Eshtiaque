@@ -184,7 +184,7 @@ export default function WebProjectsPage() {
              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-2">
                Eco <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ff88] to-[#a3e635]">Matrix.</span>
              </h2>
-             <p className="text-gray-400 font-light text-[10px] sm:text-[11px] md:text-sm">A perfect 4-column balanced grid blending technology with nature.</p>
+             <p className="text-gray-400 font-light text-[10px] sm:text-[11px] md:text-sm">A seamless informational matrix optimizing cognitive flow and visual clarity.</p>
           </div>
 
           {/* 🔥 Modified Grid for Mobile: 2 columns on mobile, 3 on md, 4 on lg 🔥 */}
