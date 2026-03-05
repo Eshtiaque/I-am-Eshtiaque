@@ -162,7 +162,7 @@ export default function AIProjectsPage() {
         {/* ── BACKGROUND VIDEO ── */}
         <div className="absolute inset-0 z-0 pointer-events-none">
           <video 
-            src="/public/video/14852676_1920_1080_30fps.mp4" 
+            src="https://res.cloudinary.com/dfthzqfdt/video/upload/v1772674445/14852676_1920_1080_30fps_sm8ef0.mp4" 
             autoPlay 
             loop 
             muted 
