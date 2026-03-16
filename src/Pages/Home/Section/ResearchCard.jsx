@@ -4,6 +4,11 @@ import { FaAward } from 'react-icons/fa';
 import { GiPapers } from 'react-icons/gi';
 import BentoCard from '../../../Components/ui/BentoCard';
 import { Link } from 'react-router-dom';
+import {
+  FaArrowLeft
+} from 'react-icons/fa';
+import { FiArrowUpRight } from 'react-icons/fi';
+
 
 const ResearchAwardCard = ({ delay, className }) => {
   return (
@@ -32,6 +37,10 @@ const ResearchAwardCard = ({ delay, className }) => {
               </div>
               <div className="flex flex-col">
                 <span className="text-[16px] font-semibold text-yellow-400 uppercase tracking-widest leading-none">Research</span>
+                                <div className="absolute -top-1 -right-6 z-20 text-yellow-400 group-hover:text-white transition-all duration-300">
+                                        <FiArrowUpRight size={24} />
+                                      </div>
+
                 <h4 className="text-[11px] font-semibold text-gray-100 uppercase tracking-tight">Core Domains</h4>
               </div>
             </div>
@@ -114,15 +123,19 @@ const ResearchAwardCard = ({ delay, className }) => {
           {/* Ambient Top Glow */}
           <div className="absolute -top-10 -left-10 w-32 h-32 bg-indigo-600/10 blur-[40px] rounded-full pointer-events-none" />
 
-          <div className="relative z-10 flex items-center gap-3 mb-4">
+          <div className="relative z-10 flex items-center gap-6 mb-4">
             {/* Glowing Icon Wrapper */}
-            <div className="p-2 rounded-xl bg-gradient-to-br from-indigo-500/20 to-purple-500/5 border border-indigo-500/30 text-indigo-400 shadow-[0_0_15px_rgba(99,102,241,0.15)]">
-              <GiPapers size={18} />
+            <div className="p-2  text-indigo-400 shadow-[0_0_15px_rgba(99,102,241,0.15)]">
+              {/* <GiPapers size={18} /> */}
+              <div className="absolute border rounded-full border-indigo-400 top-1 -left-4 z-20 text-indigo-400 group-hover:text-white transition-all duration-300">
+                                        <FiArrowUpRight size={44} />
+                                      </div>
             </div>
             <div className="flex flex-col">
               <span className="text-[38px] sm:text-[32px] md:text-[32px] font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-indigo-500 uppercase tracking-widest leading-none drop-shadow-sm">
-                Research
+                Research 
               </span>
+              
               <h4 className="text-[9px] font-bold text-indigo-500/70 uppercase tracking-[0.2em] mt-1">Core Domains</h4>
             </div>
           </div>
